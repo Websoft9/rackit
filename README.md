@@ -28,7 +28,7 @@ pnpm consumer                    # Install local tarballs in dist/consumer and t
 pnpm build                       # Export the static documentation site and Storybook
 pnpm e2e                         # Run browser, axe and visual regression tests on the build
 pnpm deploy                      # Upload the built apps/docs/out to Cloudflare Worker rackit (production)
-pnpm deploy:preview              # Upload the built apps/docs/out to Cloudflare Worker rackit-preview
+pnpm deploy:preview              # Upload a preview version of rackit at preview-rackit.<subdomain>.workers.dev
 pnpm exec serve apps/docs/out -l 4173
 ```
 
@@ -38,9 +38,9 @@ Run `pnpm bundle` (or `make bundle`) to build two archives in `dist/`: the stati
 
 ## Deploy
 
-The documentation site is exported as static files to `apps/docs/out` and deployed as static assets of Cloudflare Worker `rackit` for production and `rackit-preview` for preview, configured in `wrangler.jsonc`. No Worker server code or runtime bindings are required.
+The documentation site is exported as static files to `apps/docs/out` and deployed as static assets of Cloudflare Worker `rackit`, configured in `wrangler.jsonc`. No Worker server code or runtime bindings are required.
 
-GitHub Actions builds, tests and deploys on every successful push to `main` to the `preview` environment (`rackit-preview`). Publishing a package release through **Package release** deploys the production Worker (`rackit`) to the `production` environment. Run **Verify design system** manually on `main` to deploy to the chosen `preview` or `production` environment. Configure both GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
+GitHub Actions builds, tests and deploys on every successful push to `main` to the `preview` environment. Previews use a Cloudflare Worker version alias (`preview-rackit.<subdomain>.workers.dev`) and do not change production traffic. Publishing a package release through **Package release** deploys the production Worker (`rackit`) to the `production` environment. Run **Verify design system** manually on `main` to deploy to the chosen `preview` or `production` environment. Configure both GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; the token needs deploy access to the existing `rackit` Worker.
 
 For a local deployment, create the connector file, fill in the Cloudflare credentials and run `make deploy` (builds and deploys):
 

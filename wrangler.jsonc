@@ -2,15 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "rackit",
   "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./apps/docs/out",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
   "env": {
-    "preview": {
-      "name": "rackit-preview"
-    },
     "production": {
       "name": "rackit"
     }

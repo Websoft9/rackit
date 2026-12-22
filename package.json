@@ -17,7 +17,7 @@
     "test": "pnpm prepare:site && tsc --noEmit && node scripts/check-registry.mjs && node --import tsx --test tests/*.test.tsx",
     "e2e": "playwright test",
     "deploy": "wrangler deploy --env production",
-    "deploy:preview": "wrangler deploy --env preview",
+    "deploy:preview": "wrangler versions upload --env production --preview-alias preview",
     "changeset": "changeset",
     "release": "pnpm test && changeset publish"
   },
