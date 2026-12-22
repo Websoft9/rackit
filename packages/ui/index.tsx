@@ -1,6 +1,7 @@
 'use client'
 import type { ComponentProps, ReactNode } from 'react'
-import { Dialog as D, Tabs as T, Switch as S, Slot } from 'radix-ui'
+import { useId } from 'react'
+import { AlertDialog as A, Dialog as D, Tabs as T, Switch as S, Slot } from 'radix-ui'
 import { X } from 'lucide-react'
 export function Button({
   variant = 'primary',
@@ -26,6 +27,118 @@ export function Input({ className = '', ...props }: ComponentProps<'input'>) {
 }
 export function Select({ className = '', ...props }: ComponentProps<'select'>) {
   return <select className={`w9-input ${className}`} {...props} />
+}
+export function Field({
+  id,
+  label,
+  hint,
+  error,
+  required,
+  children,
+}: {
+  id?: string
+  label: string
+  hint?: string
+  error?: string
+  required?: boolean
+  children: (props: {
+    id: string
+    required?: boolean
+    'aria-invalid'?: boolean
+    'aria-describedby'?: string
+  }) => ReactNode
+}) {
+  const generated = useId()
+  const control = id ?? generated
+  const description = [hint && `${control}-hint`, error && `${control}-error`].filter(Boolean).join(' ')
+  return (
+    <div className="w9-field">
+      <label htmlFor={control}>
+        {label}
+        {required && <span aria-hidden> *</span>}
+      </label>
+      {hint && <span id={`${control}-hint`}>{hint}</span>}
+      {children({
+        id: control,
+        required,
+        'aria-invalid': error ? true : undefined,
+        'aria-describedby': description || undefined,
+      })}
+      {error && (
+        <span id={`${control}-error`} role="alert">
+          {error}
+        </span>
+      )}
+    </div>
+  )
+}
+export function Textarea({ className = '', ...props }: ComponentProps<'textarea'>) {
+  return <textarea rows={4} className={`w9-input w9-textarea ${className}`} {...props} />
+}
+export function Checkbox({
+  label,
+  ...props
+}: Omit<ComponentProps<'input'>, 'type' | 'children'> & { label: string }) {
+  return (
+    <label className="w9-checkbox">
+      <input {...props} type="checkbox" />
+      {label}
+    </label>
+  )
+}
+export function Alert({
+  tone = 'info',
+  title,
+  children,
+}: {
+  tone?: 'info' | 'success' | 'warning' | 'danger'
+  title: string
+  children?: ReactNode
+}) {
+  return (
+    <div className="w9-alert" data-tone={tone} role={tone === 'danger' ? 'alert' : 'status'}>
+      <strong>{title}</strong>
+      {children && <div>{children}</div>}
+    </div>
+  )
+}
+export function ConfirmDialog({
+  trigger,
+  title,
+  description,
+  cancelLabel,
+  confirmLabel,
+  onConfirm,
+}: {
+  trigger: ReactNode
+  title: string
+  description: string
+  cancelLabel: string
+  confirmLabel: string
+  onConfirm: () => void
+}) {
+  return (
+    <A.Root>
+      <A.Trigger asChild>{trigger}</A.Trigger>
+      <A.Portal>
+        <A.Overlay className="w9-overlay" />
+        <A.Content className="w9-dialog w9-confirm">
+          <A.Title>{title}</A.Title>
+          <A.Description>{description}</A.Description>
+          <div className="w9-row">
+            <A.Cancel asChild>
+              <Button variant="outline">{cancelLabel}</Button>
+            </A.Cancel>
+            <A.Action asChild>
+              <Button variant="danger" onClick={onConfirm}>
+                {confirmLabel}
+              </Button>
+            </A.Action>
+          </div>
+        </A.Content>
+      </A.Portal>
+    </A.Root>
+  )
 }
 export function Switch(props: ComponentProps<typeof S.Root>) {
   return (

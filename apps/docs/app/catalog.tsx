@@ -1,5 +1,16 @@
 import { useState } from 'react'
-import { Button, Input, Select, Switch, Dialog, Tabs, Table, Badge } from '@websoft9/ui'
+import {
+  Button,
+  Input,
+  Select,
+  Switch,
+  Dialog,
+  Tabs,
+  Badge,
+  Field,
+  Textarea,
+  Checkbox,
+} from '@websoft9/ui'
 import * as Cloud from '@websoft9/components'
 import { Header, Hero, FeatureGrid, Pricing, FAQ, CTA, Footer } from '@websoft9/blocks'
 import {
@@ -38,6 +49,13 @@ import {
   LayoutGrid,
   MousePointerClick,
   PenLine,
+  Compass,
+  CaseSensitive,
+  ListChecks,
+  SquareCheck,
+  AlignLeft,
+  Bell,
+  ShieldAlert,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import palette from '@websoft9/tokens/palette.json'
@@ -45,6 +63,7 @@ import registryNames from '../public/items.json'
 import guidance from '../../../specs/design-rules.json'
 import { CpuReadings } from './CpuReadings'
 import { Guide, AppIdentity } from './Guide'
+import { AppActions, BackupAction, Feedback, ServerForm } from './ProductExamples'
 import uiPackage from '../../../packages/ui/package.json'
 export const groups = [
   [
@@ -53,6 +72,7 @@ export const groups = [
     '开始使用',
     [
       ['overview', 'Overview', '概览', House],
+      ['ui-contexts', 'Product UI or Brand UI?', '如何选择界面类型', Compass],
       ['installation', 'Installation', '安装', Rocket],
       ['changelog', 'Changelog', '更新日志', History],
     ],
@@ -63,16 +83,27 @@ export const groups = [
     '品牌',
     [
       ['brand-introduction', 'Brand introduction', '品牌介绍', BookOpen],
-      ['brand-voice', 'Voice & style', '语气与写法', Feather],
+      ['brand-culture', 'Mission & values', '理念、愿景与价值观', Compass],
+      ['brand-voice', 'Brand voice', '品牌语气', Feather],
+      ['brand-style', 'Style & formatting', '风格与格式', CaseSensitive],
       ['brand', 'Logo & downloads', '标志与下载', Package],
       ['brand-visual', 'Visual language', '视觉语言', Palette],
       ['brand-imagery', 'Imagery & motion', '图像与动效', Image],
     ],
   ],
   [
+    'brand-ui',
+    'Brand UI',
+    '品牌界面',
+    [
+      ['brand-blocks', 'Marketing blocks', '营销区块', Blocks],
+      ['marketing', 'Marketing page', '营销页', PanelsTopLeft],
+    ],
+  ],
+  [
     'foundations',
-    'Foundations',
-    '设计基础',
+    'Shared foundations',
+    '共享设计基础',
     [
       ['colors', 'Colors', '色彩', Palette],
       ['typography', 'Typography', '字体', Type],
@@ -86,14 +117,19 @@ export const groups = [
   ],
   [
     'components',
-    'Components',
-    '组件',
+    'Product UI',
+    '产品界面',
     [
       ['button', 'Button', '按钮', MousePointer2],
       ['input', 'Input & select', '输入与选择', TextCursorInput],
+      ['field', 'Field', '表单字段', ListChecks],
+      ['textarea', 'Textarea', '多行输入', AlignLeft],
+      ['checkbox', 'Checkbox', '复选框', SquareCheck],
+      ['alert', 'Alert', '提示信息', Bell],
       ['switch', 'Switch', '开关', ToggleRight],
       ['badge', 'Badge', '徽章', Tag],
       ['dialog', 'Dialog', '对话框', PanelTop],
+      ['confirm-dialog', 'Confirm dialog', '确认对话框', ShieldAlert],
       ['tabs', 'Tabs', '标签页', PanelsTopLeft],
       ['table', 'Table', '表格', Table2],
       ['app-card', 'App card', '应用卡片', Box],
@@ -104,10 +140,9 @@ export const groups = [
   ],
   [
     'patterns',
-    'Patterns',
-    '页面模式',
+    'Templates',
+    '页面模板',
     [
-      ['marketing', 'Marketing', '营销页', PanelsTopLeft],
       ['dashboard', 'Dashboard', '控制台', LayoutDashboard],
       ['marketplace', 'Marketplace', '应用市场', ShoppingBag],
       ['customer-portal', 'Customer portal', '客户中心', UserRound],
@@ -141,24 +176,24 @@ export const pages = groups.flatMap(([id, en, zh, entries]) =>
 export const cards = [
   [
     'foundations',
-    'Foundations',
-    '设计基础',
+    'Shared foundations',
+    '共享设计基础',
     'Colors, typography, spacing, and the core principles of our design language.',
     '色彩、字体、间距和设计语言的基本原则。',
   ],
   [
     'components',
-    'Components',
-    '组件',
-    'Accessible, reusable UI components built for Websoft9 products.',
-    '可复用的无障碍界面组件。',
+    'Product UI',
+    '产品界面',
+    'Help people configure, deploy and manage applications safely.',
+    '帮助用户安全地配置、部署和管理应用。',
   ],
   [
-    'patterns',
-    'Patterns',
-    '页面模式',
-    'Ready-to-use layouts for common workflows and product experiences.',
-    '常用工作流程与产品场景的组合布局。',
+    'brand-ui',
+    'Brand UI',
+    '品牌界面',
+    'Introduce Websoft9, explain its value and help visitors choose.',
+    '介绍 Websoft9 的价值，帮助访客做出选择。',
   ],
 ] as const
 function Chat() {
@@ -177,6 +212,43 @@ function Chat() {
   )
 }
 const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string]> = {
+  field: [
+    (zh) => <ServerForm zh={zh} />,
+    `<Field label="Server name" required hint="Required" error={error}>
+  {(props) => <Input {...props} name="server" />}
+</Field>`,
+  ],
+  textarea: [
+    (zh) => (
+      <Field
+        label={zh ? '备份备注' : 'Backup notes'}
+        hint={zh ? '最多 200 个字符。' : 'Up to 200 characters.'}
+      >
+        {(props) => <Textarea {...props} maxLength={200} />}
+      </Field>
+    ),
+    `<Field label="Backup notes">
+  {(props) => <Textarea {...props} maxLength={200} />}
+</Field>`,
+  ],
+  checkbox: [
+    (zh) => (
+      <Checkbox label={zh ? '在导出文件中包含已停止的应用' : 'Include stopped apps in the export'} />
+    ),
+    `<Checkbox name="stopped" label="Include stopped apps in the export" />`,
+  ],
+  alert: [
+    (zh) => <Feedback zh={zh} />,
+    `<Alert tone="danger" title="Deployment failed">
+  Port 443 is in use on web-01. Choose another port.
+</Alert>`,
+  ],
+  'confirm-dialog': [
+    (zh) => <BackupAction zh={zh} />,
+    `<ConfirmDialog trigger={<Button>Delete</Button>}
+  title="Delete the web-01 backup?" description="You will lose the restore point from 2026-05-14."
+  cancelLabel="Cancel" confirmLabel="Delete backup" onConfirm={handleDelete} />`,
+  ],
   button: [
     <div className="w9-row">
       <Button>Primary</Button>
@@ -215,15 +287,9 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
     `<Tabs label="Server" items={{Overview:'web-01', Logs:'Deployment complete'}} />`,
   ],
   table: [
-    <Table
-      label="Applications"
-      columns={['App', 'Version']}
-      rows={[
-        ['PostgreSQL', '17'],
-        ['Redis', '8'],
-      ]}
-    />,
-    `<Table label="Applications" columns={['App','Version']} rows={[["Redis","8"]]} />`,
+    (zh) => <AppActions zh={zh} />,
+    `<Table label="Applications" columns={['App','Version','Action']}
+  rows={[["Redis","8", <Button aria-label="Delete Redis" onClick={openConfirmation}>Delete</Button>]]} />`,
   ],
   'app-card': [
     <Cloud.AppCard name="PostgreSQL" version="17">
@@ -295,32 +361,53 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
 </AppCard>`,
   ],
   marketing: [
-    <div data-w9="marketing">
-      <Header brand="Websoft9">
-        <a href="#marketplace">Apps</a>
-      </Header>
-      <Hero title="Deploy your first app" description="Choose an application and a cloud server.">
-        <Button asChild>
-          <a href="#marketplace">Browse apps</a>
-        </Button>
-      </Hero>
-      <FeatureGrid
-        features={[
-          { title: 'Deploy', body: 'Choose a template.' },
-          { title: 'Monitor', body: 'Track resource usage.' },
-        ]}
-      />
-      <Pricing
-        plans={[{ name: 'Community', price: 'Free', action: <a href="#installation">Install</a> }]}
-      />
-      <FAQ
-        items={[{ question: 'Can I use my own server?', answer: 'Yes. Connect your existing server.' }]}
-      />
-      <CTA title="Ready to deploy?">
-        <a href="#installation">Get started</a>
-      </CTA>
-      <Footer>© Websoft9</Footer>
-    </div>,
+    (zh) => (
+      <div data-w9="marketing" className="marketing-example">
+        <Header brand="Websoft9">
+          <a href="#marketplace">{zh ? '应用' : 'Apps'}</a>
+        </Header>
+        <Hero
+          title={zh ? '部署你的第一个应用' : 'Deploy your first app'}
+          description={zh ? '选择应用和运行它的服务器。' : 'Choose an application and a cloud server.'}
+        >
+          <Button asChild>
+            <a href="#marketplace">{zh ? '浏览应用' : 'Browse apps'}</a>
+          </Button>
+        </Hero>
+        <h2>{zh ? '工作流程' : 'How it works'}</h2>
+        <FeatureGrid
+          features={[
+            { title: zh ? '部署' : 'Deploy', body: zh ? '选择应用模板。' : 'Choose a template.' },
+            {
+              title: zh ? '监控' : 'Monitor',
+              body: zh ? '查看资源使用情况。' : 'Track resource usage.',
+            },
+          ]}
+        />
+        <h2>{zh ? '定价示例' : 'Sample pricing'}</h2>
+        <Pricing
+          plans={[
+            {
+              name: zh ? '社区版' : 'Community',
+              price: zh ? '免费' : 'Free',
+              action: <a href="#formats">{zh ? '查看价格格式' : 'View price formats'}</a>,
+            },
+          ]}
+        />
+        <FAQ
+          items={[
+            {
+              question: zh ? '可以使用自己的服务器吗？' : 'Can I use my own server?',
+              answer: zh ? '可以，连接已有服务器即可。' : 'Yes. Connect your existing server.',
+            },
+          ]}
+        />
+        <CTA title={zh ? '想了解部署步骤？' : 'Curious about deployment?'}>
+          <a href="#deployment-status">{zh ? '查看部署状态示例' : 'Explore deployment states'}</a>
+        </CTA>
+        <Footer>© Websoft9</Footer>
+      </div>
+    ),
     `<Hero title="Deploy your first app" description="Choose an application." />`,
   ],
   documentation: [
@@ -355,7 +442,20 @@ export function Code({ children }: { children: string }) {
 }
 export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boolean }) {
   const t = (a: string, b: string) => (zh ? b : a)
-  const packageName = ['button', 'input', 'dialog', 'tabs', 'switch', 'badge', 'table'].includes(id)
+  const packageName = [
+    'button',
+    'input',
+    'dialog',
+    'tabs',
+    'switch',
+    'badge',
+    'table',
+    'field',
+    'textarea',
+    'checkbox',
+    'alert',
+    'confirm-dialog',
+  ].includes(id)
     ? 'ui'
     : id === 'marketing'
       ? 'blocks'
@@ -374,6 +474,12 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
             <section key={rule.id}>
               <h2>{rule.when[locale]}</h2>
               <p>{rule.action[locale]}</p>
+              {'api' in rule && (
+                <p>
+                  <strong>API: </strong>
+                  <code>{rule.api}</code>
+                </p>
+              )}
               <p>
                 <strong>{t('Check: ', '验证：')}</strong>
                 {rule.check[locale]}

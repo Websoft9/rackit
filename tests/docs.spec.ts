@@ -25,10 +25,13 @@ test('Brand navigation, assets and interaction examples', async ({ page }) => {
   await page.locator('aside a[href="#brand"]').click()
   for (const asset of ['websoft9', 'mark']) {
     await expect(page.locator(`main a[download][href="/${asset}.svg"]`)).toBeVisible()
-    await expect(page.locator(`main img[src="/${asset}.svg"]`)).toHaveJSProperty('complete', true)
+    await expect(page.locator(`main .logo-sample img[src="/${asset}.svg"]`)).toHaveJSProperty(
+      'complete',
+      true,
+    )
     expect(
       await page
-        .locator(`main img[src="/${asset}.svg"]`)
+        .locator(`main .logo-sample img[src="/${asset}.svg"]`)
         .evaluate((img: HTMLImageElement) => img.naturalWidth),
     ).toBeGreaterThan(0)
   }
@@ -106,6 +109,90 @@ test.describe('documentation language', () => {
     await expect(sample).toContainText('Websoft9 Cloud Apps')
   })
 })
+test('field.validation, form.choice and form.multiline keep user input', async ({ page }) => {
+  await page.goto('/#field')
+  const name = page.getByRole('textbox', { name: 'Server name' })
+  const notes = page.getByRole('textbox', { name: 'Deployment notes' })
+  await notes.fill('Before')
+  await notes.press('End')
+  await notes.press('Enter')
+  await notes.pressSequentially('After')
+  await notes.press('Tab')
+  const backup = page.getByRole('checkbox')
+  await expect(backup).toBeFocused()
+  await backup.press('Space')
+  await page.getByRole('button', { name: 'Check settings' }).click()
+  await expect(name).toBeFocused()
+  await expect(name).toHaveAttribute('aria-invalid', 'true')
+  await expect(name).toHaveAccessibleDescription(/Enter a server name/)
+  await expect(notes).toHaveValue('Before\nAfter')
+  await expect(backup).toBeChecked()
+  expect(
+    (await new AxeBuilder({ page }).include('.product-example').analyze()).violations.map((v) => v.id),
+  ).toEqual([])
+  await name.fill('web-01')
+  await name.press('Enter')
+  await expect(page.getByRole('status')).toContainText('Settings checked')
+  await expect(page.locator('main').getByRole('alert')).toHaveCount(0)
+  await page.goto('/#textarea')
+  const field = page.getByRole('textbox', { name: 'Backup notes' })
+  await field.fill('x'.repeat(202))
+  await expect(field).toHaveValue('x'.repeat(200))
+})
+test('alert.priority, confirm.destructive and table.row-action preserve focus', async ({ page }) => {
+  await page.goto('/#alert')
+  await expect(page.getByRole('status')).toContainText('pending')
+  await page.getByRole('button', { name: 'Simulate failure' }).click()
+  await expect(page.locator('main').getByRole('alert')).toContainText('443')
+  await expect(page.getByRole('button', { name: 'Reset example' })).toBeFocused()
+  await page.goto('/#confirm-dialog')
+  const backup = page.getByRole('button', { name: 'Delete backup' })
+  await backup.click()
+  await page.keyboard.press('Escape')
+  await expect(backup).toBeFocused()
+  await backup.click()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete backup' }).click()
+  await expect(page.getByRole('button', { name: 'Reset example' })).toBeFocused()
+  await page.goto('/#table')
+  const trigger = page.getByRole('button', { name: 'Delete PostgreSQL' })
+  const dialog = page.getByRole('alertdialog', { name: 'Delete PostgreSQL?' })
+  const cancel = page.getByRole('button', { name: 'Cancel' })
+  await trigger.click()
+  await expect(cancel).toBeFocused()
+  await expect(dialog).toHaveAccessibleDescription(/PostgreSQL and its data/)
+  expect(
+    (await new AxeBuilder({ page }).include('.w9-confirm').analyze()).violations.map((v) => v.id),
+  ).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  await cancel.click()
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  await dialog.getByRole('button', { name: 'Delete app' }).click()
+  await expect(trigger).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Delete Redis' })).toBeFocused()
+  await page.getByRole('button', { name: 'Reset example' }).click()
+  await expect(trigger).toBeFocused()
+})
+test('brand.culture, brand.style and ui.context work in both languages', async ({ page }) => {
+  await page.goto('/#brand-culture')
+  for (const locale of ['en', 'zh'] as const) {
+    await page.goto('/#brand-culture')
+    for (const statement of guidance.culture.statements)
+      await expect(page.locator('main')).toContainText(statement[locale])
+    await expect(page.locator('main a[href="' + guidance.culture.source + '"]')).toBeVisible()
+    await page.goto('/#brand-style')
+    await expect(page.locator('main')).toContainText('Websoft9, PostgreSQL')
+    await page.goto('/#ui-contexts')
+    for (const [context, config] of Object.entries(guidance.contexts)) {
+      await expect(page.locator(`main a[href="#${config.group}"]`)).toBeVisible()
+      if (context !== 'documentation')
+        await expect(page.locator(`main [data-w9="${context}"]`)).toBeVisible()
+    }
+    await page.getByRole('button', { name: 'Language' }).click()
+  }
+})
 test('responsive themes', async ({ page }) => {
   await page.goto('/')
   await page.evaluate(() => document.fonts.ready)
@@ -158,6 +245,7 @@ test('all pages render and examples work', async ({ page }) => {
   expect(errors).toEqual([])
 })
 test('automated accessibility checks', async ({ page }) => {
+  test.setTimeout(120000)
   await page.goto('/')
   for (const hash of [
     'overview',
@@ -166,6 +254,12 @@ test('automated accessibility checks', async ({ page }) => {
     'dialog',
     'dashboard',
     'ai-chat',
+    'marketing',
+    'field',
+    'textarea',
+    'checkbox',
+    'alert',
+    'confirm-dialog',
     ...guidance.guides.map((entry) => entry.page),
   ]) {
     await page.locator(`aside a[href="#${hash}"]`).click()

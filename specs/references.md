@@ -4,6 +4,7 @@ Start with a Websoft9 task and the [local principles](principles.md). Consult th
 
 | Reference | Consult for |
 |---|---|
+| [GitHub Primer](https://primer.style/) | Product UI, Brand UI, brand toolkit and shared foundations |
 | [GitLab Pajamas](https://design.gitlab.com/) | [Brand structure](https://design.gitlab.com/brand-introduction), objects, contribution lifecycle |
 | [AWS Cloudscape](https://cloudscape.design/) | Cloud resource lists, creation flows, operations |
 | [IBM Carbon](https://carbondesignsystem.com/) | Data visualization and enterprise accessibility |

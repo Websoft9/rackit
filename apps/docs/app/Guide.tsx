@@ -4,6 +4,7 @@ import base from '@websoft9/tokens/base.json'
 import palette from '@websoft9/tokens/palette.json'
 import guidance from '../../../specs/design-rules.json'
 import { Stack } from './Art'
+import { BrandGuide } from './BrandGuide'
 import './guide.css'
 
 type Entry = (typeof guidance.guides)[number]
@@ -62,6 +63,11 @@ export function AppIdentity({ zh, view }: { zh: boolean; view: 'marketplace' | '
 function Example({ page, zh }: { page: string; zh: boolean }) {
   const t = (en: string, cn: string) => (zh ? cn : en)
   switch (page) {
+    case 'ui-contexts':
+    case 'brand-culture':
+    case 'brand-style':
+    case 'brand-blocks':
+      return <BrandGuide page={page} zh={zh} />
     case 'brand-introduction':
       return (
         <>
@@ -80,6 +86,8 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
           </div>
           <h2>{t('Start with the task', '从任务开始')}</h2>
           <div className="listing">
+            <a href="#brand-culture">{t('Understand our values', '了解理念与价值观')}</a>
+            <a href="#brand-style">{t('Check spelling and style', '核对写法与格式')}</a>
             <a href="#brand-voice">{t('Write a headline', '撰写标题')}</a>
             <a href="#brand">{t('Download the logo', '下载标志')}</a>
             <a href="#brand-visual">{t('Choose colors and type', '选择色彩与字体')}</a>
@@ -113,6 +121,56 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
               </div>
             ))}
           </div>
+          <h2>{t('Clear space and scale', '安全留白与缩放')}</h2>
+          <div className="logo-scale">
+            {[24, 40, 64].map((size) => (
+              <div key={size}>
+                <div style={{ padding: size / 4 }}>
+                  <img width={size} src="/mark.svg" alt="" />
+                </div>
+                <code>
+                  {size} px · {size / 4} px
+                </code>
+              </div>
+            ))}
+          </div>
+          <p>
+            {t(
+              'Symbol width · clear space per side. These sizes illustrate the ratio. Check legibility at the actual display size.',
+              '图形宽度 · 单侧留白。示例用于说明比例，交付前请按实际显示尺寸确认清晰度。',
+            )}
+          </p>
+          <Table
+            label={t('Logo placement', '标志应用场景')}
+            columns={zh ? ['场景', '使用方式'] : ['Context', 'Placement']}
+            rows={
+              zh
+                ? [
+                    ['官网首页', '首次出现用完整横版标志。背景复杂时放在纯色面板上。'],
+                    ['控制台导航', '空间紧凑时用图形标志。图标链接需提供“Websoft9 首页”等可访问名称。'],
+                    ['合作伙伴', '双方标志均保持原比例和独立留白。未经授权不得合成联合标识。'],
+                    ['应用市场', '第三方应用使用其自身标志，缺失时使用通用图标。'],
+                  ]
+                : [
+                    [
+                      'Website',
+                      'Introduce the full horizontal logo. Use a solid panel over busy backgrounds.',
+                    ],
+                    [
+                      'Console navigation',
+                      'Use the symbol in tight spaces. Give an icon-only link a name such as “Websoft9 home”.',
+                    ],
+                    [
+                      'Partners',
+                      'Preserve each logo’s proportions and clear space. Obtain approval before creating a combined mark.',
+                    ],
+                    [
+                      'Marketplace',
+                      'Use the app publisher’s artwork or a generic fallback for missing logos.',
+                    ],
+                  ]
+            }
+          />
           <h2>{t('Trademark use', '商标使用')}</h2>
           <p>
             {t(
@@ -125,6 +183,13 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
     case 'brand-voice':
       return (
         <>
+          <p>
+            {t(
+              'Speak as a technically informed colleague. Explain the benefit to a visitor, give an operator concrete steps and stay calm when something fails.',
+              '像熟悉技术的同事一样沟通。向访客讲清收益，给运维人员具体步骤，故障时保持冷静。',
+            )}
+          </p>
+          <h2>{t('One voice, different situations', '一致的声音，不同的语气')}</h2>
           <Table
             label={t('Voice by context', '不同场景的语气')}
             columns={zh ? ['场景', '避免', '建议'] : ['Context', 'Avoid', 'Use']}
@@ -156,7 +221,17 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
               '保留 Websoft9、PostgreSQL 等名称的原始拼写。说明使用完整句子，导航使用简短标签。',
             )}
           </p>
-          <a href="#ui-writing">{t('UI writing', '界面文案')} →</a>
+          <h2>{t('Who does what?', '谁在执行操作？')}</h2>
+          <p>
+            {t(
+              'Use “you” for the reader’s choices and name the service for automated steps: “You choose the server. Websoft9 checks the configuration.” Use “we” only for commitments the team can fulfill.',
+              '用户做出的选择用“你”，自动执行的步骤写明服务名称：“你选择服务器，Websoft9 检查配置。” 只有团队能兑现的承诺才使用“我们”。',
+            )}
+          </p>
+          <div className="w9-row">
+            <a href="#brand-style">{t('Style & formatting', '风格与格式')} →</a>
+            <a href="#ui-writing">{t('UI writing', '界面文案')} →</a>
+          </div>
         </>
       )
     case 'brand-visual':

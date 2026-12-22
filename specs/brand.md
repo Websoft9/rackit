@@ -1,6 +1,14 @@
 # Brand and visual assets
 
-The [Pajamas brand introduction](https://design.gitlab.com/brand-introduction) informed the separation of voice, assets and visual guidance. Websoft9 uses its own artwork, typography and terminology. The five `brand.*` entries in [design-rules.json](design-rules.json) supply the bilingual guides under `#brand-system`. Keep `#brand` as the permanent logo download page.
+The [Pajamas brand introduction](https://design.gitlab.com/brand-introduction) informed the separation of voice, assets and visual guidance. Websoft9 uses its own artwork, typography and terminology. The `brand.*` entries in [design-rules.json](design-rules.json) supply the bilingual identity toolkit (`#brand-system`) and marketing guidance (`#brand-ui`). Keep `#brand` as the permanent logo download page.
+
+## Mission, vision and culture
+
+Use the four statements from [About Websoft9](https://www.websoft9.com/about-us) stored in `culture.statements`. The Chinese original combines mission and vision. Keep that grouping and label English translations as working copy. Check the source before publishing corporate copy. The following are design interpretations:
+
+- Accessibility of cloud technology: show prerequisites and costs before commitment.
+- Connection and integration: distinguish publisher, platform and infrastructure responsibilities.
+- Long-term commitment: preserve workflows during upgrades and provide recovery paths.
 
 ## Identity and voice
 
@@ -14,6 +22,10 @@ Write **Websoft9** in both languages. Distinguish the platform from the software
 | Documentation | Reproducible step and expected result | Open Logs. The latest deployment appears first. |
 
 Check every claim against the product, CMS or approved offer. Follow [content guidance](content.md) for error messages and localization.
+
+## Style and formatting
+
+Use sentence case for English headings, navigation and actions. Keep Websoft9, PostgreSQL, API and CPU in their established forms. Preserve identifiers such as `DB_HOST` verbatim. Use full sentences for instructions and parallel verbs for steps. Choose localized punctuation and keep units precise. See `#brand-style` for bilingual examples and [Pajamas capitalization](https://design.gitlab.com/brand-messaging/style-formatting#capitalization) for the reference.
 
 ## Logo
 

@@ -1,5 +1,48 @@
 {
   "version": 1,
+  "contexts": {
+    "product": {
+      "group": "components",
+      "packages": ["@websoft9/ui", "@websoft9/components"],
+      "review": ["ui.context", "interaction.feedback", "content.recovery"]
+    },
+    "marketing": {
+      "group": "brand-ui",
+      "packages": ["@websoft9/blocks", "@websoft9/ui"],
+      "review": ["ui.context", "brand.composition", "brand.voice", "brand.style"]
+    },
+    "documentation": {
+      "group": "foundations",
+      "packages": ["@websoft9/styles"],
+      "review": ["type.hierarchy", "layout.density"]
+    }
+  },
+  "culture": {
+    "source": "https://www.websoft9.com/about-us",
+    "originalLocale": "zh",
+    "statements": [
+      {
+        "label": { "zh": "使命与愿景", "en": "Mission and vision" },
+        "zh": "将云原生技术普惠至全球小微企业",
+        "en": "Make cloud-native technology accessible to small and micro businesses worldwide."
+      },
+      {
+        "label": { "zh": "企业哲学", "en": "Philosophy" },
+        "zh": "技术普惠，连接集成",
+        "en": "Make technology accessible through connection and integration."
+      },
+      {
+        "label": { "zh": "生态定位", "en": "Role in the ecosystem" },
+        "zh": "软件提供商与客户之间的云原生连接者",
+        "en": "Connect software providers and customers through cloud-native technology."
+      },
+      {
+        "label": { "zh": "价值观", "en": "Values" },
+        "zh": "战略正确，长期坚守；艰苦奋斗，自立更生。",
+        "en": "Choose the right strategy and stay the course. Work hard and be self-reliant."
+      }
+    ]
+  },
   "terms": {
     "App": "应用",
     "Server": "服务器",
@@ -16,6 +59,58 @@
     "Unknown": "未知"
   },
   "guides": [
+    {
+      "id": "ui.context",
+      "page": "ui-contexts",
+      "when": { "en": "Choosing a UI for a task", "zh": "为任务选择界面时" },
+      "action": {
+        "en": "Use Brand UI (marketing) to explain and compare. Use Product UI (product) when people change a resource, manage costs or recover from failure. Give each section its own data-w9 context. Share tokens, accessibility and terminology.",
+        "zh": "介绍、比较和选择用品牌界面（marketing）。变更资源、管理费用或恢复故障用产品界面（product）。按区块设置 data-w9，共享设计变量、无障碍要求和术语。"
+      },
+      "check": {
+        "en": "Can the visitor tell when browsing ends and an action will change a resource? Test keyboard navigation across the transition.",
+        "zh": "访客能否辨认浏览结束、操作即将改变资源的节点？用键盘验证这一过渡。"
+      }
+    },
+    {
+      "id": "brand.culture",
+      "page": "brand-culture",
+      "when": { "en": "Turning values into design decisions", "zh": "将理念转化为设计决策时" },
+      "action": {
+        "en": "Show prerequisites before setup. Name the software publisher, explain what Websoft9 manages and identify what the customer controls. Attribute corporate statements to the Chinese About page and distinguish translations from the original.",
+        "zh": "配置前展示前提条件。标明软件发布者，说明 Websoft9 管理的内容和客户掌握的权限。企业表述引用中文官网，译文和设计解读单独标明。"
+      },
+      "check": {
+        "en": "Can a first-time operator tell what they need, who provides the app and who manages the server?",
+        "zh": "首次使用者能否说出所需条件、应用提供者和服务器管理方？"
+      }
+    },
+    {
+      "id": "brand.style",
+      "page": "brand-style",
+      "when": { "en": "Editing bilingual marketing copy", "zh": "编辑双语品牌文案时" },
+      "action": {
+        "en": "Use sentence case for English headings and actions. Preserve the exact spelling of brands, acronyms and code. Prefer active verbs, local punctuation and parallel list items.",
+        "zh": "英文标题和操作使用句首大写。保留品牌、缩写、代码的原始拼写。优先使用主动动词、对应语言的标点和结构一致的列表项。"
+      },
+      "check": {
+        "en": "Compare the headline, navigation and CTA in both languages. Check product casing, identifiers, numbers and the promise behind each link.",
+        "zh": "对照两种语言的标题、导航和行动入口，核对产品大小写、标识符、数字和链接目标。"
+      }
+    },
+    {
+      "id": "brand.composition",
+      "page": "brand-blocks",
+      "when": { "en": "Helping a visitor choose", "zh": "帮助访客做选择时" },
+      "action": {
+        "en": "Use one headline, one primary destination and verifiable evidence. Keep campaign changes inside marketing blocks. Hand off to Product UI before asking for configuration, payment or confirmation.",
+        "zh": "用一个主标题、一个主要目标和可核实的依据。活动改版限定在营销区块内。进入配置、付款或确认前切换到产品界面。"
+      },
+      "check": {
+        "en": "Follow each link. Browsing should leave resources unchanged and the destination should match the label.",
+        "zh": "逐一验证链接。浏览不改变资源，目标页应符合入口文案。"
+      }
+    },
     {
       "id": "brand.identity",
       "page": "brand-introduction",
@@ -161,6 +256,90 @@
     }
   ],
   "rules": [
+    {
+      "id": "field.validation",
+      "component": "field",
+      "api": "Field(label, id?, required?, hint?, error?, children: props => control)",
+      "when": { "en": "Validating an editable field", "zh": "校验可编辑字段时" },
+      "action": {
+        "en": "Spread the supplied props on one Input, Select or Textarea. Keep a visible label and hint. On submit, explain the error beside the field, preserve values and focus the first invalid control.",
+        "zh": "把传入的属性展开到一个 Input、Select 或 Textarea 上。保留可见标签和提示。提交时在字段旁说明错误，保留输入并聚焦第一个无效控件。"
+      },
+      "check": {
+        "en": "Leave the name empty and submit. Check focus, the linked error and retained notes. Correct the name and resubmit.",
+        "zh": "留空名称并提交，检查焦点、关联错误和保留的备注。修正名称后重新提交。"
+      }
+    },
+    {
+      "id": "form.multiline",
+      "component": "textarea",
+      "api": "Textarea(rows = 4, maxLength?, value?, onChange?, …nativeProps)",
+      "when": { "en": "Collecting multiline notes", "zh": "输入多行备注时" },
+      "action": {
+        "en": "Use a labeled Textarea for notes and Input for a single identifier. State limits before entry. Use disabled for unavailable input and readOnly for selectable text.",
+        "zh": "备注使用带标签的 Textarea，单个标识符使用 Input。提前说明长度限制。不可用时用 disabled，需要保留文本选择时用 readOnly。"
+      },
+      "check": {
+        "en": "Enter inserts a new line. Tab moves to the next control. Verify the length limit with pasted text.",
+        "zh": "Enter 换行，Tab 移至下一控件。粘贴文本检验长度限制。"
+      }
+    },
+    {
+      "id": "form.choice",
+      "component": "checkbox",
+      "api": "Checkbox(label, name?, checked?, onChange?, defaultChecked?, disabled?)",
+      "when": { "en": "Choosing an option before submission", "zh": "提交前选择选项时" },
+      "action": {
+        "en": "Use an explicit label for a pending choice. Reserve Switch for settings that apply immediately. Pair checked with onChange, or use defaultChecked for an uncontrolled form.",
+        "zh": "为待提交选项提供明确标签。即时生效的设置使用开关。受控状态搭配 checked 和 onChange，非受控表单用 defaultChecked。"
+      },
+      "check": {
+        "en": "Tab to the checkbox. Space and clicking its label should both toggle it without submitting.",
+        "zh": "用 Tab 聚焦复选框。空格和点击标签均可切换选项，且不会提交表单。"
+      }
+    },
+    {
+      "id": "alert.priority",
+      "component": "alert",
+      "api": "Alert(title, tone?: info | success | warning | danger, children?)",
+      "when": { "en": "Reporting an operation result", "zh": "报告操作结果时" },
+      "action": {
+        "en": "Use info, success or warning for polite status updates. Reserve danger for urgent errors. State the resource and recovery step. Keep field-specific validation in Field.",
+        "zh": "普通进度、成功或警告使用 info、success 或 warning。紧急错误才用 danger。写明资源和恢复步骤。字段错误放在 Field 内。"
+      },
+      "check": {
+        "en": "Trigger failure. The status becomes an alert and keyboard focus stays on the triggering action.",
+        "zh": "模拟失败，状态变为紧急提示，键盘焦点保留在触发操作上。"
+      }
+    },
+    {
+      "id": "confirm.destructive",
+      "component": "confirm-dialog",
+      "api": "ConfirmDialog(trigger, title, description, cancelLabel, confirmLabel, onConfirm)",
+      "when": { "en": "Confirming irreversible loss", "zh": "确认不可逆的数据损失时" },
+      "action": {
+        "en": "Pass a single focusable trigger. Name the target and consequence. Put focus on Cancel. Only the explicit confirmation calls onConfirm. The dialog closes immediately; the caller owns pending and failure feedback.",
+        "zh": "传入单个可聚焦触发器。写明对象与后果，默认聚焦取消。只有明确确认才调用 onConfirm。对话框立即关闭，等待和失败反馈由调用方负责。"
+      },
+      "check": {
+        "en": "Escape and Cancel keep the backup and restore focus. Confirm once and verify the named backup disappears and focus moves to Reset example.",
+        "zh": "Escape 和取消均保留备份并归还焦点。确认一次，仅指定备份消失，焦点移至“重置示例”。"
+      }
+    },
+    {
+      "id": "table.row-action",
+      "component": "table",
+      "api": "Table(label, columns: string[], rows: ReactNode[][])",
+      "when": { "en": "Adding actions to a table", "zh": "为表格添加操作时" },
+      "action": {
+        "en": "Put row actions in a labeled column. Include the resource name in each button’s accessible name. Move focus to the next available action when a row disappears.",
+        "zh": "操作列应有表头，按钮的无障碍名称应包含资源名。移除行后，将焦点移至下一个可用操作。"
+      },
+      "check": {
+        "en": "Tab through actions, confirm deletion and verify the next control receives focus. Reset the sample to restore the rows.",
+        "zh": "用 Tab 依次聚焦操作，确认删除并检查下一个控件是否获得焦点。重置示例恢复数据。"
+      }
+    },
     {
       "id": "deployment.failed",
       "component": "deployment-status",

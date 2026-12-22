@@ -6,5 +6,13 @@
     "directory": "./apps/docs/out",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
+  },
+  "env": {
+    "preview": {
+      "name": "rackit-preview"
+    },
+    "production": {
+      "name": "rackit"
+    }
   }
 }

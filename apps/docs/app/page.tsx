@@ -45,7 +45,7 @@ export default function Page() {
       toggle(false)
       show(false)
       window.scrollTo(0, 0)
-      if (location.hash) main.current?.focus()
+      if (location.hash) main.current?.focus({ preventScroll: true })
     }
     function handle(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -204,8 +204,8 @@ export default function Page() {
                   </h1>
                   <p>
                     {t(
-                      'The foundations, components, and patterns for building consistent Websoft9 experiences.',
-                      '用统一的设计基础、组件和页面模式，构建一致的 Websoft9 产品体验。',
+                      'Shared foundations for Websoft9 products and brand experiences.',
+                      '用共享的设计基础，构建 Websoft9 产品界面与品牌体验。',
                     )}
                   </p>
                   <div className="w9-row">
@@ -216,9 +216,9 @@ export default function Page() {
                       </a>
                     </Button>
                     <Button variant="outline" asChild>
-                      <a href="#components">
+                      <a href="#ui-contexts">
                         <Box size={18} />
-                        {t('Components', '浏览组件')}
+                        {t('Choose a UI', '选择界面类型')}
                       </a>
                     </Button>
                   </div>

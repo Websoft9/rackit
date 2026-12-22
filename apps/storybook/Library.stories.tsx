@@ -1,5 +1,6 @@
 import React from 'react'
 import { CpuReadings } from '../docs/app/CpuReadings'
+import { AppActions, BackupAction, Feedback, ServerForm } from '../docs/app/ProductExamples'
 import { AppIdentity, Guide } from '../docs/app/Guide'
 import guidance from '../../specs/design-rules.json'
 import '../../packages/styles/theme.css'
@@ -48,6 +49,10 @@ export const Modal = () => (
   </Dialog>
 )
 export const MissingReading = () => <CpuReadings unknown="Unknown" />
+export const FieldsAndValidation = () => <ServerForm />
+export const Alerts = () => <Feedback />
+export const RowConfirmation = () => <AppActions />
+export const BackupConfirmation = () => <BackupAction />
 export const DesignGuides = {
   args: { page: 'brand-introduction', zh: false },
   argTypes: { page: { control: 'select', options: guidance.guides.map((entry) => entry.page) } },

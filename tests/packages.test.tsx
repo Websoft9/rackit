@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Button } from '../packages/ui/index'
+import { Alert, Button, Checkbox, Field, Textarea } from '../packages/ui/index'
 import { ResourceUsage, DeploymentStatus, LogViewer } from '../packages/components/index'
 import palette from '../packages/tokens/palette.json'
 import guidance from '../specs/design-rules.json'
@@ -22,6 +22,30 @@ test('design rules are bilingual, unique and distributed with the registry', () 
       assert.ok(field.en.trim() && field.zh.trim(), rule.id)
     }
   }
+})
+test('context checks resolve to guides', () => {
+  const ids = new Set(guidance.guides.map((guide) => guide.id))
+  for (const context of Object.values(guidance.contexts))
+    for (const id of context.review) assert.ok(ids.has(id), id)
+})
+test('field associations, native options and alert urgency', () => {
+  const html = renderToStaticMarkup(
+    <Field label="Notes" id="notes" hint="Keep short" error="Too long" required>
+      {(props) => <Textarea {...props} rows={2} />}
+    </Field>,
+  )
+  for (const text of [
+    'for="notes"',
+    'id="notes"',
+    'aria-describedby="notes-hint notes-error"',
+    'aria-invalid="true"',
+    'required=""',
+    'rows="2"',
+  ])
+    assert.ok(html.includes(text), text)
+  assert.match(renderToStaticMarkup(<Checkbox label="Backup" disabled defaultChecked />), /checked=""/)
+  assert.match(renderToStaticMarkup(<Alert title="Saved" />), /role="status"/)
+  assert.match(renderToStaticMarkup(<Alert title="Failed" tone="danger" />), /role="alert"/)
 })
 test('semantic contrast in both themes', () => {
   function lum(hex: string) {

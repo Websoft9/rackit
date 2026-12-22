@@ -1,6 +1,92 @@
 .guide {
   overflow-wrap: anywhere;
 }
+.guide .w9-table {
+  overflow-wrap: normal;
+}
+.guide p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.doc code {
+  overflow-wrap: anywhere;
+}
+.marketing-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--w9-space-md);
+  padding: var(--w9-space-md);
+  overflow-wrap: anywhere;
+}
+.marketing-example .w9-hero {
+  background: var(--w9-color-accent);
+  border-radius: var(--w9-radius-lg);
+  padding: var(--w9-space-lg);
+}
+.marketing-example header {
+  justify-content: space-between;
+}
+.marketing-example .w9-hero h1 {
+  font-size: clamp(1.75rem, 4vw, var(--w9-text-display));
+}
+.mission {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--w9-space-md);
+  background: var(--w9-color-accent);
+  padding: clamp(16px, 3vw, 36px);
+  border-radius: var(--w9-radius-lg);
+}
+.mission strong {
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.mission .w9-btn {
+  white-space: normal;
+}
+.brand-statements > div {
+  padding: var(--w9-space-md) 0;
+  border-bottom: 1px solid var(--w9-color-line);
+}
+.brand-statements dt {
+  font-weight: 600;
+}
+.brand-statements dd {
+  margin: var(--w9-space-xs) 0 0;
+}
+.logo-scale {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--w9-space-lg);
+}
+.logo-scale > div {
+  display: grid;
+  justify-items: center;
+  gap: var(--w9-space-sm);
+}
+.logo-scale img {
+  display: block;
+}
+.logo-scale > div > div {
+  border: 1px dashed var(--w9-color-control);
+  background: var(--w9-color-wash);
+}
+.product-example {
+  display: grid;
+  gap: var(--w9-space-md);
+  padding: var(--w9-space-md);
+  border-radius: var(--w9-radius-md);
+  grid-template-columns: minmax(0, 1fr);
+}
+.product-example .w9-table :is(th, td) {
+  padding-inline: var(--w9-space-xs);
+}
+.product-example .w9-table .w9-btn {
+  padding-inline: var(--w9-space-sm);
+}
 .identity-example {
   container-type: inline-size;
 }

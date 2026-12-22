@@ -30,7 +30,12 @@ execFileSync(
     '-e',
     `
 import {createElement} from 'react';import {renderToString} from 'react-dom/server';
-import {Dashboard} from '@websoft9/components';import {Hero} from '@websoft9/blocks';import {Button} from '@websoft9/ui';
+import {Dashboard} from '@websoft9/components';import {Hero} from '@websoft9/blocks';import {Button, Field, Textarea, Checkbox, Alert, ConfirmDialog} from '@websoft9/ui';
+for (const [C,props] of [
+  [Field,{label:'Notes',children:props=>createElement(Textarea,props)}],
+  [Checkbox,{label:'Back up'}], [Alert,{title:'Saved'}],
+  [ConfirmDialog,{trigger:createElement(Button,null,'Delete'),title:'Delete?',description:'Remove data',cancelLabel:'Cancel',confirmLabel:'Delete',onConfirm:()=>{}}],
+]) if(!renderToString(createElement(C,props)))throw Error('Product UI render failed')
 import {accessSync} from 'node:fs';
 for(const id of ['tokens/tokens.css','styles/theme.css','brand/mark.svg'])accessSync(new URL(import.meta.resolve('@websoft9/'+id)))
 for(const [C,props] of [[Button,{}],[Hero,{title:'Demo'}],[Dashboard,{servers:[{name:'db',status:'Running',cpu:5}]}]])if(!renderToString(createElement(C,props)))throw Error('render failed')`,

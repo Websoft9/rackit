@@ -8,7 +8,7 @@ English is the default language. Use the language selector in the documentation 
 
 ## Run locally
 
-Use Node.js 24 and pnpm 10.30.3. Browser tests also require Google Chrome. From the repository root, run:
+Use Node.js 26 and pnpm 10.30.3. Browser tests also require Google Chrome. From the repository root, run:
 
 ```sh
 corepack enable pnpm
@@ -27,7 +27,8 @@ pnpm test                        # Generate assets, check types and registry ite
 pnpm consumer                    # Install local tarballs in dist/consumer and test server rendering
 pnpm build                       # Export the static documentation site and Storybook
 pnpm e2e                         # Run browser, axe and visual regression tests on the build
-pnpm deploy                      # Upload the built apps/docs/out to Cloudflare Worker rackit
+pnpm deploy                      # Upload the built apps/docs/out to Cloudflare Worker rackit (production)
+pnpm deploy:preview              # Upload the built apps/docs/out to Cloudflare Worker rackit-preview
 pnpm exec serve apps/docs/out -l 4173
 ```
 
@@ -37,7 +38,9 @@ Run `pnpm bundle` (or `make bundle`) to build two archives in `dist/`: the stati
 
 ## Deploy
 
-The documentation site is exported as static files to `apps/docs/out` and deployed as static assets of Cloudflare Worker `rackit`, configured in `wrangler.jsonc`. No Worker server code or runtime bindings are required. Run **Verify design system** manually on `main` to build, test and deploy through GitHub Actions; configure the GitHub `cloudflare` environment with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+The documentation site is exported as static files to `apps/docs/out` and deployed as static assets of Cloudflare Worker `rackit` for production and `rackit-preview` for preview, configured in `wrangler.jsonc`. No Worker server code or runtime bindings are required.
+
+GitHub Actions builds, tests and deploys on every successful push to `main` to the `preview` environment (`rackit-preview`). Publishing a package release through **Package release** deploys the production Worker (`rackit`) to the `production` environment. Run **Verify design system** manually on `main` to deploy to the chosen `preview` or `production` environment. Configure both GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets.
 
 For a local deployment, create the connector file, fill in the Cloudflare credentials and run `make deploy` (builds and deploys):
 
@@ -53,7 +56,7 @@ make deploy
 | `@websoft9/brand` | Logos and symbols | `mark.svg`, `websoft9.svg` |
 | `@websoft9/tokens` | Framework-independent design tokens | `tokens.css`, `design.json` |
 | `@websoft9/styles` | Scoped component styles and Tailwind CSS v4 mappings | `theme.css`, `tailwind.css` |
-| `@websoft9/ui` | Button, Input, Select, Switch, Badge, Dialog, Tabs and Table | React ESM and types |
+| `@websoft9/ui` | Button, Input, Select, Field, Textarea, Checkbox, Switch, Badge, Alert, Dialog, ConfirmDialog, Tabs and Table | React ESM and types |
 | `@websoft9/components` | Apps, deployments, resource usage, logs, networking, billing and chat | React ESM and types |
 | `@websoft9/blocks` | Header, Hero, FeatureGrid, Pricing, FAQ, CTA and Footer | React ESM and types |
 
