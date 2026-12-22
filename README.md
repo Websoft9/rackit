@@ -40,7 +40,7 @@ Run `pnpm bundle` (or `make bundle`) to build two archives in `dist/`: the stati
 
 The documentation site is exported as static files to `apps/docs/out` and deployed as static assets of Cloudflare Worker `rackit`, configured in `wrangler.jsonc`. No Worker server code or runtime bindings are required.
 
-GitHub Actions builds, tests and deploys on every successful push to `main` to the `preview` environment. Previews use a Cloudflare Worker version alias (`preview-rackit.<subdomain>.workers.dev`) and do not change production traffic. Publishing a package release through **Package release** deploys the production Worker (`rackit`) to the `production` environment. Run **Verify design system** manually on `main` to deploy to the chosen `preview` or `production` environment. Configure both GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; the token needs deploy access to the existing `rackit` Worker.
+GitHub Actions builds, tests and deploys on every successful push to `main` to the `preview` environment. Previews use a Cloudflare Worker version alias (`preview-rackit.<subdomain>.workers.dev`) and do not change production traffic; the action log, notice and job summary show the preview URL. Publishing a package release through **Package release** deploys the production Worker (`rackit`) to the `production` environment. Run **Verify design system** manually on `main` to deploy to the chosen `preview` or `production` environment. Configure both GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; the token needs deploy access to the existing `rackit` Worker.
 
 For a local deployment, create the connector file, fill in the Cloudflare credentials and run `make deploy` (builds and deploys):
 

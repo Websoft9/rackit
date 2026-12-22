@@ -47,7 +47,11 @@ jobs:
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.environment == 'preview')
     needs: verify
     runs-on: ubuntu-latest
-    environment: preview
+    environment:
+      name: preview
+      url: ${{ steps.preview-url.outputs.url }}
+    env:
+      WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.jsonl
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -65,6 +69,21 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Publish preview URL
+        id: preview-url
+        run: |
+          url=$(jq -r 'select(.type == "version-upload") | .preview_alias_url // .preview_url' "$WRANGLER_OUTPUT_FILE_PATH" | tail -n 1)
+          if [ -z "$url" ] || [ "$url" = "null" ]; then
+            echo "::error::Could not read the preview URL from Wrangler output"
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Preview URL::$url"
+          {
+            echo "### Preview deployed"
+            echo
+            echo "[$url]($url)"
+          } >> "$GITHUB_STEP_SUMMARY"
   deploy-production:
     if: |
       github.event_name == 'workflow_dispatch' &&
