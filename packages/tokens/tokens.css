@@ -1,0 +1,64 @@
+:root {
+
+  --w9-space-xs: 4px;
+  --w9-space-sm: 8px;
+  --w9-space-md: 16px;
+  --w9-space-lg: 24px;
+  --w9-space-xl: 32px;
+
+  --w9-radius-sm: 6px;
+  --w9-radius-md: 8px;
+  --w9-radius-lg: 14px;
+  --w9-radius-pill: 999px;
+
+  --w9-font-sans: Inter Variable, Inter, system-ui, PingFang SC, Microsoft YaHei, sans-serif;
+  --w9-font-mono: ui-monospace, Consolas, monospace;
+
+  --w9-text-sm: 0.875rem;
+  --w9-text-body: 1rem;
+  --w9-text-title: 1.5rem;
+  --w9-text-display: 3.5rem;
+
+  --w9-duration-fast: 150ms;
+
+  --w9-shadow-sm: 0px 2px 6px 0px rgb(0 0 0 / 0.08);
+  --w9-blue-50: #eff5ff;
+  --w9-blue-100: #dbe8ff;
+  --w9-blue-200: #b9d0ff;
+  --w9-blue-300: #90b4ff;
+  --w9-blue-400: #6290ff;
+  --w9-blue-500: #436afa;
+  --w9-blue-600: #294fe4;
+  --w9-blue-700: #203fc4;
+  --w9-blue-800: #1f3799;
+  --w9-blue-900: #1d3177;
+  --w9-blue-950: #141e49;
+}
+:root, [data-theme="light"] {
+  --w9-color-primary: #294fe4;
+  --w9-color-on-primary: #ffffff;
+  --w9-color-ink: #10182d;
+  --w9-color-muted: #53627b;
+  --w9-color-surface: #ffffff;
+  --w9-color-wash: #f6f8fc;
+  --w9-color-line: #dfe5ef;
+  --w9-color-control: #788399;
+  --w9-color-accent: #edf3ff;
+  --w9-color-success: #06754b;
+  --w9-color-warning: #935000;
+  --w9-color-danger: #be233d;
+}
+[data-theme="dark"] {
+  --w9-color-primary: #92b4ff;
+  --w9-color-on-primary: #0b1633;
+  --w9-color-ink: #f2f5ff;
+  --w9-color-muted: #b1bfd7;
+  --w9-color-surface: #111829;
+  --w9-color-wash: #192338;
+  --w9-color-line: #303e59;
+  --w9-color-control: #8596b3;
+  --w9-color-accent: #20345d;
+  --w9-color-success: #57dfad;
+  --w9-color-warning: #ffc76e;
+  --w9-color-danger: #ff93a4;
+}

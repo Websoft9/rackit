@@ -1,0 +1,6 @@
+---
+name: websoft9-marketing
+description: Compose localized Websoft9 marketing pages with reusable sections.
+---
+
+Read approved content and routes first. Use a single H1 in Hero, then FeatureGrid, Pricing, FAQ and CTA as needed from @websoft9/blocks. Wrap in data-w9="marketing". Use a real link for navigation, a button for actions. Bind plans, pricing periods and claims to supplied data. Preserve CMS locale fallbacks, heading order and canonical URLs. Check long English titles, Chinese punctuation, image alt text, mobile stacking and every CTA destination.

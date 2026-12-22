@@ -1,0 +1,43 @@
+{
+  "blue": {
+    "50": "#eff5ff",
+    "100": "#dbe8ff",
+    "200": "#b9d0ff",
+    "300": "#90b4ff",
+    "400": "#6290ff",
+    "500": "#436afa",
+    "600": "#294fe4",
+    "700": "#203fc4",
+    "800": "#1f3799",
+    "900": "#1d3177",
+    "950": "#141e49"
+  },
+  "light": {
+    "primary": "#294fe4",
+    "on-primary": "#ffffff",
+    "ink": "#10182d",
+    "muted": "#53627b",
+    "surface": "#ffffff",
+    "wash": "#f6f8fc",
+    "line": "#dfe5ef",
+    "control": "#788399",
+    "accent": "#edf3ff",
+    "success": "#06754b",
+    "warning": "#935000",
+    "danger": "#be233d"
+  },
+  "dark": {
+    "primary": "#92b4ff",
+    "on-primary": "#0b1633",
+    "ink": "#f2f5ff",
+    "muted": "#b1bfd7",
+    "surface": "#111829",
+    "wash": "#192338",
+    "line": "#303e59",
+    "control": "#8596b3",
+    "accent": "#20345d",
+    "success": "#57dfad",
+    "warning": "#ffc76e",
+    "danger": "#ff93a4"
+  }
+}

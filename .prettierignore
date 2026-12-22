@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/out
+**/.next
+apps/docs/public
+pnpm-lock.yaml
+packages/tokens/tokens.css
+packages/tokens/design.json
+packages/styles/tailwind.css

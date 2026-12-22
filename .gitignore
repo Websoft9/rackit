@@ -1,0 +1,11 @@
+node_modules
+.next
+out/
+dist/
+apps/docs/public/
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+*.tgz
+.env*

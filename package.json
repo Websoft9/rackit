@@ -1,0 +1,48 @@
+{
+  "name": "websoft9-design-system",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "cms": "node scripts/cms.mjs",
+    "check:cms": "node scripts/check-cms.mjs",
+    "consumer": "pnpm prepare:site && node scripts/consumer.mjs",
+    "bundle": "pnpm consumer && pnpm build && node scripts/bundle.mjs",
+    "prepare:site": "node scripts/build.mjs",
+    "dev": "pnpm prepare:site && next dev apps/docs --webpack",
+    "build": "pnpm prepare:site && next build apps/docs --webpack && pnpm build:storybook",
+    "storybook": "pnpm prepare:site && storybook dev -p 6006 -c apps/storybook",
+    "build:storybook": "storybook build -c apps/storybook -o apps/docs/out/storybook",
+    "test": "pnpm prepare:site && tsc --noEmit && node scripts/check-registry.mjs && node --import tsx --test tests/*.test.tsx",
+    "e2e": "playwright test",
+    "changeset": "changeset",
+    "release": "pnpm test && changeset publish"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "lucide-react": "1.95.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "radix-ui": "1.9.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@changesets/cli": "^2.29.0",
+    "@playwright/test": "^1.58.0",
+    "@storybook/react-vite": "10.3.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "postcss": "^8",
+    "prettier": "^3.6.0",
+    "serve": "^14",
+    "storybook": "10.3.1",
+    "tailwindcss": "4.3.5",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vite": "7.3.8"
+  }
+}

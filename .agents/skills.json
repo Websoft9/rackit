@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "recommended": [
+    {
+      "id": "websoft9-design",
+      "description": "Use Websoft9 tokens and components.",
+      "source": { "type": "local", "path": ".agents/skills/websoft9-design" }
+    },
+    {
+      "id": "websoft9-marketing",
+      "description": "Build marketing pages.",
+      "source": { "type": "local", "path": ".agents/skills/websoft9-marketing" }
+    },
+    {
+      "id": "websoft9-dashboard",
+      "description": "Build product and cloud interfaces.",
+      "source": { "type": "local", "path": ".agents/skills/websoft9-dashboard" }
+    },
+    {
+      "id": "websoft9-accessibility",
+      "description": "Review accessibility.",
+      "source": { "type": "local", "path": ".agents/skills/websoft9-accessibility" }
+    }
+  ],
+  "profiles": {
+    "frontend": {
+      "description": "All Websoft9 frontend skills",
+      "skills": ["websoft9-design", "websoft9-marketing", "websoft9-dashboard", "websoft9-accessibility"]
+    },
+    "website": {
+      "description": "Websoft9 websites",
+      "skills": ["websoft9-design", "websoft9-marketing", "websoft9-accessibility"]
+    },
+    "product": {
+      "description": "Websoft9 products",
+      "skills": ["websoft9-design", "websoft9-dashboard", "websoft9-accessibility"]
+    }
+  }
+}

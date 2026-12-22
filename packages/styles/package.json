@@ -1,0 +1,20 @@
+{
+  "name": "@websoft9/styles",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./*": "./*"
+  },
+  "files": [
+    "*.css",
+    "*.json",
+    "*.svg"
+  ],
+  "dependencies": {
+    "@websoft9/tokens": "workspace:^"
+  }
+}
