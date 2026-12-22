@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "terms": {
+    "App": "应用",
+    "Server": "服务器",
+    "Region": "区域",
+    "Deployment": "部署",
+    "Backup": "备份",
+    "Running": "运行中",
+    "Stopped": "已停止",
+    "Deploying": "部署中",
+    "Failed": "失败",
+    "Warning": "警告",
+    "Pending": "等待中",
+    "Updating": "更新中",
+    "Unknown": "未知"
+  },
+  "guides": [
+    {
+      "id": "brand.identity",
+      "page": "brand-introduction",
+      "when": { "en": "Introducing Websoft9", "zh": "介绍 Websoft9 时" },
+      "action": {
+        "en": "Write Websoft9 in both languages. Describe what people can do: choose an app, deploy it to a server and check its status. Keep the platform name separate from the app publisher’s name.",
+        "zh": "中英文均写作 Websoft9。用具体任务介绍产品：选择应用、部署到服务器、查看运行状态。区分平台名称与应用发布者。"
+      },
+      "check": {
+        "en": "Can a reader tell who provides the platform and which app they are deploying?",
+        "zh": "读者能否分清平台提供方和要部署的应用？"
+      }
+    },
+    {
+      "id": "brand.voice",
+      "page": "brand-voice",
+      "when": { "en": "Writing a headline or call to action", "zh": "撰写标题或行动号召时" },
+      "action": {
+        "en": "Lead with a task. Use sentence case in English and natural word order in Chinese. Describe the next step. Only promise a deployment time, price or level of availability when a verified source supports it.",
+        "zh": "先说用户要完成的任务。英文仅句首和专名大写，中文按自然语序表达。写清下一步。部署耗时、价格和可用性承诺必须有可核实的依据。"
+      },
+      "check": {
+        "en": "Follow the call to action. Does its label describe the destination or immediate result?",
+        "zh": "点击行动入口，核对文案是否准确描述目标页面或直接结果。"
+      }
+    },
+    {
+      "id": "brand.logo",
+      "page": "brand",
+      "when": { "en": "Placing the logo", "zh": "放置标志时" },
+      "action": {
+        "en": "Use the horizontal SVG on light surfaces. On dark surfaces, pair the original gradient symbol with high-contrast text. Preserve proportions and leave about one quarter of the symbol width clear on each side. Keep partner marks separate.",
+        "zh": "浅色背景使用横版 SVG。深色背景使用原始渐变图形搭配高对比度文字。保持原比例，四周留白约为图形宽度的四分之一。合作伙伴标志应独立展示。"
+      },
+      "check": {
+        "en": "At a symbol width of 40 px, allow 10 px of clear space. Use alt=\"Websoft9\" for a standalone logo and alt=\"\" next to the same visible name.",
+        "zh": "图形宽 40 px 时留白 10 px。独立标志使用 alt=\"Websoft9\"，旁边已有同名文字时使用 alt=\"\"。"
+      }
+    },
+    {
+      "id": "brand.visual",
+      "page": "brand-visual",
+      "when": { "en": "Combining brand color and type", "zh": "搭配品牌色与字体时" },
+      "action": {
+        "en": "Use primary with on-primary for the main action. Keep body text in ink on surface. Use Inter for Latin text and system fallbacks for Chinese. Reserve the logo gradient for the original artwork.",
+        "zh": "主操作使用 primary 背景搭配 on-primary 文字。正文使用 surface 背景和 ink 文字。拉丁文字用 Inter，中文使用系统回退字体。标志渐变仅用于原始图稿。"
+      },
+      "check": {
+        "en": "Switch themes. The action should stay legible and status should remain identifiable by text and icon.",
+        "zh": "切换主题，检查主操作是否清晰，状态能否通过文字和图标辨认。"
+      }
+    },
+    {
+      "id": "brand.imagery",
+      "page": "brand-imagery",
+      "when": { "en": "Selecting a screenshot, illustration or photo", "zh": "选择截图、插画或照片时" },
+      "action": {
+        "en": "Use current screenshots for steps, diagrams for relationships and licensed photos for real settings. Record the source and rights. Use sample data and remove account details, credentials and private URLs before capture.",
+        "zh": "操作步骤用当前版本截图，关系用示意图，真实场景用授权照片。记录来源和使用权。截图前改用示例数据，移除账户信息、凭据和私有网址。"
+      },
+      "check": {
+        "en": "Describe the takeaway in nearby text. Hide decorative artwork from assistive technology and verify that a still frame communicates the result.",
+        "zh": "用相邻文字说明要点。对辅助技术隐藏装饰图，确认静态画面也能传达结果。"
+      }
+    },
+    {
+      "id": "layout.density",
+      "page": "layout",
+      "when": { "en": "Choosing page density", "zh": "选择页面密度时" },
+      "action": {
+        "en": "Set data-w9 on the feature wrapper. Use product for readings, documentation for prose and marketing for discovery. Let cards stack as space shrinks. Keep horizontal scrolling inside tables or code blocks.",
+        "zh": "在功能容器设置 data-w9。数据读数选 product，长文选 documentation，产品介绍选 marketing。容器变窄时卡片改为单列。仅表格或代码块内部允许横向滚动。"
+      },
+      "check": {
+        "en": "At 375 px, can a long translated heading wrap without pushing actions off screen?",
+        "zh": "在 375 px 宽度下，翻译后的长标题能否换行并保留所有操作？"
+      }
+    },
+    {
+      "id": "interaction.feedback",
+      "page": "interaction",
+      "when": { "en": "Communicating a change of state", "zh": "表达交互状态变化时" },
+      "action": {
+        "en": "Keep keyboard focus visible. Pair selection with an indicator and accessible state. Explain disabled actions nearby. Use duration-fast for brief feedback and honor reduced motion.",
+        "zh": "保留清晰的键盘焦点。选中项同时提供视觉标记和辅助技术可读的状态。在禁用操作旁解释原因。短反馈使用 duration-fast，尊重减少动态效果偏好。"
+      },
+      "check": {
+        "en": "With motion reduced, use Tab and the arrow keys. Can you locate focus, identify the selected tab and understand why an action is unavailable?",
+        "zh": "启用减少动态效果，用 Tab 和方向键操作，能否定位焦点、识别选项并理解操作不可用的原因？"
+      }
+    },
+    {
+      "id": "type.hierarchy",
+      "page": "typography",
+      "when": { "en": "Setting a reading hierarchy", "zh": "建立阅读层级时" },
+      "action": {
+        "en": "Use display for a short campaign headline, title for sections, body for instructions and sm for dense readings. Use regular weight for prose, semibold for actions and monospace for commands and logs.",
+        "zh": "短宣传标题用 display，章节标题用 title，说明文字用 body，密集读数用 sm。正文使用常规字重，操作使用半粗体，命令和日志使用等宽字体。"
+      },
+      "check": {
+        "en": "Check heading order independently of size. Allow Chinese headings to wrap with normal letter spacing at 200% zoom.",
+        "zh": "单独检查标题语义层级。在 200% 缩放下，中文标题应保持正常字距并自动换行。"
+      }
+    },
+    {
+      "id": "content.recovery",
+      "page": "ui-writing",
+      "when": { "en": "Writing an actionable error", "zh": "撰写错误提示时" },
+      "action": {
+        "en": "Name the affected resource, give the known cause and offer a safe next step. Keep user input. Use a verb and object for actions and omit the final period on buttons.",
+        "zh": "指出受影响的资源、已知原因和安全的下一步。保留用户输入。按钮用动词加对象，末尾不加句号。"
+      },
+      "check": {
+        "en": "Can someone fix the problem without interpreting an error code or guessing whether changes were saved?",
+        "zh": "用户能否直接修复问题，并知道更改是否已保存？"
+      }
+    },
+    {
+      "id": "content.terms",
+      "page": "terminology",
+      "when": { "en": "Naming an app or reporting its status", "zh": "显示应用名称或状态时" },
+      "action": {
+        "en": "Keep product names, versions and identifiers unchanged. Translate the visible status with the glossary. Map provider states in the consumer. Unknown means the state could not be determined.",
+        "zh": "产品名称、版本和标识符保持原样。按术语表翻译可见状态。由业务应用映射云厂商状态。“未知”表示无法确定当前状态。"
+      },
+      "check": {
+        "en": "Compare the same deployment in the marketplace and console. Its name, version and state should agree in both languages.",
+        "zh": "对比应用市场和控制台里的同一部署。切换语言后，名称、版本和状态仍应一致。"
+      }
+    },
+    {
+      "id": "content.formats",
+      "page": "formats",
+      "when": { "en": "Displaying a timestamp or charge", "zh": "显示时间或费用时" },
+      "action": {
+        "en": "Use the viewer’s locale and show the time zone for operational events. Format the supplied amount and currency together. Include the billing period for recurring prices. A language switch must preserve the instant and currency.",
+        "zh": "按用户语言格式化，运维事件注明时区。金额和币种使用业务提供的值，周期性费用注明计费周期。切换语言时保持时间点和币种不变。"
+      },
+      "check": {
+        "en": "Compare the English and Chinese examples. Can you identify the same time, amount, currency and period?",
+        "zh": "对照中英文示例，能否确认时间、金额、币种和周期一致？"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "deployment.failed",
+      "component": "deployment-status",
+      "when": { "en": "A deployment fails", "zh": "部署失败时" },
+      "action": {
+        "en": "Use Failed with a localized label. Keep the failed step and timestamp visible beside the status. Link to redacted logs if available.",
+        "zh": "使用 Failed 状态和本地化标签。在状态旁保留失败步骤和时间。如有脱敏日志，提供查看入口。"
+      },
+      "check": {
+        "en": "Hide status colors. Can you still identify the failure and the affected step?",
+        "zh": "隐藏状态颜色后，能否看出部署失败以及失败发生在哪一步？"
+      }
+    },
+    {
+      "id": "resource.missing-reading",
+      "component": "resource-usage",
+      "when": { "en": "A resource reading is missing", "zh": "缺少资源读数时" },
+      "action": {
+        "en": "Show the resource name and “Unknown” in place of the meter. Reserve 0% for a measured zero.",
+        "zh": "显示资源名称和“未知”，隐藏进度条。只有读数确实为零时才显示 0%。"
+      },
+      "check": {
+        "en": "Compare a missing CPU reading with a measured 0%. Can you distinguish them with a screen reader?",
+        "zh": "用屏幕阅读器对比缺失的 CPU 读数和实测的 0%，能否区分两者？"
+      }
+    },
+    {
+      "id": "action.delete-app",
+      "component": "button",
+      "when": { "en": "Deleting an application permanently", "zh": "永久删除应用时" },
+      "action": {
+        "en": "Name the application and explain what data will be lost in a confirmation dialog. Label the danger button “Delete app” and offer Cancel.",
+        "zh": "在确认对话框中写明应用名称和将丢失的数据。危险操作按钮标为“删除应用”，并提供“取消”选项。"
+      },
+      "check": {
+        "en": "Press Escape before confirming. The app should remain intact and focus should return to the trigger.",
+        "zh": "确认前按 Escape，应用应保持原样，焦点应返回触发按钮。"
+      }
+    }
+  ]
+}

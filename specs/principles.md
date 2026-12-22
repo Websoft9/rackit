@@ -1,13 +1,17 @@
-# 页面与组件原则
+# Page and component principles
 
-| 场景 | 页面组合 | 约束 |
+| Context | Page elements | Guidelines |
 |---|---|---|
-| marketing | Header → Hero → FeatureGrid → Pricing → FAQ → CTA → Footer | 一个 H1，优先展示最重要的动作；价格、周期、币种由 CMS 提供 |
-| product | Dashboard、Table、DeploymentStatus、ResourceUsage、Tabs | 优先读数、状态、操作；高风险动作先确认，失败时保留上下文 |
-| documentation | 目录、标题、示例、代码、下一步 | 章节可直达，保留可复制文本，窄屏仅在代码和表格容器内横向滚动 |
+| `marketing` | Header → Hero → FeatureGrid → Pricing → FAQ → CTA → Footer | Use one H1 and emphasize the primary action. Get prices, billing periods and currencies from the CMS. |
+| `product` | Dashboard, Table, DeploymentStatus, ResourceUsage, Tabs | Prioritize readings, status and actions. Confirm high-risk operations and preserve context on failure. |
+| `documentation` | Contents, headings, examples, code and next steps | Link directly to sections and keep text selectable. On narrow screens, confine horizontal scrolling to code and table containers. |
 
-先选 `data-w9` 场景，再按 4、8、16、24、32px 节奏布局。组件边界使用 `line`，交互控件使用 `control`。用 `radius-sm/md/lg/pill` 区分紧凑元素、按钮、分组与标签。过渡默认 150ms，尊重系统减少动态效果设置。
+Choose the `data-w9` context first. Space elements at 4, 8, 16, 24 and 32px intervals. Use `line` for component boundaries and `control` for interactive controls. Apply the `sm`, `md`, `lg` and `pill` radius tokens to compact elements, buttons, groups and badges respectively. Default transitions to 150ms and respect reduced-motion preferences.
 
-云产品的运行状态用 `Running`、`Stopped`、`Deploying`、`Failed`、`Warning`、`Pending`、`Updating`。业务适配层将供应商原始状态转换为明确值。无读数时展示未知状态，避免以 0 替代。部署流程显示步骤、时间和结果；日志仅接收已脱敏文本。费用与下载地址由业务方提供。聊天示例由调用者控制消息与等待状态。
+## Cloud interfaces
 
-新需求优先在业务项目内实现。第二个真实场景出现后，再评估是否抽取为通用组件。公共接口变化需给出迁移示例，避免消费者跟踪主分支。
+Map provider states to `Running`, `Stopped`, `Deploying`, `Failed`, `Warning`, `Pending` or `Updating` in the application adapter. Label missing readings as unknown instead of substituting zero. Show deployment steps, timestamps and results. Pass only redacted text to log views. The application supplies charges and download URLs and controls chat messages and pending states.
+
+## Shared components
+
+Start new features in the consuming application. Once a second real use case emerges, assess whether to extract a shared component. Include migration examples for public API changes. Consumers should use versioned releases rather than tracking the main branch.

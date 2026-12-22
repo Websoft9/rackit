@@ -1,0 +1,385 @@
+import { AppCard, DeploymentStatus, ResourceUsage } from '@websoft9/components'
+import { Button, Table, Tabs } from '@websoft9/ui'
+import base from '@websoft9/tokens/base.json'
+import palette from '@websoft9/tokens/palette.json'
+import guidance from '../../../specs/design-rules.json'
+import { Stack } from './Art'
+import './guide.css'
+
+type Entry = (typeof guidance.guides)[number]
+const app = { name: 'PostgreSQL', version: '17', status: 'Running' } as const
+
+export function AppIdentity({ zh, view }: { zh: boolean; view: 'marketplace' | 'dashboard' }) {
+  const servers = [
+    { ...app, server: 'web-01', cpu: 32 },
+    { name: 'Redis', version: '8', status: 'Updating', server: 'db-02', cpu: 62 },
+  ] as const
+  const status = (value: (typeof servers)[number]['status']) => (
+    <DeploymentStatus status={value} label={zh ? guidance.terms[value] : value} />
+  )
+  return (
+    <div data-w9="product" className="identity-example">
+      {view === 'marketplace' ? (
+        <div className="w9-grid">
+          {servers.map((item) => (
+            <AppCard key={item.server} name={item.name} version={item.version}>
+              {status(item.status)}
+            </AppCard>
+          ))}
+          <AppCard name="Nginx" version="1.28" />
+        </div>
+      ) : (
+        <>
+          <div className="server-table">
+            <Table
+              label={zh ? '服务器' : 'Servers'}
+              columns={zh ? ['服务器', '应用', '状态', 'CPU'] : ['Server', 'App', 'Status', 'CPU']}
+              rows={servers.map((item) => [
+                item.server,
+                `${item.name} ${item.version}`,
+                status(item.status),
+                <ResourceUsage label="CPU" value={item.cpu} />,
+              ])}
+            />
+          </div>
+          <div className="server-cards">
+            {servers.map((item) => (
+              <AppCard key={item.server} name={item.name} version={item.version}>
+                <div className="w9-row">
+                  <code>{item.server}</code>
+                  {status(item.status)}
+                </div>
+                <ResourceUsage label="CPU" value={item.cpu} />
+              </AppCard>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+function Example({ page, zh }: { page: string; zh: boolean }) {
+  const t = (en: string, cn: string) => (zh ? cn : en)
+  switch (page) {
+    case 'brand-introduction':
+      return (
+        <>
+          <div className="brand-stage">
+            <div>
+              <img src="/mark.svg" width="48" alt="" />
+              <strong>Websoft9</strong>
+              <span>
+                {t(
+                  'Deploy PostgreSQL on your server. Follow each step from the console.',
+                  '通过 Websoft9 将 PostgreSQL 部署到你的服务器，并在控制台跟踪每一步。',
+                )}
+              </span>
+            </div>
+            <Stack />
+          </div>
+          <h2>{t('Start with the task', '从任务开始')}</h2>
+          <div className="listing">
+            <a href="#brand-voice">{t('Write a headline', '撰写标题')}</a>
+            <a href="#brand">{t('Download the logo', '下载标志')}</a>
+            <a href="#brand-visual">{t('Choose colors and type', '选择色彩与字体')}</a>
+            <a href="#brand-imagery">{t('Prepare imagery', '准备图像')}</a>
+          </div>
+        </>
+      )
+    case 'brand':
+      return (
+        <>
+          <div className="w9-grid">
+            {(['light', 'dark'] as const).map((theme) => (
+              <div key={theme}>
+                <div
+                  className="logo-sample"
+                  style={{ background: palette[theme].surface, color: palette[theme].ink }}
+                >
+                  {theme === 'light' ? (
+                    <img src="/websoft9.svg" width="200" alt="Websoft9" />
+                  ) : (
+                    <>
+                      <img src="/mark.svg" width="40" alt="" />
+                      Websoft9
+                    </>
+                  )}
+                </div>
+                <a download href={theme === 'light' ? '/websoft9.svg' : '/mark.svg'}>
+                  {theme === 'light' ? t('Horizontal logo', '横版标志') : t('Symbol only', '仅图形标志')}{' '}
+                  · SVG ↓
+                </a>
+              </div>
+            ))}
+          </div>
+          <h2>{t('Trademark use', '商标使用')}</h2>
+          <p>
+            {t(
+              'Keep the original colors and proportions. Avoid rotation, shadows and new wordmarks. The code license does not grant permission to imply endorsement or use Websoft9 as another product’s identity.',
+              '保持原色与比例，避免旋转、添加阴影或重绘字标。代码许可未授权暗示官方背书或将 Websoft9 作为其他产品的标识。',
+            )}
+          </p>
+        </>
+      )
+    case 'brand-voice':
+      return (
+        <>
+          <Table
+            label={t('Voice by context', '不同场景的语气')}
+            columns={zh ? ['场景', '避免', '建议'] : ['Context', 'Avoid', 'Use']}
+            rows={
+              zh
+                ? [
+                    ['官网 · 具体', '一键搞定一切', '在自己的服务器上部署 PostgreSQL'],
+                    ['市场 · 直接', '立即体验', '浏览应用'],
+                    ['控制台 · 冷静', '糟糕！出错了！', '端口 443 已被占用。请选择其他端口。'],
+                  ]
+                : [
+                    [
+                      'Website · specific',
+                      'Do everything in one click',
+                      'Deploy PostgreSQL on your own server',
+                    ],
+                    ['Marketplace · direct', 'Get started now', 'Browse apps'],
+                    [
+                      'Console · calm',
+                      'Oops! Something went wrong!',
+                      'Port 443 is in use. Choose another port.',
+                    ],
+                  ]
+            }
+          />
+          <p>
+            {t(
+              'Keep names such as Websoft9 and PostgreSQL unchanged. Use full sentences for instructions and short labels for navigation.',
+              '保留 Websoft9、PostgreSQL 等名称的原始拼写。说明使用完整句子，导航使用简短标签。',
+            )}
+          </p>
+          <a href="#ui-writing">{t('UI writing', '界面文案')} →</a>
+        </>
+      )
+    case 'brand-visual':
+      return (
+        <>
+          <div className="w9-grid">
+            {(['light', 'dark'] as const).map((theme) => (
+              <div
+                key={theme}
+                className="w9-panel"
+                style={{ background: palette[theme].surface, color: palette[theme].ink }}
+              >
+                <strong style={{ fontSize: 'var(--w9-text-title)' }}>Websoft9</strong>
+                <p>{t('Choose an app to deploy.', '选择要部署的应用。')}</p>
+                <Button
+                  asChild
+                  style={{ background: palette[theme].primary, color: palette[theme]['on-primary'] }}
+                >
+                  <a href="#marketplace">{t('Browse apps', '浏览应用')}</a>
+                </Button>
+                <p>
+                  <code>primary · {palette[theme].primary}</code>
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="w9-row">
+            <a href="#colors">{t('Color tokens', '颜色变量')} →</a>
+            <a href="#typography">{t('Type scale', '字号层级')} →</a>
+          </div>
+        </>
+      )
+    case 'brand-imagery':
+      return (
+        <>
+          <div className="brand-stage">
+            <div>
+              <strong>{t('From app to server', '从应用到服务器')}</strong>
+              <span>
+                {t(
+                  'Use layered shapes to explain how app, runtime and infrastructure fit together. Label the layers in text when their order matters.',
+                  '用分层图形说明应用、运行环境与基础设施之间的关系。顺序重要时，用文字标注各层。',
+                )}
+              </span>
+            </div>
+            <Stack />
+          </div>
+          <h2>{t('Motion and still images', '动态与静态展示')}</h2>
+          <p>
+            {t(
+              'Show one change at a time. Keep the result visible after motion stops. For a deployment, show the final status and time even when animation is disabled. Caption spoken instructions.',
+              '一次展示一个变化，动效结束后保留结果。即使禁用动画，也要显示部署的最终状态和时间。为语音说明提供字幕。',
+            )}
+          </p>
+          <a href="#interaction">{t('Interaction states', '交互状态')} →</a>
+        </>
+      )
+    case 'layout':
+      return (
+        <>
+          <div className="w9-grid">
+            {['product', 'documentation', 'marketing'].map((context) => (
+              <div key={context} data-w9={context} className="w9-panel">
+                <code>{context}</code>
+                <p>{t('Manage applications across cloud regions', '管理多个云区域中的应用')}</p>
+                <small>
+                  space-md · {context === 'product' ? 12 : context === 'marketing' ? 20 : 16}px
+                </small>
+              </div>
+            ))}
+          </div>
+          <p>
+            {t(
+              'Use w9-grid for equal columns and w9-row for wrapping actions. The grid stacks when two 200 px columns and their gap no longer fit. Keep the resource name before the status and actions.',
+              '等宽列用 w9-grid，可换行操作用 w9-row。容器放不下两列 200 px 加列间距时，网格转为单列。按资源名称、状态、操作的顺序排列。',
+            )}
+          </p>
+        </>
+      )
+    case 'interaction':
+      return (
+        <div className="demo">
+          <Tabs
+            key={zh ? 'zh' : 'en'}
+            label={t('Deployment', '部署')}
+            items={{
+              [t('Settings', '设置')]: (
+                <>
+                  <Button disabled>{t('Deploy app', '部署应用')}</Button>
+                  <p>{t('Select a server to enable deployment.', '选择服务器后即可部署。')}</p>
+                </>
+              ),
+              [t('History', '历史')]: t('No deployments yet.', '暂无部署记录。'),
+            }}
+          />
+          <Button asChild variant="outline">
+            <a href="#button">{t('Explore button states', '查看按钮状态')}</a>
+          </Button>
+          <p>
+            {t(
+              'Hover or focus the link. Keyboard focus has a visible outline. Hover feedback takes ',
+              '悬停或聚焦链接。键盘焦点有清晰轮廓。悬停反馈时长为 ',
+            )}
+            {base.duration.fast.$value.value} ms{t(' with motion enabled.', '（已开启动效时）。')}
+          </p>
+        </div>
+      )
+    case 'typography':
+      return (
+        <>
+          {Object.entries(base.text).map(([key, token]) =>
+            typeof token !== 'string' ? (
+              <div className="type-sample" key={key}>
+                <code>
+                  {key} · {token.$value.value}
+                  {token.$value.unit}
+                </code>
+                <p style={{ fontSize: `var(--w9-text-${key})` }}>
+                  {t('Websoft9 Cloud Apps', 'Websoft9 云应用')}
+                </p>
+              </div>
+            ) : null,
+          )}
+          <p>
+            {t(
+              'Body line height: 1.6 for product and marketing, 1.72 for documentation.',
+              '正文行高：产品与营销页为 1.6，文档为 1.72。',
+            )}
+          </p>
+          <code>font: var(--w9-text-body)/1.6 var(--w9-font-sans);</code>
+        </>
+      )
+    case 'ui-writing':
+      return (
+        <>
+          <div className="demo">
+            <strong>{t('Changes to web-01 were not saved.', 'web-01 的更改未保存。')}</strong>
+            <p>
+              {t(
+                'Port 443 is in use. Choose another port and save again.',
+                '端口 443 已被占用。请选择其他端口并重新保存。',
+              )}
+            </p>
+            <code>{t('Action: Change port', '操作：更改端口')}</code>
+          </div>
+          <h2>{t('Empty and pending states', '空状态与等待状态')}</h2>
+          <p>
+            {t(
+              'Empty: “No backups yet. Create a backup before upgrading.” Pending: “Creating backup for web-01…” Only offer Retry after a confirmed failure.',
+              '空状态：“暂无备份。请先创建备份再升级。” 等待状态：“正在为 web-01 创建备份……” 仅在确认失败后提供重试。',
+            )}
+          </p>
+          <a href="#brand-voice">{t('Voice & style', '语气与写法')} →</a>
+        </>
+      )
+    case 'terminology':
+      return (
+        <>
+          <div className="w9-row">
+            <a href="#marketplace">{t('Marketplace', '应用市场')} →</a>
+            <a href="#dashboard">{t('Dashboard', '控制台')} →</a>
+          </div>
+          <Table
+            label={t('Cloud terms', '云产品术语')}
+            columns={['English', '中文']}
+            rows={Object.entries(guidance.terms)}
+          />
+          <p>
+            {t(
+              'Keep API identifiers in code. Display Unknown as text outside the status badge when no supported state matches.',
+              '代码中保留 API 标识符。如果无法匹配支持的状态，直接显示“未知”文本。',
+            )}
+          </p>
+        </>
+      )
+    case 'formats': {
+      const locale = zh ? 'zh-CN' : 'en-US'
+      const instant = '2026-05-14T08:30:00Z'
+      const price = new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: 'USD',
+        currencyDisplay: 'code',
+      }).format(29)
+      return (
+        <div className="demo">
+          <code>{instant}</code>
+          <p>
+            <time dateTime={instant}>
+              {new Intl.DateTimeFormat(locale, {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+                timeZone: 'UTC',
+              }).format(new Date(instant))}{' '}
+              UTC
+            </time>
+          </p>
+          <code>29 · USD</code>
+          <p>
+            {price} {t('per month', '每月')}
+          </p>
+          <small>
+            {t(
+              'Sample data. Use the billing system’s amount, currency and period.',
+              '仅为示例。金额、币种和周期以计费系统为准。',
+            )}
+          </small>
+        </div>
+      )
+    }
+  }
+}
+
+export function Guide({ guide, zh }: { guide: Entry; zh: boolean }) {
+  const locale = zh ? 'zh' : 'en'
+  return (
+    <div className="guide">
+      <Example page={guide.page} zh={zh} />
+      <h2>{guide.when[locale]}</h2>
+      <p>{guide.action[locale]}</p>
+      <div className="guide-check">
+        <strong>{zh ? '验证：' : 'Check: '}</strong>
+        {guide.check[locale]}
+      </div>
+    </div>
+  )
+}

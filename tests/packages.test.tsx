@@ -5,6 +5,24 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { Button } from '../packages/ui/index'
 import { ResourceUsage, DeploymentStatus, LogViewer } from '../packages/components/index'
 import palette from '../packages/tokens/palette.json'
+import guidance from '../specs/design-rules.json'
+test('design rules are bilingual, unique and distributed with the registry', () => {
+  const read = (name: string) => readFileSync('apps/docs/public/' + name, 'utf8')
+  assert.deepEqual(JSON.parse(read('design-rules.json')), guidance)
+  assert.equal(guidance.version, 1)
+  const components = new Set<string>(JSON.parse(read('items.json')))
+  const ids = new Set<string>()
+  assert.ok(guidance.rules.length)
+  for (const rule of [...guidance.rules, ...guidance.guides]) {
+    if ('component' in rule) assert.ok(components.has(rule.component), rule.component)
+    else assert.ok(rule.page.trim())
+    assert.ok(rule.id.trim() && !ids.has(rule.id), rule.id)
+    ids.add(rule.id)
+    for (const field of [rule.when, rule.action, rule.check]) {
+      assert.ok(field.en.trim() && field.zh.trim(), rule.id)
+    }
+  }
+})
 test('semantic contrast in both themes', () => {
   function lum(hex: string) {
     return hex

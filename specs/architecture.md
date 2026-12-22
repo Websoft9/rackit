@@ -1,14 +1,18 @@
-# 工程架构与交付
+# Architecture and releases
 
-## 依赖方向
+## Package dependencies
 
-`brand` 与 `tokens` 无运行时依赖。`styles` 消费 tokens；Tailwind v4 映射为独立入口，使用者无需引入全局 reset。`ui` 采用 shadcn/ui 的源码分发与组合方式，在 Radix Dialog、Tabs、Switch 和 Slot 上实现控件。Input、Select 与 Table 使用原生元素。`components` 依赖 ui，`blocks` 仅需 React。Next.js 静态文档站是完整工作区的消费者；Storybook 在 Vite 中独立验证展示。
+`brand` and `tokens` have no runtime dependencies. `styles` uses the tokens and exposes Tailwind CSS v4 mappings through a separate entry point. Consumers can use the styles without a global reset.
 
-源文件 `base.json` 和 `palette.json` 经 `scripts/build.mjs` 输出 DTCG 结构和 CSS。品牌原图、生成变量及组件源文件是版本化交付物。`apps/docs/public/`、`apps/docs/out/`、`dist/` 由构建生成。不要直接修改。JS 包输出 ESM 及类型，React 与 React DOM 由消费者提供。
+`ui` follows the shadcn/ui approach to composition and source distribution. It uses Radix Dialog, Tabs, Switch and Slot, and native elements for Input, Select and Table. `components` depends on `ui`. `blocks` only needs React. The static Next.js documentation site consumes the workspace packages. Storybook previews components independently with Vite.
+
+`scripts/build.mjs` converts `base.json` and `palette.json` into DTCG tokens and CSS. Track the original brand assets, generated tokens and component sources in Git. The build generates `apps/docs/public/`, `apps/docs/out/` and `dist/`; edit the source files instead of these directories. JavaScript packages ship ESM and type declarations. Consuming applications supply React and React DOM.
 
 ## Registry
 
-`scripts/registry.mjs` 用 TypeScript 语法树为每个组件导出生成独立源文件，包含其本地依赖。`registry.json` 是索引，`r/<name>.json` 对应单项。`pnpm test` 对每一项独立检查类型和未使用导入。Registry 依赖 npm 的样式与基础包，正式安装前需完成 npm 发布。配置示例（正式域名可用后合并到消费者的 `components.json`）：
+`scripts/registry.mjs` uses the TypeScript syntax tree to generate a source file for each exported component, including its local dependencies. `registry.json` lists all entries. Each entry is available at `r/<name>.json`. `pnpm test` checks types and unused imports for each entry independently.
+
+Publish the required style and UI packages to npm before distributing registry items. Once the registry domain is live, merge this configuration into the consuming application's `components.json`:
 
 ```json
 {
@@ -20,15 +24,15 @@
 npx shadcn@latest add @websoft9/app-card
 ```
 
-样式入口 `@websoft9/styles/theme.css` 由应用引入一次。npm 管理的组件通过依赖版本升级；从 Registry 取得的源码由消费者维护，记录来源版本，升级时人工合并差异。项目内避免同一组件同时使用两种分发方式。
+Import `@websoft9/styles/theme.css` once per application. Choose one distribution method per component. Upgrade npm components through dependency versions. For registry components, record the source version and merge upstream changes into the local copy during upgrades.
 
-## 发布
+## Releases
 
-1. 运行 `pnpm changeset` 并记录兼容性和迁移说明。六个包使用固定版本组。CI 在推送和 PR 上执行构建、类型、打包、可访问性及视觉测试。
-2. `Package release` 为 main 分支的手动工作流。需先在 GitHub 配置 `npm` 环境、具有 `@websoft9` 发布权限的 `NPM_TOKEN` 以及创建版本 PR 的权限。Changesets 在存在变更记录时生成版本 PR；版本合入后再次运行发布。首次运行前核对 scope 所有权和包名可用性，无变更记录时可直接发布尚未发布的包。
-3. `Verify design system` 手动从 main 运行会把 `apps/docs/out` 交给 GitHub Pages。配置 Pages 来源为 GitHub Actions、独立域名 `design.websoft9.com`、DNS 和 HTTPS。静态资源使用根路径，亦可把该目录发布到其他独立站点根路径。子路径部署需另外适配。
-4. 升级时固定消费者锁文件。回滚网站可重新部署上一版构建；npm 回滚先恢复消费者锁文件，再发布修复版本。不要覆写已发布版本。
+1. Run `pnpm changeset` and describe compatibility and migration steps. All six packages share a fixed version group. CI checks builds, types, packaging, accessibility and visual changes on pushes and pull requests.
+2. Check npm scope ownership and package name availability. Configure the GitHub `npm` environment, an `NPM_TOKEN` with publish access to `@websoft9`, and permission to open release pull requests. Run **Package release** manually on `main`. Changesets opens a version pull request if changesets are pending. After merging, run the workflow again to publish. With no pending changesets, the workflow can publish any unpublished versions immediately.
+3. Configure the Cloudflare Worker `rackit` from `wrangler.jsonc` to serve the static export in `apps/docs/out`. Set up the GitHub `cloudflare` environment with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, and attach `design.websoft9.com` to the Worker. Run **Verify design system** manually on `main` to build, test and deploy. The site uses root-relative assets at the domain root; subpath hosting requires path changes. For local deployment, create `.secrets/.env.cloudflare` with `make connector NAME=cloudflare` and run `make deploy`.
+4. Commit the consuming application's lockfile on each upgrade. To roll back a site, redeploy the previous build. For npm, restore the consumer lockfile and publish a corrected version. Never overwrite a published version.
 
-## 其他项目
+## Consumer responsibilities
 
-官网按 `scripts/cms.mjs` 生成适配文件，保留旧的选择器和布局。控制台、市场、客户中心和 AI 产品在各自仓库绑定真实数据、路由、权限、重试和本地化。Agent Skills 由 `.agents/skills/websoft9-*/SKILL.md` 原样分发；外部 manifest 的 Git URL 和 ref 应以实际发布仓库与标签为准。
+`scripts/cms.mjs` generates website integration files while preserving existing selectors and layouts. The console, marketplace, customer portal and AI applications own their data, routing, permissions, retries and localization. Distribute `.agents/skills/websoft9-*/SKILL.md` unchanged. External manifests should reference the actual release repository and tag.

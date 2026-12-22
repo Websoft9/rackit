@@ -1,9 +1,14 @@
 # Websoft9 Design System
 
+Start with `specs/master-plan.md`. Apply matching `specs/design-rules.json` rules and report checks by ID. Use `specs/references.md` to select external guidance for unresolved decisions.
+
 Use the local `websoft9-design` skill for UI changes. Add `websoft9-marketing`, `websoft9-dashboard` or `websoft9-accessibility` according to the task. Read `specs/` first.
 
+- Use English by default for documentation, interface copy, examples and contributor guidance. Keep Chinese translations available through the language selector and respect explicit language preferences.
 - Keep brand and semantic values in `packages/tokens/base.json` and `palette.json`. Run `pnpm prepare:site`. Commit generated `design.json`, `tokens.css`, `tailwind.css` and `mark.svg` with their inputs. Never edit generated files directly.
 - Reuse `packages/ui` controls and `packages/styles/theme.css`. Preserve keyboard interaction and focus. Keep cloud credentials, API calls, mutations and authentication outside this repository.
 - Add an example to `apps/docs/app/catalog.tsx` and a Storybook story for new views. Registry entries come from named exports. Keep one declaration per top-level statement and use named imports. Validate every entry with `pnpm test`.
 - Run `pnpm consumer`, `pnpm build`, `pnpm e2e` after public changes. Review screenshots before accepting updates. Include a changeset for public package changes.
+- Run `make help` for grouped task shortcuts. `make dev`, `make test`, `make build`, `make consumer` and `make deploy` wrap the matching pnpm scripts. The static site deploys to Cloudflare Worker `rackit` via `wrangler.jsonc`.
+- Store external app credentials in ignored `.secrets/.env.<name>` files. Generate them with `make connector NAME=<name|all>` from `config/connectors/<name>.env`; check status with `make connectors`. Never commit `.secrets/` or `.env*` files.
 - Work only in this checkout unless explicitly authorized. Do not publish packages, change DNS or deploy as part of a local build.

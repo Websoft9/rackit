@@ -246,7 +246,7 @@ export default function Page() {
                 <h2>{t('Resources', '资源')}</h2>
                 <div className="listing">
                   {pages
-                    .filter((p) => p.id === 'resources')
+                    .filter((p) => p.id === 'resources' || p.key === 'brand')
                     .map(({ key, icon: Icon, title, name }) => (
                       <a href={'#' + key} key={key}>
                         <Icon />

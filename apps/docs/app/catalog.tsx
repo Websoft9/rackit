@@ -31,10 +31,20 @@ import {
   CodeXml,
   TerminalSquare,
   Server,
+  Feather,
+  Image,
+  Languages,
+  CalendarClock,
+  LayoutGrid,
+  MousePointerClick,
+  PenLine,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import palette from '@websoft9/tokens/palette.json'
 import registryNames from '../public/items.json'
+import guidance from '../../../specs/design-rules.json'
+import { CpuReadings } from './CpuReadings'
+import { Guide, AppIdentity } from './Guide'
 import uiPackage from '../../../packages/ui/package.json'
 export const groups = [
   [
@@ -48,6 +58,18 @@ export const groups = [
     ],
   ],
   [
+    'brand-system',
+    'Brand',
+    '品牌',
+    [
+      ['brand-introduction', 'Brand introduction', '品牌介绍', BookOpen],
+      ['brand-voice', 'Voice & style', '语气与写法', Feather],
+      ['brand', 'Logo & downloads', '标志与下载', Package],
+      ['brand-visual', 'Visual language', '视觉语言', Palette],
+      ['brand-imagery', 'Imagery & motion', '图像与动效', Image],
+    ],
+  ],
+  [
     'foundations',
     'Foundations',
     '设计基础',
@@ -55,6 +77,8 @@ export const groups = [
       ['colors', 'Colors', '色彩', Palette],
       ['typography', 'Typography', '字体', Type],
       ['spacing', 'Spacing', '间距', MoveHorizontal],
+      ['layout', 'Layout & density', '布局与密度', LayoutGrid],
+      ['interaction', 'Interaction states', '交互状态', MousePointerClick],
       ['radius', 'Radius & shadows', '圆角与阴影', Blend],
       ['icons', 'Icons', '图标', Shapes],
       ['accessibility', 'Accessibility', '无障碍', Accessibility],
@@ -92,11 +116,20 @@ export const groups = [
     ],
   ],
   [
+    'content',
+    'Content',
+    '内容规范',
+    [
+      ['ui-writing', 'UI writing', '界面文案', PenLine],
+      ['terminology', 'Cloud terminology', '云产品术语', Languages],
+      ['formats', 'Dates & prices', '日期与价格', CalendarClock],
+    ],
+  ],
+  [
     'resources',
     'Resources',
     '资源',
     [
-      ['brand', 'Brand assets', '品牌资产', Package],
       ['registry', 'Registry', '组件分发', Blocks],
       ['skills', 'Agent skills', '智能体技能', CodeXml],
     ],
@@ -143,11 +176,7 @@ function Chat() {
     />
   )
 }
-const servers: Parameters<typeof Cloud.Dashboard>[0]['servers'] = [
-  { name: 'web-01', status: 'Running', cpu: 32 },
-  { name: 'db-02', status: 'Updating', cpu: 62 },
-]
-const examples: Record<string, [ReactNode, string]> = {
+const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string]> = {
   button: [
     <div className="w9-row">
       <Button>Primary</Button>
@@ -213,8 +242,12 @@ const examples: Record<string, [ReactNode, string]> = {
     `<DeploymentStatus status="Running" />`,
   ],
   'resource-usage': [
-    <Cloud.ResourceUsage label="CPU" value={32} />,
-    `<ResourceUsage label="CPU" value={32} />`,
+    (zh) => <CpuReadings unknown={zh ? '未知' : 'Unknown'} />,
+    `function Cpu({ cpu, label, unknown }) {
+  return cpu == null
+    ? <span>{label} · {unknown}</span>
+    : <ResourceUsage label={label} value={cpu} />
+}`,
   ],
   operations: [
     <Tabs
@@ -239,8 +272,12 @@ const examples: Record<string, [ReactNode, string]> = {
     `<RegionSelector regions={['ap-southeast-1','eu-west-1']} />`,
   ],
   dashboard: [
-    <Cloud.Dashboard servers={servers} />,
-    `<Dashboard servers={[{name:'web-01',status:'Running',cpu:32}]} />`,
+    (zh) => <AppIdentity zh={zh} view="dashboard" />,
+    `<AppCard name="PostgreSQL" version="17">
+  <code>web-01</code>
+  <DeploymentStatus status="Running" />
+  <ResourceUsage label="CPU" value={32} />
+</AppCard>`,
   ],
   'customer-portal': [
     <Cloud.CustomerPortal
@@ -252,12 +289,10 @@ const examples: Record<string, [ReactNode, string]> = {
   ],
   'ai-chat': [<Chat />, `<AiChat messages={messages} onSend={sendMessage} />`],
   marketplace: [
-    <div className="w9-grid">
-      {['Redis', 'PostgreSQL', 'Nginx'].map((name, i) => (
-        <Cloud.AppCard key={name} name={name} version={['8', '17', '1.28'][i]} />
-      ))}
-    </div>,
-    `<div className="w9-grid"><AppCard name="Redis" version="8" /></div>`,
+    (zh) => <AppIdentity zh={zh} view="marketplace" />,
+    `<AppCard name="PostgreSQL" version="17">
+  <DeploymentStatus status="Running" />
+</AppCard>`,
   ],
   marketing: [
     <div data-w9="marketing">
@@ -327,12 +362,25 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
       : 'components'
   if (examples[id]) {
     const [preview, code] = examples[id]
+    const locale = zh ? 'zh' : 'en'
     const names = [...new Set([...code.matchAll(/<([A-Z]\w+)/g)].map((m) => m[1]))]
     return (
       <>
         <h2>{t('Live preview', '实时预览')}</h2>
-        <div className="demo">{preview}</div>
-        <h2>{t('Usage', '用法')}</h2>
+        <div className="demo">{typeof preview === 'function' ? preview(zh) : preview}</div>
+        {guidance.rules
+          .filter((rule) => rule.component === id)
+          .map((rule) => (
+            <section key={rule.id}>
+              <h2>{rule.when[locale]}</h2>
+              <p>{rule.action[locale]}</p>
+              <p>
+                <strong>{t('Check: ', '验证：')}</strong>
+                {rule.check[locale]}
+              </p>
+            </section>
+          ))}
+        <h2>{id === 'dashboard' ? t('Compact server card', '紧凑型服务器卡片') : t('Usage', '用法')}</h2>
         <Code>
           {(names.length ? `import { ${names.join(', ')} } from '@websoft9/${packageName}'\n\n` : '') +
             code}
@@ -344,6 +392,8 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
       </>
     )
   }
+  const guide = guidance.guides.find((item) => item.page === id)
+  if (guide) return <Guide guide={guide} zh={zh} />
   switch (id) {
     case 'installation':
       return (
@@ -414,17 +464,6 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
           </a>
         </>
       )
-    case 'typography':
-      return (
-        <>
-          {['display', 'title', 'body', 'sm'].map((k) => (
-            <p key={k} style={{ fontSize: `var(--w9-text-${k})` }}>
-              Websoft9 云应用 · {k}
-            </p>
-          ))}
-          <Code>font: var(--w9-text-body)/1.6 var(--w9-font-sans);</Code>
-        </>
-      )
     case 'spacing':
       return (
         <>
@@ -481,26 +520,6 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
           <a href="#dialog">Dialog →</a>
         </>
       )
-    case 'brand':
-      return (
-        <>
-          <div className="demo">
-            <img
-              width="220"
-              src="/websoft9.svg"
-              alt="Websoft9"
-              style={{ background: 'white', height: 'auto', maxWidth: '100%' }}
-            />
-          </div>
-          <a href="/websoft9.svg" download>
-            Websoft9 SVG ↓
-          </a>{' '}
-          ·{' '}
-          <a href="/mark.svg" download>
-            Mark SVG ↓
-          </a>
-        </>
-      )
     case 'registry':
       return (
         <>
@@ -524,6 +543,11 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
     case 'skills':
       return (
         <>
+          <p>
+            <a href="/design-rules.json" download>
+              {t('Design rules for agents', '智能体设计规则')} (JSON)
+            </a>
+          </p>
           {['design', 'marketing', 'dashboard', 'accessibility'].map((s) => (
             <p key={s}>
               <a href={`/websoft9-${s}.md`} download="SKILL.md">

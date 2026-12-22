@@ -1,11 +1,14 @@
-# WCAG 2.2 AA 验收
+# WCAG 2.2 AA checks
 
-自动测试覆盖语义色、几个关键页面和弹窗的 axe 规则、焦点返回、搜索、主题、移动导航与视觉快照。每次合并前检查 `pnpm test`、`pnpm build`、`pnpm e2e`。Linux Chrome 基准图位于 `tests/docs.spec.ts-snapshots/`。有意更新视觉设计时运行 `pnpm e2e --update-snapshots` 并逐张评审。
+Run `pnpm test`, `pnpm build` and `pnpm e2e` before merging. Automated checks cover semantic colors, axe rules on selected pages and dialogs, focus restoration, search, themes, mobile navigation and visual snapshots.
 
-人工验收清单：
+Linux Chrome reference images live in `tests/docs.spec.ts-snapshots/`. For intentional visual changes, run `pnpm e2e --update-snapshots` and review each image.
 
-1. 仅用键盘依次访问全部操作；焦点可见，遮罩不挡焦点，Escape 能关闭弹窗并返回触发器。
-2. 屏幕阅读器检查标题层级、表头、对话框标题、状态变化、输入错误和图片替代文本。图标按钮需要可访问名称。
-3. 普通文本对比度至少 4.5:1，大字和必要控件边界至少 3:1。明暗模式分别检查悬浮、选中、禁用、失败等状态。
-4. 320px 宽、200% 缩放、中英文长文本、减少动画、高对比度和触控场景下检查回流与可操作性。目标尺寸至少 24×24 CSS px 或满足间距要求。
-5. 自动化通过仅代表已覆盖场景。完整合规结论需要真实内容、设备和辅助技术验证。
+## Manual review
+
+1. Reach every action using only the keyboard. Keep focus visible and unobscured. Verify that Escape closes dialogs and returns focus to the trigger.
+2. Use a screen reader to check heading order, table headers, dialog titles, status updates, input errors and image alternatives. Give icon buttons accessible names.
+3. Check contrast ratios of at least 4.5:1 for ordinary text and 3:1 for large text and essential control boundaries. Review hover, selected, disabled and error states in both themes.
+4. Check reflow and interaction at 320px width and 200% zoom. Test long English and Chinese text, reduced motion, high contrast and touch input. Targets should measure at least 24×24 CSS pixels or meet the spacing exception.
+
+Automated results apply only to the tested scenarios. Assess conformance with real content, devices and assistive technologies.

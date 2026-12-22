@@ -1,12 +1,14 @@
 # Websoft9 Design System
 
-Websoft9 官网、云控制台、应用市场、客户中心和文档共用的设计基础。CSS 变量可单独使用；React 19 项目可按需接入交互组件、云产品视图与营销区块。当前版本为本地工作区版本，npm、Registry 域名及 GitHub Pages 的上线状态由发布方管理。
+Websoft9 shares design tokens, components and page layouts across its website, cloud console, marketplace, customer portal and documentation. Use the CSS variables in any framework, or add React 19 components for interactive controls, cloud management and marketing pages.
+
+English is the default language. Use the language selector in the documentation header to switch to Chinese. The site remembers your choice.
 
 ![Design system overview](tests/docs.spec.ts-snapshots/overview-linux.png)
 
-## 本地运行
+## Run locally
 
-Node.js 24、pnpm 10.30.3、Google Chrome（浏览器测试）。在仓库根目录执行：
+Use Node.js 24 and pnpm 10.30.3. Browser tests also require Google Chrome. From the repository root, run:
 
 ```sh
 corepack enable pnpm
@@ -14,47 +16,70 @@ pnpm install --frozen-lockfile
 pnpm dev                         # http://localhost:3000
 ```
 
-开发时另开终端运行 `pnpm storybook`（端口 6006）。修改 packages 源文件后重新执行 `pnpm prepare:site` 刷新编译产物和 Registry。生产静态站含 Storybook，无需另起服务：
+Or use the grouped shortcuts: run `make help` to list them, `make dev` for the documentation site and `make storybook` for the component explorer on port 6006. After editing package sources, run `make prepare` (or `pnpm prepare:site`) to rebuild packages and registry entries.
+
+External apps use local connector files. Run `make connectors` to check their status, and `make connector NAME=cloudflare` (or `npm`, `github`, `all`) to create `.secrets/.env.<name>` from the tracked templates in `config/connectors/`. Fill in credentials locally; `.secrets/` is ignored by Git.
+
+## Build and test
 
 ```sh
-pnpm test                        # 生成、类型检查、Registry 逐项编译、单元测试
-pnpm consumer                    # 打包到 dist/consumer，独立安装并执行 SSR
-pnpm bundle                      # 生成 dist 下站点和本地 npm 安装包两份 tar.gz
-pnpm build                       # Next 静态导出 + Storybook
-pnpm e2e                         # 页面、交互、axe、Linux Chrome 视觉回归
+pnpm test                        # Generate assets, check types and registry items, run unit tests
+pnpm consumer                    # Install local tarballs in dist/consumer and test server rendering
+pnpm build                       # Export the static documentation site and Storybook
+pnpm e2e                         # Run browser, axe and visual regression tests on the build
+pnpm deploy                      # Upload the built apps/docs/out to Cloudflare Worker rackit
 pnpm exec serve apps/docs/out -l 4173
 ```
 
-访问 `/`、`/#installation`、`/#dashboard`、`/#registry`、`/storybook/`。`Ctrl/⌘ K` 搜索页面，右上角切换中英文界面及明暗主题。业务示例为静态样本或本地交互，未连接真实云服务、账单或 AI 模型。
+Open [the overview](http://localhost:4173/), [installation guide](http://localhost:4173/#installation), [dashboard](http://localhost:4173/#dashboard), [registry](http://localhost:4173/#registry) or [Storybook](http://localhost:4173/storybook/). Press `Ctrl+K` or `⌘K` to search. Use the header controls to change language or theme. Examples use sample data and local interactions. They do not access live cloud services, billing systems or AI models.
 
-## 使用方式
+Run `pnpm bundle` (or `make bundle`) to build two archives in `dist/`: the static site and a local installation kit with package tarballs and agent skills.
 
-| 包 | 用途 | 入口 |
+## Deploy
+
+The documentation site is exported as static files to `apps/docs/out` and deployed as static assets of Cloudflare Worker `rackit`, configured in `wrangler.jsonc`. No Worker server code or runtime bindings are required. Run **Verify design system** manually on `main` to build, test and deploy through GitHub Actions; configure the GitHub `cloudflare` environment with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+For a local deployment, create the connector file, fill in the Cloudflare credentials and run `make deploy` (builds and deploys):
+
+```sh
+make connector NAME=cloudflare
+make deploy
+```
+
+## Packages
+
+| Package | Purpose | Entry points |
 |---|---|---|
-| `@websoft9/brand` | 标志 | `mark.svg`、`websoft9.svg` |
-| `@websoft9/tokens` | 跨框架变量 | `tokens.css`、`design.json` |
-| `@websoft9/styles` | 作用域组件 CSS、Tailwind v4 映射 | `theme.css`、`tailwind.css` |
-| `@websoft9/ui` | Button、Input、Select、Switch、Badge、Dialog、Tabs、Table | React ESM + 类型 |
-| `@websoft9/components` | 应用、部署、资源、日志、网络、客户中心、对话 | React ESM + 类型 |
-| `@websoft9/blocks` | Header、Hero、FeatureGrid、Pricing、FAQ、CTA、Footer | React ESM + 类型 |
+| `@websoft9/brand` | Logos and symbols | `mark.svg`, `websoft9.svg` |
+| `@websoft9/tokens` | Framework-independent design tokens | `tokens.css`, `design.json` |
+| `@websoft9/styles` | Scoped component styles and Tailwind CSS v4 mappings | `theme.css`, `tailwind.css` |
+| `@websoft9/ui` | Button, Input, Select, Switch, Badge, Dialog, Tabs and Table | React ESM and types |
+| `@websoft9/components` | Apps, deployments, resource usage, logs, networking, billing and chat | React ESM and types |
+| `@websoft9/blocks` | Header, Hero, FeatureGrid, Pricing, FAQ, CTA and Footer | React ESM and types |
 
-本地接入可参考 `dist/consumer/package.json` 的 tarball 和 overrides，或同工作区 `apps/docs/package.json` 的 `workspace:^`。发布后安装 `pnpm add @websoft9/styles @websoft9/ui`：
+For local development, see the tarball references and overrides in `dist/consumer/package.json` or the `workspace:^` dependencies in `apps/docs/package.json`. After the npm release, install the basic controls with `pnpm add @websoft9/styles @websoft9/ui`.
 
 ```tsx
 import '@websoft9/styles/theme.css'
 import { Button } from '@websoft9/ui'
 
 export default function Home() {
-  return <main data-w9="product"><Button>部署应用</Button></main>
+  return <main data-w9="product"><Button>Deploy app</Button></main>
 }
 ```
 
-在 `<html>` 设置 `data-theme="dark"` 或 `light`。使用 Tailwind v4 时，在主 CSS 的 `@import 'tailwindcss';` 后依次引入 `@websoft9/styles/theme.css` 和 `@websoft9/styles/tailwind.css`，可使用 `text-w9-primary`、`bg-w9-surface`。非 React 页面直接使用 `@websoft9/tokens/tokens.css`，或从静态站同目录下载 `theme.css` 与 `tokens.css`。
+Set `data-theme="dark"` or `data-theme="light"` on `<html>`. For Tailwind CSS v4, import `tailwindcss`, `@websoft9/styles/theme.css` and `@websoft9/styles/tailwind.css` in that order in your main stylesheet. This enables utilities such as `text-w9-primary` and `bg-w9-surface`.
 
-`examples/` 提供 Next.js、React 和原生 HTML 片段。`pnpm cms ../www.websoft9.com/cms` 读取官网源码，向本仓库 `dist/cms/` 输出与官网目录结构一致的接入文件。`pnpm check:cms` 检查 TSX 语法与桌面、移动端页面样本。合入官网前审阅差异，在官网自己的环境运行 Payload 构建并核对中英文页面。脚本不会修改官网、管理端或数据库。
+For plain CSS, import `@websoft9/tokens/tokens.css` directly or download `theme.css` and `tokens.css` from the static site into the same directory. See `examples/` for Next.js, React and HTML examples.
 
-## 分发与维护
+## Website integration
 
-- [架构、Registry 和发布](specs/architecture.md) · [品牌](specs/brand.md) · [设计原则](specs/principles.md) · [无障碍](specs/accessibility.md)
-- 开发智能体入口：[AGENTS.md](AGENTS.md)。四个 Skill 在 `.agents/skills/`，消费者按目录复制，或在各自 manifest 中引用经验证的 Git tag。
-- 代码沿用 [Apache-2.0](LICENSE)。品牌标志的商标权益见 [品牌说明](packages/brand/README.md)。
+`pnpm cms ../www.websoft9.com/cms` reads the website source and generates matching files under `dist/cms/` in this repository. It leaves the website, admin interface and database untouched. Run `pnpm check:cms` to validate TSX syntax and sample desktop and mobile layouts. Review the changes, build Payload in the website environment and check both English and Chinese pages before merging.
+
+## Maintenance
+
+- [Design system plan](specs/master-plan.md) · [Design references](specs/references.md) · [Shared rules for people and agents](specs/design-rules.json). The documentation site serves the same rules at `/design-rules.json`.
+- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `#brand-introduction`, `#layout` and `#terminology` in the bilingual documentation.
+- [Architecture and releases](specs/architecture.md) · [Brand](specs/brand.md) · [Design principles](specs/principles.md) · [Accessibility](specs/accessibility.md)
+- [Agent instructions](AGENTS.md). Copy the four skill directories under `.agents/skills/` or reference a verified Git tag in the consuming project's manifest.
+- Code is licensed under [Apache-2.0](LICENSE). See the [brand guidelines](packages/brand/README.md) for trademark terms.

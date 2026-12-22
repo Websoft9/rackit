@@ -16,6 +16,7 @@
     "build:storybook": "storybook build -c apps/storybook -o apps/docs/out/storybook",
     "test": "pnpm prepare:site && tsc --noEmit && node scripts/check-registry.mjs && node --import tsx --test tests/*.test.tsx",
     "e2e": "playwright test",
+    "deploy": "wrangler deploy",
     "changeset": "changeset",
     "release": "pnpm test && changeset publish"
   },
@@ -43,6 +44,7 @@
     "tailwindcss": "4.3.5",
     "tsx": "^4.20.0",
     "typescript": "~5.9.3",
-    "vite": "7.3.8"
+    "vite": "7.3.8",
+    "wrangler": "~4.168.0"
   }
 }

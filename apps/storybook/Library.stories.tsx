@@ -1,4 +1,7 @@
 import React from 'react'
+import { CpuReadings } from '../docs/app/CpuReadings'
+import { AppIdentity, Guide } from '../docs/app/Guide'
+import guidance from '../../specs/design-rules.json'
 import '../../packages/styles/theme.css'
 import { Badge, Button, Dialog, Input, Switch, Select, Table, Tabs } from '../../packages/ui/index'
 import * as Cloud from '../../packages/components/index'
@@ -43,6 +46,20 @@ export const Modal = () => (
   <Dialog title="Review" trigger={<Button>Open</Button>}>
     Ready to deploy
   </Dialog>
+)
+export const MissingReading = () => <CpuReadings unknown="Unknown" />
+export const DesignGuides = {
+  args: { page: 'brand-introduction', zh: false },
+  argTypes: { page: { control: 'select', options: guidance.guides.map((entry) => entry.page) } },
+  render: ({ page, zh }: { page: string; zh: boolean }) => (
+    <Guide guide={guidance.guides.find((entry) => entry.page === page)!} zh={zh} />
+  ),
+}
+export const AppAcrossViews = () => (
+  <>
+    <AppIdentity zh={false} view="marketplace" />
+    <AppIdentity zh={false} view="dashboard" />
+  </>
 )
 export const Data = () => (
   <Tabs

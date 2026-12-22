@@ -1,9 +1,41 @@
-# 品牌与视觉资产
+# Brand and visual assets
 
-`packages/brand/websoft9.svg` 来自官网 `source/src/assets/images/logo/w9.svg`，`mark.svg` 提取原图中的独立图形与渐变。横版用于浅色背景；深色场景使用独立图形和高对比文字。图形与相邻文字之间预留约四分之一图形宽度。保持原始宽高比。旁边已有品牌名称时，标志的 `alt` 留空。
+The [Pajamas brand introduction](https://design.gitlab.com/brand-introduction) informed the separation of voice, assets and visual guidance. Websoft9 uses its own artwork, typography and terminology. The five `brand.*` entries in [design-rules.json](design-rules.json) supply the bilingual guides under `#brand-system`. Keep `#brand` as the permanent logo download page.
 
-本版采用新 CMS 主色 `#294fe4`（blue-600），深色模式主色 `#92b4ff`。这是界面主题选择；Logo 保留原有渐变。重点操作搭配 `primary` 与 `on-primary`，正文用 `ink`，说明用 `muted`。避免将旧站的 `#086AD8` 写入新组件。产品状态采用文字、图标和语义色联合表达。
+## Identity and voice
 
-英文字体 Inter Variable，由文档应用本地加载。组件包使用系统回退，中文首选苹方、微软雅黑。正文 16px，密集信息 14px，段落行高 1.6–1.72。中文长标题允许换行，避免对中文使用英文全大写和过紧字距。代码和日志用等宽字体。图标采用 Lucide 16/20/24px，图像使用真实应用素材并保留授权记录。文档首页的分层插图由 `apps/docs/app/Art.tsx` 绘制。
+Write **Websoft9** in both languages. Distinguish the platform from the software it hosts. For example, “Deploy PostgreSQL on your server with Websoft9” identifies the app, environment and platform. Avoid inventing publisher relationships or guarantees.
 
-交付设计工具时使用 `@websoft9/tokens/design.json` 的 DTCG 结构。`light` 与 `dark` 分组对应同名语义变量。导入工具需将这两组映射为模式；色阶、维度和字体可按分组导入。仓库不维护外部 Figma 文件。
+| Context | Emphasis | Example |
+|---|---|---|
+| Website | Outcome the visitor can verify | Deploy an app on your own server |
+| Marketplace | Destination or next decision | Choose a version |
+| Console | Affected resource and safe action | Port 443 is in use. Choose another port. |
+| Documentation | Reproducible step and expected result | Open Logs. The latest deployment appears first. |
+
+Check every claim against the product, CMS or approved offer. Follow [content guidance](content.md) for error messages and localization.
+
+## Logo
+
+`packages/brand/websoft9.svg` comes from the website's `source/src/assets/images/logo/w9.svg`. `mark.svg` preserves the original symbol and gradient. Use the horizontal logo on light backgrounds. On dark backgrounds, pair the symbol with high-contrast text. Leave about a quarter of the symbol's width between it and adjacent text. Preserve the aspect ratio. Use an empty `alt` attribute when the brand name appears beside the image.
+
+## Color
+
+Use `#294fe4` (blue-600) as the primary interface color in light mode and `#92b4ff` in dark mode. Keep the original logo gradient. Pair `primary` with `on-primary` for prominent actions. Use `ink` for body text and `muted` for supporting text. Avoid the legacy website color `#086AD8` in new components. Communicate product status with text, icons and semantic colors together.
+
+## Typography and imagery
+
+The documentation site serves Inter Variable locally. Components fall back to system fonts, including PingFang SC and Microsoft YaHei for Chinese. Use 16px body text, 14px for dense information and a paragraph line height of 1.6–1.72. Allow long Chinese headings to wrap and avoid tight letter spacing or uppercase transformations. Set code and logs in a monospace font.
+
+Use Lucide icons at 16, 20 or 24px. Use authentic application imagery and keep licensing records. The layered illustration on the documentation homepage lives in `apps/docs/app/Art.tsx`.
+
+## Asset review
+
+- Check the horizontal logo and symbol against both backgrounds. Keep the artwork separate from partner marks; never recolor, stretch or add a shadow. See [trademark terms](../packages/brand/README.md).
+- Capture a real workflow with sample data. Record product version, locale, source and usage rights alongside the asset. Review the full frame for private data before publishing.
+- Use arrows and labels to explain dependencies in diagrams. Provide the conclusion in text. Mark decorative illustrations as hidden from assistive technology.
+- For motion, show one transition at a time, caption narration and supply a still result. Verify the same information remains available with reduced motion.
+
+## Design tools
+
+Import `@websoft9/tokens/design.json` using the DTCG format. Map the `light` and `dark` groups to modes of the same semantic variables. Import color scales, dimensions and fonts by group. External Figma files are maintained separately.

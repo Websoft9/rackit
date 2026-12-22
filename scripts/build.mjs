@@ -61,6 +61,7 @@ const pub = 'apps/docs/public'
 mkdirSync(pub + '/r', { recursive: true })
 // Keep Storybook iframe.html query parameters intact in the local static server.
 copyFileSync('scripts/serve.json', `${pub}/serve.json`)
+copyFileSync('specs/design-rules.json', `${pub}/design-rules.json`)
 for (const skill of ['design', 'accessibility', 'marketing', 'dashboard'])
   copyFileSync(`.agents/skills/websoft9-${skill}/SKILL.md`, `${pub}/websoft9-${skill}.md`)
 const logo = read('packages/brand/websoft9.svg')
