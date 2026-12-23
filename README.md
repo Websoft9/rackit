@@ -2,7 +2,7 @@
 
 Websoft9 shares design tokens, components and page layouts across its website, cloud console, marketplace, customer portal and documentation. Use the CSS variables in any framework, or add React 19 components for interactive controls, cloud management and marketing pages.
 
-English is the default language. Use the language selector in the documentation header to switch to Chinese. The site remembers your choice.
+English is the source of truth for design decisions. See [Internationalization](specs/internationalization.md) for multilingual UI examples and the rules v2 migration. A Chinese reference translation is available under Shared foundations → Internationalization.
 
 ![Design system overview](tests/docs.spec.ts-snapshots/overview-linux.png)
 
@@ -32,7 +32,9 @@ pnpm deploy:preview              # Upload a preview of rackit at preview.design.
 pnpm exec serve apps/docs/out -l 4173
 ```
 
-Open [the overview](http://localhost:4173/), [installation guide](http://localhost:4173/#installation), [dashboard](http://localhost:4173/#dashboard), [registry](http://localhost:4173/#registry) or [Storybook](http://localhost:4173/storybook/). Press `Ctrl+K` or `⌘K` to search. Use the header controls to change language or theme. Examples use sample data and local interactions. They do not access live cloud services, billing systems or AI models.
+Open [the overview](http://localhost:4173/), [installation guide](http://localhost:4173/#installation), [dashboard](http://localhost:4173/#dashboard), [registry](http://localhost:4173/#registry) or [Storybook](http://localhost:4173/storybook/). Press `Ctrl+K` or `⌘K` to search. Use the header to change theme. Examples use sample data and local interactions. They do not access live cloud services, billing systems or AI models.
+
+Under [Templates → Reference pages](http://localhost:4173/#reference-pages), choose an app on the [landing page](http://localhost:4173/landing/) and configure it in the [console](http://localhost:4173/applications/). Try **Failed → Manage → Retry deployment** for Nextcloud. Reload to restore the sample data. The Storybook reference stories embed these pages; run `pnpm dev` on port 3000 alongside `pnpm storybook` for local development.
 
 Run `pnpm bundle` (or `make bundle`) to build two archives in `dist/`: the static site and a local installation kit with package tarballs and agent skills.
 
@@ -62,6 +64,8 @@ make deploy
 ```
 
 ## Packages
+
+Start with the [object model](specs/object-model.md) when designing a product view. The [object catalog](specs/object-catalog.json) is included in the installation kit and available at `/object-catalog.json`. See [Objects](http://localhost:4173/#objects) for the searchable catalog, cross-view examples, hosting relationships, independent states and component gaps. In Storybook, open **Websoft9 → Library → Product Objects** and switch the page control.
 
 | Package | Purpose | Entry points |
 |---|---|---|
@@ -94,7 +98,7 @@ For plain CSS, import `@websoft9/tokens/tokens.css` directly or download `theme.
 ## Maintenance
 
 - [Design system plan](specs/master-plan.md) · [Design references](specs/references.md) · [Shared rules for people and agents](specs/design-rules.json). The documentation site serves the same rules at `/design-rules.json`.
-- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `#brand-introduction`, `#layout` and `#terminology` in the bilingual documentation.
+- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `#internationalization`, `#brand-localization`, `#product-localization` and `#terminology`.
 - [Architecture and releases](specs/architecture.md) · [Brand](specs/brand.md) · [Design principles](specs/principles.md) · [Accessibility](specs/accessibility.md)
 - [Agent instructions](AGENTS.md). Copy the four skill directories under `.agents/skills/` or reference a verified Git tag in the consuming project's manifest.
 - Code is licensed under [Apache-2.0](LICENSE). See the [brand guidelines](packages/brand/README.md) for trademark terms.

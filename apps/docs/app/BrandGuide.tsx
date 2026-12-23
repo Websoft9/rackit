@@ -9,6 +9,10 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
     const [mission, ...statements] = guidance.culture.statements
     return (
       <>
+        <p>
+          <a href="#brand-introduction">{t('Current product positioning', '当前产品定位')}</a> ·{' '}
+          {guidance.positioning.statement[locale]}
+        </p>
         <div className="mission">
           <span>{mission.label[locale]}</span>
           <strong>{mission[locale]}</strong>
@@ -35,8 +39,8 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
         <ul>
           <li>
             {t(
-              'Make the first deployment approachable. List prerequisites and explain where the app will run before asking for setup details.',
-              '降低第一次部署的门槛。先列出条件和应用运行位置，再请用户填写配置。',
+              'Explain the prerequisites for the task. State whether the user needs a connected account or a server they manage.',
+              '说明任务的前提条件，明确用户需要连接账号，还是需要自己管理的服务器。',
             )}
           </li>
           <li>

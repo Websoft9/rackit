@@ -1,4 +1,12 @@
 {
-  "cleanUrls": ["/", "/storybook", "/storybook/"],
+  "cleanUrls": [
+    "/",
+    "/storybook",
+    "/storybook/",
+    "/landing",
+    "/landing/",
+    "/applications",
+    "/applications/"
+  ],
   "directoryListing": false
 }

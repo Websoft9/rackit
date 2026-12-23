@@ -1,8 +1,9 @@
 import React from 'react'
 import { CpuReadings } from '../docs/app/CpuReadings'
 import { AppActions, BackupAction, Feedback, ServerForm } from '../docs/app/ProductExamples'
-import { AppIdentity, Guide } from '../docs/app/Guide'
+import { AppIdentity, ContextComparison, Guide } from '../docs/app/Guide'
 import guidance from '../../specs/design-rules.json'
+import { LocaleExamples } from '../docs/app/LocaleExamples'
 import '../../packages/styles/theme.css'
 import { Badge, Button, Dialog, Input, Switch, Select, Table, Tabs } from '../../packages/ui/index'
 import * as Cloud from '../../packages/components/index'
@@ -49,6 +50,25 @@ export const Modal = () => (
   </Dialog>
 )
 export const MissingReading = () => <CpuReadings unknown="Unknown" />
+export const Internationalization = () => <LocaleExamples page="internationalization" />
+export const BrandLocalization = () => <LocaleExamples page="brand-localization" />
+export const ProductLocalization = () => <LocaleExamples page="product-localization" />
+export const ProductObjects = {
+  args: { page: 'object-catalog', zh: false },
+  argTypes: {
+    page: {
+      control: 'select',
+      options: guidance.guides.filter((item) => item.id.startsWith('object.')).map((item) => item.page),
+    },
+  },
+  render: ({ page, zh }: { page: string; zh: boolean }) => (
+    <Guide guide={guidance.guides.find((item) => item.page === page)!} zh={zh} />
+  ),
+}
+export const SharedFoundations = {
+  args: { zh: false, density: 'documentation' },
+  render: ({ zh }: { zh: boolean }) => <ContextComparison zh={zh} />,
+}
 export const FieldsAndValidation = () => <ServerForm />
 export const Alerts = () => <Feedback />
 export const RowConfirmation = () => <AppActions />

@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "ownership": {
+    "native": "Browsers provide HTML behavior. WDS owns markup, labels and defaults.",
+    "primitive": "The provider supplies interaction mechanics. WDS owns composition and defaults.",
+    "integration": "The provider supplies the specialist engine. WDS reviews the adapter and fallback.",
+    "domain": "WDS owns cloud semantics and presentation. Consumers supply data and execute actions.",
+    "brand": "WDS owns marketing layout and hierarchy. Consumers supply localized content and destinations."
+  },
+  "available": [
+    {
+      "name": "Button",
+      "category": "native",
+      "provider": "button + optional Radix Slot",
+      "package": "@websoft9/ui",
+      "use": "Trigger an action; preserve the child element's semantics with asChild."
+    },
+    {
+      "name": "Input",
+      "category": "native",
+      "provider": "input",
+      "package": "@websoft9/ui",
+      "use": "Enter a single value with a visible label."
+    },
+    {
+      "name": "Select",
+      "category": "native",
+      "provider": "select",
+      "package": "@websoft9/ui",
+      "use": "Choose from a short fixed list."
+    },
+    {
+      "name": "Field",
+      "category": "native",
+      "provider": "label + ARIA",
+      "package": "@websoft9/ui",
+      "use": "Associate a control with its hint and validation error."
+    },
+    {
+      "name": "Textarea",
+      "category": "native",
+      "provider": "textarea",
+      "package": "@websoft9/ui",
+      "use": "Enter multiline notes."
+    },
+    {
+      "name": "Checkbox",
+      "category": "native",
+      "provider": "input[type=checkbox]",
+      "package": "@websoft9/ui",
+      "use": "Record a choice to apply later."
+    },
+    {
+      "name": "Alert",
+      "category": "native",
+      "provider": "ARIA status or alert",
+      "package": "@websoft9/ui",
+      "use": "Announce feedback according to urgency."
+    },
+    {
+      "name": "ConfirmDialog",
+      "category": "primitive",
+      "provider": "radix-ui/AlertDialog",
+      "package": "@websoft9/ui",
+      "use": "Confirm irreversible loss with a named target and consequence."
+    },
+    {
+      "name": "Switch",
+      "category": "primitive",
+      "provider": "radix-ui/Switch",
+      "package": "@websoft9/ui",
+      "use": "Apply a binary setting immediately."
+    },
+    {
+      "name": "Badge",
+      "category": "native",
+      "provider": "span",
+      "package": "@websoft9/ui",
+      "use": "Label a category or short attribute."
+    },
+    {
+      "name": "Dialog",
+      "category": "primitive",
+      "provider": "radix-ui/Dialog",
+      "package": "@websoft9/ui",
+      "use": "Present a focused task with a title and a way to close it."
+    },
+    {
+      "name": "Tabs",
+      "category": "primitive",
+      "provider": "radix-ui/Tabs",
+      "package": "@websoft9/ui",
+      "use": "Switch between related panels in place."
+    },
+    {
+      "name": "Table",
+      "category": "native",
+      "provider": "table",
+      "package": "@websoft9/ui",
+      "use": "Display labeled columns and rows with direct actions."
+    },
+    {
+      "name": "DeploymentStatus",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Show a normalized deployment state with an icon and text."
+    },
+    {
+      "name": "ServerStatus",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Show server state using the DeploymentStatus alias."
+    },
+    {
+      "name": "BackupStatus",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Show backup state using the DeploymentStatus alias."
+    },
+    {
+      "name": "AppLogo",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Display application artwork or a fallback icon."
+    },
+    {
+      "name": "AppVersion",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Identify a version beside the application name."
+    },
+    {
+      "name": "AppCard",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Group application identity, version and consumer content."
+    },
+    {
+      "name": "ResourceUsage",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Display a measured percentage. Render missing readings separately in the caller."
+    },
+    {
+      "name": "Dashboard",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Compare server states and measured CPU values."
+    },
+    {
+      "name": "LogViewer",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Display redacted log lines."
+    },
+    {
+      "name": "Terminal",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Combine a log view with a command callback. No terminal emulation."
+    },
+    {
+      "name": "CloudProvider",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Identify the provider and region together."
+    },
+    {
+      "name": "RegionSelector",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Select a region from consumer options."
+    },
+    {
+      "name": "EnvironmentVariable",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Enter a key and masked value."
+    },
+    {
+      "name": "DomainBinding",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Enter a domain for the consumer to validate."
+    },
+    {
+      "name": "PortMapping",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Pair host and container ports."
+    },
+    {
+      "name": "DeploymentTimeline",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "List deployment steps and their states in order."
+    },
+    {
+      "name": "SubscriptionPlan",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Summarize a subscription and its formatted price."
+    },
+    {
+      "name": "CustomerPortal",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Present the current plan and invoice downloads."
+    },
+    {
+      "name": "AiChat",
+      "category": "domain",
+      "provider": "WDS",
+      "package": "@websoft9/components",
+      "use": "Show messages and submit text with a caller-controlled busy state."
+    },
+    {
+      "name": "Header",
+      "category": "brand",
+      "provider": "WDS",
+      "package": "@websoft9/blocks",
+      "use": "Pair brand identity with marketing navigation."
+    },
+    {
+      "name": "Footer",
+      "category": "brand",
+      "provider": "WDS",
+      "package": "@websoft9/blocks",
+      "use": "Group closing content and links."
+    },
+    {
+      "name": "Hero",
+      "category": "brand",
+      "provider": "WDS",
+      "package": "@websoft9/blocks",
+      "use": "Introduce the page with its main heading and primary action."
+    },
+    {
+      "name": "FeatureGrid",
+      "category": "brand",
+      "provider": "WDS",
+      "package": "@websoft9/blocks",
+      "use": "Group related product benefits."
+    },
+    {
+      "name": "Pricing",
+      "category": "brand",
+      "provider": "WDS",
+      "package": "@websoft9/blocks",
+      "use": "Compare plans using consumer prices and actions."
+    },
+    {
+      "name": "FAQ",
+      "category": "brand",
+      "provider": "WDS",
+      "package": "@websoft9/blocks",
+      "use": "Reveal individual answers with native details and summary."
+    },
+    {
+      "name": "CTA",
+      "category": "brand",
+      "provider": "WDS",
+      "package": "@websoft9/blocks",
+      "use": "Present a next step with a section heading."
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Sheet",
+      "category": "primitive",
+      "provider": "radix-ui/Dialog",
+      "priority": "P0",
+      "when": "Editing a resource or user needs a side panel with focus return and retained list context."
+    },
+    {
+      "name": "Collapsible",
+      "category": "primitive",
+      "provider": "radix-ui/Collapsible",
+      "priority": "P1",
+      "when": "Advanced fields or navigation groups require controlled disclosure beyond native details."
+    },
+    {
+      "name": "ObjectIdentity",
+      "category": "domain",
+      "provider": "WDS",
+      "priority": "P0",
+      "when": "Lists and pickers must disambiguate same-name records by type and scope."
+    },
+    {
+      "name": "ObjectPicker",
+      "category": "domain",
+      "provider": "WDS",
+      "priority": "P1",
+      "when": "A searchable relation needs eligibility, scope, selection and an optional inline creation callback."
+    },
+    {
+      "name": "StatusIndicator",
+      "category": "domain",
+      "provider": "WDS",
+      "priority": "P0",
+      "when": "Multiple subjects require explicit state dimensions with observation time and freshness."
+    },
+    {
+      "name": "OperationTimeline",
+      "category": "domain",
+      "provider": "WDS",
+      "priority": "P1",
+      "when": "A failed step and separate retries need timestamps and history across workflows and deployments."
+    },
+    {
+      "name": "TimeRangeSelector",
+      "category": "domain",
+      "provider": "WDS",
+      "priority": "P2",
+      "when": "Monitoring surfaces share intervals, time zones and refresh behavior."
+    },
+    {
+      "name": "Breadcrumb",
+      "category": "native",
+      "provider": "nav + ordered list",
+      "priority": "P1",
+      "when": "Deep resource pages require a predictable path back to their collection."
+    },
+    {
+      "name": "Skeleton",
+      "category": "native",
+      "provider": "CSS + aria-busy",
+      "priority": "P2",
+      "when": "Deferred loading causes measured layout shifts and the eventual structure is predictable."
+    },
+    {
+      "name": "Separator",
+      "category": "native",
+      "provider": "hr or CSS",
+      "priority": "P2",
+      "when": "Repeated semantic or visual boundaries require consistent spacing."
+    },
+    {
+      "name": "ScrollArea",
+      "category": "primitive",
+      "provider": "radix-ui/ScrollArea",
+      "priority": "P2",
+      "when": "Native scrolling cannot satisfy a tested keyboard and layout requirement."
+    },
+    {
+      "name": "DateRangePicker",
+      "category": "primitive",
+      "provider": "React Aria",
+      "priority": "P2",
+      "when": "A custom range requires coordinated dates and localized validation."
+    },
+    {
+      "name": "DropdownMenu",
+      "priority": "P0",
+      "category": "primitive",
+      "provider": "radix-ui/DropdownMenu",
+      "when": "Multiple secondary actions compete for row space; keep primary actions visible."
+    },
+    {
+      "name": "Tooltip",
+      "priority": "P0",
+      "category": "primitive",
+      "provider": "radix-ui/Tooltip",
+      "when": "Supplementary hints need both hover and keyboard focus; keep accessible names independent."
+    },
+    {
+      "name": "Popover",
+      "priority": "P1",
+      "category": "primitive",
+      "provider": "radix-ui/Popover",
+      "when": "An anchored task needs interactive content without blocking the page."
+    },
+    {
+      "name": "Accordion",
+      "category": "primitive",
+      "provider": "radix-ui/Accordion",
+      "when": "Coordinated panel state exceeds native details and FAQ behavior."
+    },
+    {
+      "name": "Pagination",
+      "category": "native",
+      "provider": "nav + links or buttons",
+      "when": "Applications and invoices have real page boundaries, counts and loading behavior."
+    },
+    {
+      "name": "Combobox",
+      "priority": "P1",
+      "category": "primitive",
+      "provider": "React Aria",
+      "when": "Region or application selection requires search and accessible keyboard navigation."
+    },
+    {
+      "name": "DatePicker",
+      "category": "primitive",
+      "provider": "React Aria",
+      "when": "Localized ranges or calendar constraints exceed native date inputs."
+    },
+    {
+      "name": "DataTable",
+      "priority": "P1",
+      "category": "integration",
+      "provider": "TanStack Table",
+      "when": "Resource lists need coordinated sorting, filtering and selection beyond Table."
+    },
+    {
+      "name": "VirtualList",
+      "category": "integration",
+      "provider": "TanStack Virtual",
+      "when": "Measured rendering cost justifies windowing and focus can be preserved."
+    },
+    {
+      "name": "Chart",
+      "category": "integration",
+      "provider": "ECharts or Recharts",
+      "when": "Users need trends across time with a text or table equivalent."
+    },
+    {
+      "name": "CodeEditor",
+      "category": "integration",
+      "provider": "CodeMirror or Monaco",
+      "when": "Configuration editing needs syntax diagnostics beyond Textarea."
+    },
+    {
+      "name": "TerminalEmulator",
+      "category": "integration",
+      "provider": "xterm.js",
+      "when": "Interactive terminal protocols exceed the existing Terminal command form."
+    }
+  ]
+}

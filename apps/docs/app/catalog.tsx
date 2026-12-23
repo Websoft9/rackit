@@ -56,11 +56,15 @@ import {
   AlignLeft,
   Bell,
   ShieldAlert,
+  Workflow,
+  Activity,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import palette from '@websoft9/tokens/palette.json'
+import base from '@websoft9/tokens/base.json'
 import registryNames from '../public/items.json'
 import guidance from '../../../specs/design-rules.json'
+import { ruleText } from './ruleText'
 import { CpuReadings } from './CpuReadings'
 import { Guide, AppIdentity } from './Guide'
 import { AppActions, BackupAction, Feedback, ServerForm } from './ProductExamples'
@@ -97,6 +101,7 @@ export const groups = [
     '品牌界面',
     [
       ['brand-blocks', 'Marketing blocks', '营销区块', Blocks],
+      ['brand-localization', 'Brand localization', '品牌本地化', Languages],
       ['marketing', 'Marketing page', '营销页', PanelsTopLeft],
     ],
   ],
@@ -113,6 +118,7 @@ export const groups = [
       ['radius', 'Radius & shadows', '圆角与阴影', Blend],
       ['icons', 'Icons', '图标', Shapes],
       ['accessibility', 'Accessibility', '无障碍', Accessibility],
+      ['internationalization', 'Internationalization', '国际化', Languages],
     ],
   ],
   [
@@ -136,6 +142,19 @@ export const groups = [
       ['deployment-status', 'Deployment status', '部署状态', CloudIcon],
       ['resource-usage', 'Resource usage', '资源使用', Server],
       ['operations', 'Operations', '运维工具', TerminalSquare],
+      ['product-localization', 'Product localization', '产品本地化', Languages],
+    ],
+  ],
+  [
+    'objects',
+    'Objects',
+    '业务对象',
+    [
+      ['object-catalog', 'Object catalog', '对象目录', Box],
+      ['object-views', 'Object representations', '对象展示', LayoutGrid],
+      ['object-relations', 'Relationships', '对象关系', Workflow],
+      ['object-states', 'State dimensions', '状态维度', Activity],
+      ['object-gaps', 'Component gaps', '组件缺口', ListChecks],
     ],
   ],
   [
@@ -143,6 +162,7 @@ export const groups = [
     'Templates',
     '页面模板',
     [
+      ['reference-pages', 'Reference pages', '完整参考页', PanelsTopLeft],
       ['dashboard', 'Dashboard', '控制台', LayoutDashboard],
       ['marketplace', 'Marketplace', '应用市场', ShoppingBag],
       ['customer-portal', 'Customer portal', '客户中心', UserRound],
@@ -367,14 +387,18 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
           <a href="#marketplace">{zh ? '应用' : 'Apps'}</a>
         </Header>
         <Hero
-          title={zh ? '部署你的第一个应用' : 'Deploy your first app'}
-          description={zh ? '选择应用和运行它的服务器。' : 'Choose an application and a cloud server.'}
+          title={guidance.positioning.headline[zh ? 'zh' : 'en']}
+          description={
+            zh
+              ? '查看每台服务器上的应用及其资源用量。'
+              : 'See which apps run on each server and how much capacity they use.'
+          }
         >
           <Button asChild>
             <a href="#marketplace">{zh ? '浏览应用' : 'Browse apps'}</a>
           </Button>
         </Hero>
-        <h2>{zh ? '工作流程' : 'How it works'}</h2>
+        <h2 className="w9-title">{zh ? '工作流程' : 'How it works'}</h2>
         <FeatureGrid
           features={[
             { title: zh ? '部署' : 'Deploy', body: zh ? '选择应用模板。' : 'Choose a template.' },
@@ -384,7 +408,7 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
             },
           ]}
         />
-        <h2>{zh ? '定价示例' : 'Sample pricing'}</h2>
+        <h2 className="w9-title">{zh ? '定价示例' : 'Sample pricing'}</h2>
         <Pricing
           plans={[
             {
@@ -408,7 +432,7 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
         <Footer>© Websoft9</Footer>
       </div>
     ),
-    `<Hero title="Deploy your first app" description="Choose an application." />`,
+    `<Hero title="${guidance.positioning.headline.en}" description="See which apps run on each server and how much capacity they use." />`,
   ],
   documentation: [
     <article data-w9="documentation">
@@ -442,6 +466,35 @@ export function Code({ children }: { children: string }) {
 }
 export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boolean }) {
   const t = (a: string, b: string) => (zh ? b : a)
+  if (id === 'reference-pages')
+    return (
+      <>
+        <p>
+          {t(
+            'Choose a template on the landing page, then configure it in the console. The demo runs locally with sample data. Reload to reset it.',
+            '在产品介绍页选择模板，进入控制台配置部署。演示使用本地示例数据，刷新即可重置。',
+          )}
+        </p>
+        <div className="w9-grid">
+          <section className="w9-panel" data-w9="marketing">
+            <code>Brand UI</code>
+            <h2 className="w9-title">{t('Product landing page', '产品介绍页')}</h2>
+            <p>{t('Compare apps and sample plans.', '比较应用和示例方案。')}</p>
+            <Button asChild>
+              <a href="/landing/">{t('Explore apps', '浏览应用')} →</a>
+            </Button>
+          </section>
+          <section className="w9-panel" data-w9="product">
+            <code>Product UI</code>
+            <h2 className="w9-title">{t('Application management', '应用管理')}</h2>
+            <p>{t('Filter by Failed and retry Nextcloud.', '筛选失败的应用并重试 Nextcloud。')}</p>
+            <Button asChild>
+              <a href="/applications/">{t('Open console', '打开控制台')} →</a>
+            </Button>
+          </section>
+        </div>
+      </>
+    )
   const packageName = [
     'button',
     'input',
@@ -462,18 +515,36 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
       : 'components'
   if (examples[id]) {
     const [preview, code] = examples[id]
-    const locale = zh ? 'zh' : 'en'
     const names = [...new Set([...code.matchAll(/<([A-Z]\w+)/g)].map((m) => m[1]))]
     return (
       <>
+        {(id === 'dashboard' || id === 'marketing' || id === 'marketplace') && (
+          <Button asChild variant="outline">
+            <a href={id === 'dashboard' ? '/applications/' : '/landing/'}>
+              {t('Open full reference page', '打开完整参考页')} ↗
+            </a>
+          </Button>
+        )}
         <h2>{t('Live preview', '实时预览')}</h2>
-        <div className="demo">{typeof preview === 'function' ? preview(zh) : preview}</div>
+        <div
+          className="demo"
+          data-w9={
+            id === 'marketing' || id === 'marketplace'
+              ? 'marketing'
+              : id === 'documentation'
+                ? 'documentation'
+                : 'product'
+          }
+        >
+          {typeof preview === 'function' ? preview(zh) : preview}
+        </div>
         {guidance.rules
           .filter((rule) => rule.component === id)
+          .map((rule) => ({ ...rule, ...ruleText(rule, zh) }))
           .map((rule) => (
-            <section key={rule.id}>
-              <h2>{rule.when[locale]}</h2>
-              <p>{rule.action[locale]}</p>
+            <section key={rule.id} lang={rule.lang}>
+              <h2>{rule.when}</h2>
+              <p>{rule.action}</p>
               {'api' in rule && (
                 <p>
                   <strong>API: </strong>
@@ -481,8 +552,8 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
                 </p>
               )}
               <p>
-                <strong>{t('Check: ', '验证：')}</strong>
-                {rule.check[locale]}
+                <strong>{rule.lang === 'en' ? 'Check: ' : '验证：'}</strong>
+                {rule.check}
               </p>
             </section>
           ))}
@@ -573,9 +644,12 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
     case 'spacing':
       return (
         <>
-          {['xs', 'sm', 'md', 'lg', 'xl'].map((k, i) => (
+          <a href="#layout">
+            {t('Compare Product UI and Brand UI spacing', '比较产品与品牌界面的间距')}
+          </a>
+          {(['xs', 'sm', 'md', 'lg', 'xl', 'row', 'section', 'control-y'] as const).map((k) => (
             <p key={k}>
-              --w9-space-{k} · {[4, 8, 16, 24, 32][i]}px{' '}
+              --w9-space-{k} · {base.space[k].$value.value}px{' '}
               <span
                 style={{
                   display: 'inline-block',

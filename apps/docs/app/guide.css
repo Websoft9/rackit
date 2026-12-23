@@ -1,6 +1,30 @@
 .guide {
   overflow-wrap: anywhere;
 }
+.locale-count {
+  margin-block-end: var(--w9-space-md);
+  width: fit-content;
+  max-width: 100%;
+}
+.locale-count > select.w9-input {
+  flex: none;
+}
+.context-comparison > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--w9-space-md);
+  justify-items: start;
+  align-content: start;
+}
+.context-comparison > [data-w9='marketing'] {
+  background: var(--w9-color-wash);
+}
+.context-comparison section :is(h2, p) {
+  margin: 0;
+}
+.context-comparison .w9-meter {
+  width: 100%;
+}
 .guide .w9-table {
   overflow-wrap: normal;
 }
@@ -21,13 +45,16 @@
 .marketing-example .w9-hero {
   background: var(--w9-color-accent);
   border-radius: var(--w9-radius-lg);
-  padding: var(--w9-space-lg);
+  padding-inline: var(--w9-space-lg);
+}
+.marketing-example .w9-hero h1 {
+  font-size: clamp(1.75rem, 5vw, var(--w9-text-display));
+}
+.marketing-example:lang(zh) h1 {
+  letter-spacing: normal;
 }
 .marketing-example header {
   justify-content: space-between;
-}
-.marketing-example .w9-hero h1 {
-  font-size: clamp(1.75rem, 4vw, var(--w9-text-display));
 }
 .mission {
   display: grid;

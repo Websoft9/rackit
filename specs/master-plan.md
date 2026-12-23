@@ -1,6 +1,19 @@
 # Websoft9 design system plan
 
-People and agents should reach the same decision from the same evidence. Start with a task: deploy an app from the marketplace, inspect its status in the console and recover from failure. Use sample data. The consuming product owns permissions, requests and retries.
+Start with [Websoft9 product positioning](brand.md#product-positioning). Applications and infrastructure are the two management domains. Use `positioning.statement` in [design-rules.json](design-rules.json) for introductions. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
+
+People and agents should reach the same decision from the same evidence. The current self-hosted example follows one task: deploy an app from the marketplace, inspect its status in the console and recover from failure. For future objects, distinguish hosting arrangements from app capabilities: an AI application can be self-hosted or delivered as SaaS. Model a connection or dependency without assuming a deployment. Use sample data. The consuming product owns permissions, requests and retries.
+
+Use the [six architecture principles and system diagram](architecture.md#architecture-principles) to decide what WDS owns, what to reuse and what stays in the consuming product.
+
+## Phase 4 · Product objects
+
+1. **Discovery:** [AppOS research](product-research/appos.md) records evidence and exclusions. Apply the [object model](object-model.md) before promoting a concept.
+2. **Taxonomy:** [object-catalog.json](object-catalog.json) supplies type IDs, evidence, attributes, state dimensions and allowed relationships. Use `#object-catalog` to explore it.
+3. **Representation:** compare the same identity across views (`#object-views`), inspect [relationships](object-relationships.md) (`#object-relations`) and exercise [independent states](state-model.md) (`#object-states`). Verify a connected account without a server and an unsuccessful update with a running release.
+4. **Component gaps:** review the [candidate decisions](component-strategy.md#product-evidence-and-gaps) and `#object-gaps`. Keep candidates separate from package exports. Run `pnpm test`, `pnpm consumer`, `pnpm build` and `pnpm e2e` before adoption.
+
+Before choosing a control or dependency, follow the [component strategy](component-strategy.md) and check the [catalog](component-catalog.json) for existing exports and evaluation criteria.
 
 ## Choose by task
 
@@ -14,6 +27,12 @@ Start at `#ui-contexts`. [Primer](https://primer.style/) informed this division.
 | Change policy | Campaign composition may vary. Review claims, destinations, artwork rights and translation. | Keep control placement, keyboard paths and APIs stable. Test workflows and supply migration steps for breaking changes. |
 
 `#brand-system` is the identity and writing toolkit for both. `#foundations` supplies shared tokens, interaction conventions and accessibility. `documentation` remains the reading context. In the marketplace, use Brand UI to compare apps and Product UI for installed instances, billing and deployment. Place the boundary at the task transition. Preserve existing hash routes, including `#brand`, `#marketing` and `#patterns` (templates).
+
+## Reference pages
+
+Open `#reference-pages` for two full-page examples. `/landing/` uses Brand UI for discovery, with a Product UI preview inside the hero. Template links carry only an allowlisted app name to `/applications/?app=Redis`. The Product UI page owns local configuration, sample progress, server filtering, activity history and recovery. Both read the same template list and status glossary. Versions, prices, logs and state changes are illustrative. Reloading restores the sample data.
+
+Check `tests/references.spec.ts` when changing the handoff. Verify `brand.composition`, `ui.context`, `layout.density`, `content.terms`, `field.validation`, `resource.missing-reading`, `deployment.failed`, `confirm.destructive` and `table.row-action`. Keep the six-row list searchable with direct actions. Reconsider pagination and a menu only when actual consumer data warrants them.
 
 ## Where decisions belong
 
@@ -36,14 +55,14 @@ These are documentation destinations. Add navigation when there is useful conten
 
 ## One decision, two audiences
 
-Author shared decisions in [design-rules.json](design-rules.json). The component page renders the guidance in the selected language. Agents read the same file from the installation kit or `/design-rules.json` on the matching documentation site.
+Author shared decisions in English in [design-rules.json](design-rules.json). Component pages and agents read the same rules from the checkout, installation kit or `/design-rules.json` on the matching documentation site. Follow [Internationalization](internationalization.md) for consumer localization and format migration.
 
 - `version` identifies the file format. Increment it for incompatible changes. Keep `id` stable for the same decision and assign a new ID when its meaning changes.
-- `component` is a registry name with a corresponding documentation example. `when`, `action` and `check` each require `en` and `zh`. Describe a user situation, the expected behavior and an observable outcome.
+- `component` is a registry name with a corresponding documentation example. In version 2, `when`, `action` and `check` are English strings. Describe a user situation, the expected behavior and an observable outcome.
 - `guides` uses the same decision fields with a documentation `page` slug instead of a component. Use this for brand, layout, interactions and content. `terms` maps English cloud labels to Chinese. Both are additive version 1 fields. See [brand](brand.md), [foundations](foundations.md) and [content](content.md).
 - `contexts` maps `data-w9` to navigation groups, packages and review IDs. `culture` records the original locale, source and working translations. `api` is a concise reminder for selected controls; consult package types for full signatures.
 - A component page should also include a live example, alternatives, API, states and keyboard behavior. Link to related patterns. Exported types define the API; token sources define values.
-- Agents select applicable rules by task and component, cite IDs and report each check as passed, failed or unverified. If a rule is missing, record the gap. Reviewers verify both translations and actual behavior. A successful JSON check alone only establishes structure and distribution.
+- Agents select applicable rules by task and component, cite IDs and report each check as passed, failed or unverified. If a rule is missing, record the gap. Reviewers verify actual behavior and any supplied translations. A successful JSON check alone only establishes structure and distribution.
 
 Example: ask a person and an agent to display a server with missing CPU data beside one reporting 0%. Both should preserve the measured zero and label the absent reading as unknown (`resource.missing-reading`). Verify the distinction visually and with a screen reader.
 
@@ -51,7 +70,7 @@ Example: ask a person and an agent to display a server with missing CPU data bes
 
 | Stage | Scope | Evidence required to finish |
 |---|---|---|
-| 1. Shared guidance | Pilot Button, DeploymentStatus and ResourceUsage. | The three bilingual pages and agent download agree; a reviewer and an agent independently apply the CPU example above. |
+| 1. Shared guidance | Pilot Button, DeploymentStatus and ResourceUsage. | The three English pages and agent download agree; a reviewer and an agent independently apply the CPU example above. |
 | 2. Visual language and content | Document layout, interaction states, typography, brand and cloud terminology. | Review the same app identity and status in marketplace and console examples at 375 and 1440 px, both themes and languages. |
 | 3. Controls | Start with field errors, alert messages, confirmation and table actions. Assess Checkbox, Textarea, Menu and Pagination against real usage. | Document two consumer cases before extracting a shared control. Include API, states, keyboard checks, Storybook, registry and consumer tests. |
 | 4. Workflows | Define Application, Server and Deployment. Separate reusable interaction patterns from page templates. | Walk through deployment, missing metrics, failure and recovery with sample data. Verify preserved input, redacted logs, timestamps and focus. |

@@ -1,5 +1,11 @@
 # Design references
 
+## Product references
+
+[AppOS](product-research/appos.md) is the primary product reference. Use it to discover objects, relationships, user tasks and edge cases. The WDS brand, tokens, components and accessibility requirements govern the resulting design. Add dated or revision-pinned observations from the website, marketplace, portal and other consumers as they become available.
+
+## External design and technical references
+
 Start with a Websoft9 task and the [local principles](principles.md). Consult the relevant source below. Record the decision and its test in the local spec. Keep Websoft9 terminology, tokens and accessibility requirements.
 
 | Reference | Consult for |

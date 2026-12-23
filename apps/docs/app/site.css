@@ -243,7 +243,7 @@ main {
   margin: 37px 0 48px;
 }
 .explore h2,
-.doc h2 {
+.doc h2:where(:not(.w9-title)) {
   font-size: 25px;
   letter-spacing: -0.04em;
   font-weight: 655;
@@ -477,7 +477,7 @@ main {
   letter-spacing: -0.05em;
   margin: 15px 0 32px;
 }
-.doc h2 {
+.doc h2:where(:not(.w9-title)) {
   margin: 30px 0 16px;
 }
 .doc p {

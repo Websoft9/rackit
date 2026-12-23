@@ -1,6 +1,9 @@
 {
   "space": {
     "$type": "dimension",
+    "section": { "$value": { "value": 48, "unit": "px" } },
+    "row": { "$value": { "value": 12, "unit": "px" } },
+    "control-y": { "$value": { "value": 8, "unit": "px" } },
     "xs": { "$value": { "value": 4, "unit": "px" } },
     "sm": { "$value": { "value": 8, "unit": "px" } },
     "md": { "$value": { "value": 16, "unit": "px" } },
@@ -23,10 +26,63 @@
   },
   "text": {
     "$type": "dimension",
+    "action": { "$value": { "value": 0.875, "unit": "rem" } },
     "sm": { "$value": { "value": 0.875, "unit": "rem" } },
     "body": { "$value": { "value": 1, "unit": "rem" } },
     "title": { "$value": { "value": 1.5, "unit": "rem" } },
     "display": { "$value": { "value": 3.5, "unit": "rem" } }
+  },
+  "leading": {
+    "$type": "number",
+    "body": { "$value": 1.6 },
+    "heading": { "$value": 1.2 },
+    "control": { "$value": 1.4 }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": { "$value": { "value": 40, "unit": "px" } },
+    "focus": { "$value": { "value": 3, "unit": "px" } },
+    "column": { "$value": { "value": 200, "unit": "px" } },
+    "icon-sm": { "$value": { "value": 16, "unit": "px" } },
+    "icon-md": { "$value": { "value": 20, "unit": "px" } },
+    "icon-lg": { "$value": { "value": 24, "unit": "px" } }
+  },
+  "opacity": { "$type": "number", "disabled": { "$value": 0.55 } },
+  "context": {
+    "product": {
+      "text": {
+        "$type": "dimension",
+        "body": { "$value": { "value": 0.875, "unit": "rem" } },
+        "title": { "$value": { "value": 1.25, "unit": "rem" } },
+        "display": { "$value": { "value": 2, "unit": "rem" } }
+      },
+      "size": { "$type": "dimension", "control": { "$value": { "value": 36, "unit": "px" } } },
+      "radius": { "$type": "dimension", "lg": { "$value": { "value": 10, "unit": "px" } } },
+      "space": {
+        "$type": "dimension",
+        "md": { "$value": { "value": 12, "unit": "px" } },
+        "section": { "$value": { "value": 24, "unit": "px" } },
+        "control-y": { "$value": { "value": 6, "unit": "px" } }
+      }
+    },
+    "marketing": {
+      "text": {
+        "$type": "dimension",
+        "title": { "$value": { "value": 2, "unit": "rem" } },
+        "display": { "$value": { "value": 4, "unit": "rem" } },
+        "action": { "$value": { "value": 1, "unit": "rem" } }
+      },
+      "size": { "$type": "dimension", "control": { "$value": { "value": 48, "unit": "px" } } },
+      "radius": { "$type": "dimension", "lg": { "$value": { "value": 18, "unit": "px" } } },
+      "space": {
+        "$type": "dimension",
+        "md": { "$value": { "value": 20, "unit": "px" } },
+        "section": { "$value": { "value": 72, "unit": "px" } },
+        "row": { "$value": { "value": 16, "unit": "px" } },
+        "control-y": { "$value": { "value": 10, "unit": "px" } }
+      }
+    },
+    "documentation": { "leading": { "$type": "number", "body": { "$value": 1.72 } } }
   },
   "duration": { "$type": "duration", "fast": { "$value": { "value": 150, "unit": "ms" } } },
   "shadow": {

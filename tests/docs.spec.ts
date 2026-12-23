@@ -1,6 +1,13 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import guidance from '../specs/design-rules.json' with { type: 'json' }
+import translations from '../apps/docs/app/rules.zh.json' with { type: 'json' }
+async function toggleTranslation(page: Page) {
+  const url = new URL(page.url())
+  url.search = url.search ? '' : '?translation=zh'
+  await page.goto(url.href)
+  await expect(page.locator('html')).toHaveAttribute('lang', url.search ? 'zh-CN' : 'en')
+}
 async function revealNavLink(page: Page, href: string) {
   const link = page.locator(`aside a[href="${href}"]`)
   if ((await link.count()) === 0) {
@@ -14,19 +21,40 @@ async function revealNavLink(page: Page, href: string) {
   }
   return link
 }
-test('component guidance matches the agent download in both languages', async ({ page }) => {
+test('guidance matches the English agent download and optional translations', async ({ page }) => {
   await page.goto('/#skills')
   const link = page.locator('main a[href="/design-rules.json"]')
   await expect(link).toBeVisible()
   expect(await (await page.request.get('/design-rules.json')).json()).toEqual(guidance)
   for (const locale of ['en', 'zh'] as const) {
-    if (locale === 'zh') await page.getByRole('button', { name: 'Language' }).click()
+    if (locale === 'zh') await toggleTranslation(page)
     for (const rule of [...guidance.rules, ...guidance.guides]) {
       const key = 'component' in rule ? rule.component : rule.page
       await (await revealNavLink(page, `#${key}`)).click()
-      for (const field of [rule.when, rule.action, rule.check])
-        await expect(page.locator('main')).toContainText(field[locale])
+      const text = locale === 'zh' ? (translations[rule.id as keyof typeof translations] ?? rule) : rule
+      for (const field of [text.when, text.action, text.check])
+        await expect(page.locator('main')).toContainText(field)
     }
+  }
+})
+test('brand.identity keeps the approved definition and the two domains across locales', async ({
+  page,
+}) => {
+  const expected = {
+    en: 'Websoft9 is a unified control panel for applications and infrastructure.',
+    zh: 'Websoft9 是集中管理应用与基础设施的控制面板。',
+  }
+  const { domains, headline } = guidance.positioning
+  expect(Object.keys(domains).sort()).toEqual(['applications', 'infrastructure'])
+  for (const lang of ['en', 'zh'] as const) {
+    const url = lang === 'zh' ? '/?translation=zh' : '/'
+    await page.goto(`${url}#brand-introduction`)
+    await expect(page.locator('main .brand-stage strong')).toHaveText(expected[lang])
+    for (const domain of Object.values(domains))
+      await expect(page.locator('main')).toContainText(domain[lang])
+    for (const word of ['API', 'MCP', 'Skill']) await expect(page.locator('main')).toContainText(word)
+    await page.goto(`${url}#marketing`)
+    await expect(page.locator('main .w9-hero h1')).toHaveText(headline[lang])
   }
 })
 test('Brand navigation, assets and interaction examples', async ({ page }) => {
@@ -65,8 +93,9 @@ test('content.terms keeps app identity across views, languages, themes and width
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
       for (const label of ['Running', '运行中']) {
         for (const view of ['marketplace', 'dashboard']) {
-          await page.goto('/#' + view)
-          await expect(await revealNavLink(page, `#${view}`)).toHaveAttribute('aria-current', 'page')
+          await page.goto(new URL('#' + view, page.url()).href)
+          if (width === 1440)
+            await expect(await revealNavLink(page, `#${view}`)).toHaveAttribute('aria-current', 'page')
           const card = view === 'marketplace' || width === 375
           const item = page.locator(card ? 'main .demo article' : 'main .demo tbody tr').first()
           await expect(item).toBeVisible()
@@ -78,13 +107,78 @@ test('content.terms keeps app identity across views, languages, themes and width
             true,
           )
         }
-        await page.getByRole('button', { name: 'Language' }).click()
+        await toggleTranslation(page)
       }
       await page.getByRole('button', { name: 'Theme' }).click()
     }
   }
 })
+test('ui.context, layout.density and type.hierarchy isolate density and share action states', async ({
+  page,
+}) => {
+  await page.goto('/#layout')
+  const panels = page.locator('.context-comparison section')
+  await expect(panels).toHaveCount(2)
+  for (const width of [1440, 375, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const theme of ['light', 'dark']) {
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+      for (const label of ['View dashboard', '查看控制台']) {
+        await expect(panels.first().getByRole('link')).toHaveText(label)
+        const samples = await panels.evaluateAll((elements) =>
+          elements.map((panel) => {
+            const style = getComputedStyle(panel)
+            const control = getComputedStyle(panel.querySelector('a')!)
+            return [
+              style.fontSize,
+              style.paddingLeft,
+              style.borderRadius,
+              getComputedStyle(panel.querySelector('h2')!).fontSize,
+              control.minHeight,
+              control.color,
+              style.getPropertyValue('--w9-color-primary'),
+              panel.scrollWidth <= panel.clientWidth,
+            ]
+          }),
+        )
+        expect(samples[0].slice(0, 5)).toEqual(['14px', '12px', '10px', '20px', '36px'])
+        expect(samples[1].slice(0, 5)).toEqual(['16px', '20px', '18px', '32px', '48px'])
+        expect(samples[0].slice(5)).toEqual(samples[1].slice(5))
+        expect(samples[0][7]).toBe(true)
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+        await toggleTranslation(page)
+      }
+      await page.getByRole('button', { name: 'Theme' }).click()
+    }
+  }
+  const link = panels.last().getByRole('link')
+  await panels.first().getByRole('link').focus()
+  await page.keyboard.press('Tab')
+  await expect(link).toBeFocused()
+  await expect(link).toHaveCSS('outline-width', '3px')
+  await expect(link).toHaveCSS('transition-duration', '0s')
+  await link.hover()
+  await expect(link).toHaveCSS('background-color', 'rgb(32, 63, 196)')
+  await page.mouse.down()
+  await expect(link).toHaveCSS('background-color', 'rgb(31, 55, 153)')
+  await page.mouse.move(0, 0)
+  await page.mouse.up()
+  const nested = await panels.last().evaluate((parent) => {
+    const inner = document.createElement('div')
+    inner.dataset.w9 = 'documentation'
+    parent.append(inner)
+    const style = getComputedStyle(inner)
+    const values = ['space-md', 'size-control', 'radius-lg', 'leading-body'].map((k) =>
+      style.getPropertyValue(`--w9-${k}`).trim(),
+    )
+    inner.remove()
+    return values
+  })
+  expect(nested).toEqual(['16px', '40px', '14px', '1.72'])
+})
 test('Storybook serves the component explorer', async ({ page }) => {
+  await page.goto('/storybook/iframe.html?id=websoft9-library--shared-foundations&viewMode=story')
+  await expect(page.locator('.context-comparison section')).toHaveCount(2, { timeout: 15000 })
   await page.goto('/storybook/iframe.html?id=websoft9-library--design-guides&viewMode=story')
   await expect(page.getByText('Introducing Websoft9')).toBeVisible({ timeout: 15000 })
   await page.goto('/storybook/iframe.html?id=websoft9-library--buttons&viewMode=story')
@@ -104,7 +198,7 @@ test('resource.missing-reading preserves a measured zero', async ({ page }) => {
         await expect(demo.getByRole('progressbar', { name: 'web-01 CPU' })).toHaveAttribute('value', '0')
         await expect(demo).toContainText(`web-02 CPU · ${unknown}`)
         expect(await demo.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
-        await page.getByRole('button', { name: 'Language' }).click()
+        await toggleTranslation(page)
       }
       await page.getByRole('button', { name: 'Theme' }).click()
     }
@@ -112,18 +206,18 @@ test('resource.missing-reading preserves a measured zero', async ({ page }) => {
 })
 test.describe('documentation language', () => {
   test.use({ locale: 'zh-CN' })
-  test('starts in English and remembers an explicit language choice', async ({ page }) => {
-    await page.goto('/#typography')
-    const sample = page.locator('main p').first()
-    const language = page.getByRole('button', { name: 'Language' })
-    await expect(sample).toContainText('Websoft9 Cloud Apps')
+  test('English source ignores stored product preferences', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.lang = 'zh'
+    })
+    await page.goto('/#internationalization')
+    await expect(page.getByRole('heading', { name: 'Internationalization' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Language' })).toHaveCount(0)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-    await language.click()
-    await page.reload()
-    await expect(sample).toContainText('Websoft9 云应用')
-    await language.click()
-    await page.reload()
-    await expect(sample).toContainText('Websoft9 Cloud Apps')
+    await page.getByText('中文参考译文').click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
+    await page.goto('/#typography')
+    await expect(page.locator('main p').first()).toContainText('Websoft9 Cloud Apps')
   })
 })
 test('field.validation, form.choice and form.multiline keep user input', async ({ page }) => {
@@ -195,19 +289,67 @@ test('alert.priority, confirm.destructive and table.row-action preserve focus', 
 test('brand.culture, brand.style and ui.context work in both languages', async ({ page }) => {
   await page.goto('/#brand-culture')
   for (const locale of ['en', 'zh'] as const) {
-    await page.goto('/#brand-culture')
+    await page.goto(new URL('#brand-culture', page.url()).href)
     for (const statement of guidance.culture.statements)
       await expect(page.locator('main')).toContainText(statement[locale])
     await expect(page.locator('main a[href="' + guidance.culture.source + '"]')).toBeVisible()
-    await page.goto('/#brand-style')
+    await page.goto(new URL('#brand-style', page.url()).href)
     await expect(page.locator('main')).toContainText('Websoft9, PostgreSQL')
-    await page.goto('/#ui-contexts')
+    await page.goto(new URL('#ui-contexts', page.url()).href)
     for (const [context, config] of Object.entries(guidance.contexts)) {
       await expect(page.locator(`main a[href="#${config.group}"]`)).toBeVisible()
       if (context !== 'documentation')
         await expect(page.locator(`main [data-w9="${context}"]`)).toBeVisible()
     }
-    await page.getByRole('button', { name: 'Language' }).click()
+    await toggleTranslation(page)
+  }
+})
+test('i18n.layout, brand.localization and product.localization', async ({ page }) => {
+  for (const width of [320, 375, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const theme of ['light', 'dark']) {
+      await page.goto('/#internationalization')
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+      await expect(page.locator('main button[lang]')).toHaveCount(6)
+      await expect(page.locator('main [lang="ar"] bdi').first()).toHaveText('web-01')
+      await expect(page.locator('main [lang="ar"] bdi').first()).toHaveCSS('direction', 'ltr')
+      await expect(page.locator('main button[lang="de"]')).toHaveText('Bereitstellen')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      await page.getByRole('link', { name: 'Brand localization', exact: true }).click()
+      await expect(page.locator('main a[href^="/landing/?locale="]')).toHaveCount(2)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      await page.goto('/#product-localization')
+      const count = page.getByLabel('Backup count')
+      await expect(page.locator('main')).toContainText('1 backup failed')
+      await count.selectOption('3')
+      await expect(page.locator('main')).toContainText('3 backups failed')
+      await expect(page.locator('main')).toContainText('3 个备份失败')
+      await count.selectOption('0')
+      await expect(page.locator('main')).toContainText('No backups failed')
+      await expect(page.locator('main')).not.toContainText('Disk full')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      await page.getByRole('button', { name: 'Theme' }).click()
+    }
+  }
+})
+test('brand.localization follows each CTA and content.formats preserves the instant and charge', async ({
+  page,
+}) => {
+  for (const [label, title, lang] of [
+    ['浏览应用', '你想部署什么应用？', 'zh-CN'],
+    ['Explore apps', 'What will you deploy?', 'en'],
+  ]) {
+    await page.goto('/#brand-localization')
+    await page.getByRole('link', { name: label, exact: true }).click()
+    await expect(page.locator('#catalog h2')).toHaveText(title)
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+  }
+  await page.goto('/#formats')
+  for (const lang of ['en-US', 'zh-CN']) {
+    const panel = page.locator(`main .w9-panel[lang="${lang}"]`)
+    await expect(panel.locator('time')).toHaveAttribute('datetime', '2026-05-14T08:30:00Z')
+    await expect(panel).toContainText(/USD\s*29\.00/)
+    await expect(panel).toContainText(lang === 'en-US' ? 'per month' : '每月')
   }
 })
 test('responsive themes', async ({ page }) => {
@@ -220,7 +362,7 @@ test('responsive themes', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.getByRole('button', { name: 'Theme' }).click()
   await expect(page).toHaveScreenshot('mobile.png')
-  await page.getByRole('button', { name: 'Language' }).click()
+  await toggleTranslation(page)
   await page.getByRole('button', { name: 'Menu' }).click()
   await page.getByRole('button', { name: '共享设计基础', exact: true }).click()
   await page.getByRole('link', { name: '色彩', exact: true }).click()

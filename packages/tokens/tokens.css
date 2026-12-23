@@ -1,5 +1,8 @@
 :root {
 
+  --w9-space-section: 48px;
+  --w9-space-row: 12px;
+  --w9-space-control-y: 8px;
   --w9-space-xs: 4px;
   --w9-space-sm: 8px;
   --w9-space-md: 16px;
@@ -14,10 +17,24 @@
   --w9-font-sans: Inter Variable, Inter, system-ui, PingFang SC, Microsoft YaHei, sans-serif;
   --w9-font-mono: ui-monospace, Consolas, monospace;
 
+  --w9-text-action: 0.875rem;
   --w9-text-sm: 0.875rem;
   --w9-text-body: 1rem;
   --w9-text-title: 1.5rem;
   --w9-text-display: 3.5rem;
+
+  --w9-leading-body: 1.6;
+  --w9-leading-heading: 1.2;
+  --w9-leading-control: 1.4;
+
+  --w9-size-control: 40px;
+  --w9-size-focus: 3px;
+  --w9-size-column: 200px;
+  --w9-size-icon-sm: 16px;
+  --w9-size-icon-md: 20px;
+  --w9-size-icon-lg: 24px;
+
+  --w9-opacity-disabled: 0.55;
 
   --w9-duration-fast: 150ms;
 
@@ -36,6 +53,14 @@
 }
 :root, [data-theme="light"] {
   --w9-color-primary: #294fe4;
+  --w9-color-primary-hover: #203fc4;
+  --w9-color-primary-active: #1f3799;
+  --w9-color-danger-hover: #a51d36;
+  --w9-color-danger-active: #89162b;
+  --w9-color-on-danger: #ffffff;
+  --w9-color-log: #0c1528;
+  --w9-color-on-log: #ecf2ff;
+  --w9-color-scrim: #081736;
   --w9-color-on-primary: #ffffff;
   --w9-color-ink: #10182d;
   --w9-color-muted: #53627b;
@@ -50,6 +75,14 @@
 }
 [data-theme="dark"] {
   --w9-color-primary: #92b4ff;
+  --w9-color-primary-hover: #b9d0ff;
+  --w9-color-primary-active: #dbe8ff;
+  --w9-color-danger-hover: #ffb3bf;
+  --w9-color-danger-active: #ffd1d8;
+  --w9-color-on-danger: #111829;
+  --w9-color-log: #0c1528;
+  --w9-color-on-log: #ecf2ff;
+  --w9-color-scrim: #030813;
   --w9-color-on-primary: #0b1633;
   --w9-color-ink: #f2f5ff;
   --w9-color-muted: #b1bfd7;
@@ -61,4 +94,58 @@
   --w9-color-success: #57dfad;
   --w9-color-warning: #ffc76e;
   --w9-color-danger: #ff93a4;
+}
+[data-w9="product"] {
+
+  --w9-text-body: 0.875rem;
+  --w9-text-title: 1.25rem;
+  --w9-text-display: 2rem;
+  --w9-text-action: 0.875rem;
+
+  --w9-size-control: 36px;
+
+  --w9-radius-lg: 10px;
+
+  --w9-space-md: 12px;
+  --w9-space-section: 24px;
+  --w9-space-control-y: 6px;
+  --w9-space-row: 12px;
+
+  --w9-leading-body: 1.6;
+}
+[data-w9="marketing"] {
+
+  --w9-text-body: 1rem;
+  --w9-text-title: 2rem;
+  --w9-text-display: 4rem;
+  --w9-text-action: 1rem;
+
+  --w9-size-control: 48px;
+
+  --w9-radius-lg: 18px;
+
+  --w9-space-md: 20px;
+  --w9-space-section: 72px;
+  --w9-space-control-y: 10px;
+  --w9-space-row: 16px;
+
+  --w9-leading-body: 1.6;
+}
+[data-w9="documentation"] {
+
+  --w9-text-body: 1rem;
+  --w9-text-title: 1.5rem;
+  --w9-text-display: 3.5rem;
+  --w9-text-action: 0.875rem;
+
+  --w9-size-control: 40px;
+
+  --w9-radius-lg: 14px;
+
+  --w9-space-md: 16px;
+  --w9-space-section: 48px;
+  --w9-space-control-y: 8px;
+  --w9-space-row: 12px;
+
+  --w9-leading-body: 1.72;
 }

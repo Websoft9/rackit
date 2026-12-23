@@ -1,5 +1,9 @@
 # Product content
 
+Use the [approved definition](brand.md#product-positioning) to introduce Websoft9. Use **Deploy** for creating a workload, **Connect** for linking an existing account or endpoint, and **Manage** for inspecting or changing an existing object. Distinguish an application instance from a service instance that the application depends on. Identify the object before describing a service, connection or operation.
+
+See [Internationalization](internationalization.md) and `#product-localization` for plural forms, accessible labels and preserving state across locale changes.
+
 Use English by default and honor an explicit locale. Maintain the bilingual cloud glossary in `terms` in [design-rules.json](design-rules.json). Keep product names, versions, hostnames and API values unchanged. Translate visible labels only. Show unknown state as text when no supported provider state matches.
 
 | Situation | English | 中文 |

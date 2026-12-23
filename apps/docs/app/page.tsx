@@ -10,7 +10,6 @@ import {
   Menu,
   Moon,
   Sun,
-  Languages,
   X,
   Box,
   BookOpen,
@@ -56,7 +55,7 @@ export default function Page() {
     }
     navigate()
     setDark(localStorage.theme === 'dark')
-    setZh(localStorage.lang === 'zh')
+    setZh(new URLSearchParams(location.search).get('translation') === 'zh')
     window.addEventListener('hashchange', navigate)
     window.addEventListener('keydown', handle)
     return () => {
@@ -137,17 +136,6 @@ export default function Page() {
         </Dialog.Root>
         <button
           className="icon"
-          title={zh ? 'English' : '中文'}
-          aria-label="Language"
-          onClick={() => {
-            localStorage.lang = zh ? 'en' : 'zh'
-            setZh(!zh)
-          }}
-        >
-          <Languages />
-        </button>
-        <button
-          className="icon"
           aria-label="Theme"
           onClick={() => {
             localStorage.theme = dark ? 'light' : 'dark'
@@ -156,7 +144,11 @@ export default function Page() {
         >
           {dark ? <Sun /> : <Moon />}
         </button>
-        <a className="icon github" href="https://github.com/Websoft9" aria-label="Websoft9 on GitHub">
+        <a
+          className="icon github"
+          href="https://github.com/Websoft9/rackit"
+          aria-label="Websoft9 on GitHub"
+        >
           <Github />
         </a>
       </header>
@@ -277,6 +269,11 @@ export default function Page() {
                   </>
                 )}
               </div>
+              {zh && (
+                <a lang="en" href={'/#' + id}>
+                  English original
+                </a>
+              )}
               <h1>{current ? t(current.title, current.name) : group ? t(group[1], group[2]) : '404'}</h1>
               {group ? (
                 <div className="listing">

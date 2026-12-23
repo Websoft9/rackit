@@ -12,19 +12,43 @@ const lines = (obj, fn) =>
     .map(([k, v]) => fn(k, v))
     .join('\n')
 const vars = (group, obj) => lines(obj, (k, v) => `  --w9-${group}-${k}: ${v};`)
-const css = lines(base, (group, obj) =>
-  lines(obj, (key, token) => {
-    if (key === '$type') return ''
-    const v = token.$value
-    const value = Array.isArray(v)
-      ? v.join(', ')
-      : v.color
-        ? [v.offsetX, v.offsetY, v.blur, v.spread].map(dim).join(' ') +
-          ` rgb(${v.color.components.map((x) => x * 255).join(' ')} / ${v.color.alpha})`
-        : dim(v)
-    return `  --w9-${group}-${key}: ${value};`
-  }),
+const { context, ...shared } = base
+// Reset every context-sensitive token at each boundary, including nested documentation.
+const defaults = {}
+for (const overrides of Object.values(context)) {
+  for (const [group, tokens] of Object.entries(overrides)) {
+    defaults[group] ??= { $type: shared[group].$type }
+    for (const key of Object.keys(tokens)) {
+      if (!shared[group][key]) throw Error(`Missing shared token: ${group}.${key}`)
+      defaults[group][key] = shared[group][key]
+    }
+  }
+}
+const modes = Object.fromEntries(
+  Object.entries(context).map(([name, overrides]) => [
+    name,
+    Object.fromEntries(
+      Object.entries(defaults).map(([group, tokens]) => [group, { ...tokens, ...overrides[group] }]),
+    ),
+  ]),
 )
+const css = (groups) =>
+  lines(groups, (group, obj) =>
+    lines(obj, (key, token) => {
+      if (key === '$type') return ''
+      const v = token.$value
+      const value =
+        typeof v === 'number'
+          ? v
+          : Array.isArray(v)
+            ? v.join(', ')
+            : v.color
+              ? [v.offsetX, v.offsetY, v.blur, v.spread].map(dim).join(' ') +
+                ` rgb(${v.color.components.map((x) => x * 255).join(' ')} / ${v.color.alpha})`
+              : dim(v)
+      return `  --w9-${group}-${key}: ${value};`
+    }),
+  )
 const colors = Object.fromEntries(
   Object.entries(palette).map(([group, obj]) => [
     group,
@@ -48,20 +72,22 @@ const colors = Object.fromEntries(
     },
   ]),
 )
-json('packages/tokens/design.json', { ...base, ...colors })
+json('packages/tokens/design.json', { ...shared, context: modes, ...colors })
 write(
   'packages/tokens/tokens.css',
-  `:root {\n${css}\n${vars('blue', palette.blue)}\n}\n:root, [data-theme="light"] {\n${vars('color', palette.light)}\n}\n[data-theme="dark"] {\n${vars('color', palette.dark)}\n}`,
+  `:root {\n${css(shared)}\n${vars('blue', palette.blue)}\n}\n:root, [data-theme="light"] {\n${vars('color', palette.light)}\n}\n[data-theme="dark"] {\n${vars('color', palette.dark)}\n}\n${lines(modes, (name, groups) => `[data-w9="${name}"] {\n${css(groups)}\n}`)}`,
 )
 write(
   'packages/styles/tailwind.css',
-  `@theme inline {\n${lines(palette.light, (k) => `  --color-w9-${k}: var(--w9-color-${k});`)}\n${lines({ radius: 'radius', text: 'text', space: 'spacing', font: 'font', shadow: 'shadow' }, (group, name) => lines(base[group], (k) => (k === '$type' ? '' : `  --${name}-w9-${k}: var(--w9-${group}-${k});`)))}\n}`,
+  `@theme inline {\n${lines(palette.light, (k) => `  --color-w9-${k}: var(--w9-color-${k});`)}\n${lines({ radius: 'radius', text: 'text', space: 'spacing', size: 'spacing', leading: 'leading', font: 'font', shadow: 'shadow' }, (group, name) => lines(base[group], (k) => (k === '$type' ? '' : `  --${name}-w9-${k}: var(--w9-${group}-${k});`)))}\n}`,
 )
 const pub = 'apps/docs/public'
 mkdirSync(pub + '/r', { recursive: true })
 // Keep Storybook iframe.html query parameters intact in the local static server.
 copyFileSync('scripts/serve.json', `${pub}/serve.json`)
 copyFileSync('specs/design-rules.json', `${pub}/design-rules.json`)
+copyFileSync('specs/component-catalog.json', `${pub}/component-catalog.json`)
+copyFileSync('specs/object-catalog.json', `${pub}/object-catalog.json`)
 for (const skill of ['design', 'accessibility', 'marketing', 'dashboard'])
   copyFileSync(`.agents/skills/websoft9-${skill}/SKILL.md`, `${pub}/websoft9-${skill}.md`)
 const logo = read('packages/brand/websoft9.svg')

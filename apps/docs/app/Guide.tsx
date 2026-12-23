@@ -1,10 +1,14 @@
 import { AppCard, DeploymentStatus, ResourceUsage } from '@websoft9/components'
 import { Button, Table, Tabs } from '@websoft9/ui'
 import base from '@websoft9/tokens/base.json'
+import { context as modes } from '@websoft9/tokens/design.json'
 import palette from '@websoft9/tokens/palette.json'
 import guidance from '../../../specs/design-rules.json'
 import { Stack } from './Art'
 import { BrandGuide } from './BrandGuide'
+import { ruleText } from './ruleText'
+import { LocaleExamples } from './LocaleExamples'
+import { ObjectGuide } from './ObjectGuide'
 import './guide.css'
 
 type Entry = (typeof guidance.guides)[number]
@@ -19,7 +23,7 @@ export function AppIdentity({ zh, view }: { zh: boolean; view: 'marketplace' | '
     <DeploymentStatus status={value} label={zh ? guidance.terms[value] : value} />
   )
   return (
-    <div data-w9="product" className="identity-example">
+    <div data-w9={view === 'marketplace' ? 'marketing' : 'product'} className="identity-example">
       {view === 'marketplace' ? (
         <div className="w9-grid">
           {servers.map((item) => (
@@ -60,31 +64,130 @@ export function AppIdentity({ zh, view }: { zh: boolean; view: 'marketplace' | '
   )
 }
 
+export function ContextComparison({ zh }: { zh: boolean }) {
+  const t = (en: string, cn: string) => (zh ? cn : en)
+  const contexts = ['product', 'marketing', 'documentation'] as const
+  const labels = ['Product UI', 'Brand UI', t('Documentation', '文档')]
+  const dimension = (token: { $value: { value: number; unit: string } }) =>
+    `${token.$value.value}${token.$value.unit}`
+  return (
+    <>
+      <p>
+        {t(
+          'Both sections use the same Button, typeface, action colors and focus ring. Change data-w9 when the task changes. The light or dark theme stays in effect.',
+          '两个区域共用按钮、字体、操作色和焦点环。任务改变时切换 data-w9，明暗主题保持不变。',
+        )}
+      </p>
+      <div className="w9-grid context-comparison">
+        <section data-w9="product" className="w9-panel">
+          <code>Product UI · product</code>
+          <h2 className="w9-title">PostgreSQL · web-01</h2>
+          <DeploymentStatus status="Running" label={zh ? guidance.terms.Running : 'Running'} />
+          <ResourceUsage label="CPU" value={32} />
+          <Button asChild>
+            <a href="#dashboard">{t('View dashboard', '查看控制台')}</a>
+          </Button>
+        </section>
+        <section data-w9="marketing" className="w9-panel">
+          <code>Brand UI · marketing</code>
+          <h2 className="w9-title">
+            {t('Choose a database for your next project', '为下一个项目选择合适的数据库')}
+          </h2>
+          <p>
+            {t(
+              'Compare PostgreSQL and Redis in the app marketplace.',
+              '在应用市场比较 PostgreSQL 和 Redis。',
+            )}
+          </p>
+          <Button asChild>
+            <a href="#marketplace">{t('Explore apps', '浏览应用')}</a>
+          </Button>
+        </section>
+      </div>
+      <h2>{t('Context tokens', '场景变量')}</h2>
+      <Table
+        label={t('Context tokens', '场景变量')}
+        columns={['Token', ...labels]}
+        rows={[
+          ['data-w9', ...contexts],
+          ...(['body', 'title', 'display', 'action'] as const).map((key) => [
+            `text-${key}`,
+            ...contexts.map((c) => dimension(modes[c].text[key])),
+          ]),
+          ['leading-body', ...contexts.map((c) => modes[c].leading.body.$value)],
+          ['size-control', ...contexts.map((c) => dimension(modes[c].size.control))],
+          ['space-md', ...contexts.map((c) => dimension(modes[c].space.md))],
+          ['space-section', ...contexts.map((c) => dimension(modes[c].space.section))],
+          ['radius-lg', ...contexts.map((c) => dimension(modes[c].radius.lg))],
+        ]}
+      />
+      <p>
+        {t(
+          'Use the --w9- prefix in CSS. Control height is a minimum. Give text room to wrap.',
+          'CSS 变量使用 --w9- 前缀。控件高度为最小值，请为文字换行留出空间。',
+        )}
+      </p>
+    </>
+  )
+}
+
 function Example({ page, zh }: { page: string; zh: boolean }) {
   const t = (en: string, cn: string) => (zh ? cn : en)
   switch (page) {
+    case 'object-catalog':
+    case 'object-views':
+    case 'object-relations':
+    case 'object-states':
+    case 'object-gaps':
+      return <ObjectGuide page={page} zh={zh} />
     case 'ui-contexts':
     case 'brand-culture':
     case 'brand-style':
     case 'brand-blocks':
       return <BrandGuide page={page} zh={zh} />
-    case 'brand-introduction':
+    case 'brand-introduction': {
+      const locale = zh ? 'zh' : 'en'
+      const { statement, domains, scopeNote } = guidance.positioning
       return (
         <>
           <div className="brand-stage">
             <div>
               <img src="/mark.svg" width="48" alt="" />
-              <strong>Websoft9</strong>
-              <span>
-                {t(
-                  'Deploy PostgreSQL on your server. Follow each step from the console.',
-                  '通过 Websoft9 将 PostgreSQL 部署到你的服务器，并在控制台跟踪每一步。',
-                )}
-              </span>
+              <strong>{statement[locale]}</strong>
             </div>
             <Stack />
           </div>
-          <h2>{t('Start with the task', '从任务开始')}</h2>
+          <h2>{t('What does the panel manage?', '控制面板管理什么？')}</h2>
+          <div className="w9-grid">
+            <section className="w9-panel">
+              <h3>{t('Applications', '应用')}</h3>
+              <p>{domains.applications[locale]}</p>
+              {t(
+                'Start with the app and its owner. A self-hosted app may need deployment. A SaaS app may only need an account connection.',
+                '先明确应用及其管理方。自托管应用可能需要部署，而 SaaS 应用可能只需连接账号。',
+              )}
+            </section>
+            <section className="w9-panel">
+              <h3>{t('Infrastructure', '基础设施')}</h3>
+              <p>{domains.infrastructure[locale]}</p>
+              {t(
+                'Show the relationship between a resource and the apps that depend on it. For example, which apps run on web-01?',
+                '说明资源与依赖它的应用之间的关系。例如，哪些应用运行在 web-01 上？',
+              )}
+            </section>
+          </div>
+          <p>{scopeNote[locale]}</p>
+          <h2>{t('Connections and automation', '连接与自动化')}</h2>
+          <p>
+            {t(
+              'Use an API connection to explain how systems exchange data, an MCP server to show where an agent finds tools, and a Skill to describe reusable instructions. Use a specific term such as “database service” when explaining an app dependency.',
+              '介绍系统如何交换数据时可举 API 连接的例子，介绍智能体如何获取工具时可举 MCP 服务器的例子，介绍可复用的操作指引时可举 Skill 的例子。说明应用依赖时，可以使用「数据库服务」这样的具体名称。',
+            )}
+          </p>
+          <a href={zh ? '/landing/?locale=zh' : '/landing/?locale=en'}>
+            {t('Explore the self-hosted deployment demo', '查看自托管部署演示')} →
+          </a>
+          <h2>{t('Brand resources', '品牌资源')}</h2>
           <div className="listing">
             <a href="#brand-culture">{t('Understand our values', '了解理念与价值观')}</a>
             <a href="#brand-style">{t('Check spelling and style', '核对写法与格式')}</a>
@@ -95,6 +198,7 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
           </div>
         </>
       )
+    }
     case 'brand':
       return (
         <>
@@ -196,7 +300,7 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
             rows={
               zh
                 ? [
-                    ['官网 · 具体', '一键搞定一切', '在自己的服务器上部署 PostgreSQL'],
+                    ['官网 · 具体', '一键搞定一切', guidance.positioning.headline.zh],
                     ['市场 · 直接', '立即体验', '浏览应用'],
                     ['控制台 · 冷静', '糟糕！出错了！', '端口 443 已被占用。请选择其他端口。'],
                   ]
@@ -204,7 +308,7 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
                     [
                       'Website · specific',
                       'Do everything in one click',
-                      'Deploy PostgreSQL on your own server',
+                      guidance.positioning.headline.en,
                     ],
                     ['Marketplace · direct', 'Get started now', 'Browse apps'],
                     [
@@ -292,17 +396,7 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
     case 'layout':
       return (
         <>
-          <div className="w9-grid">
-            {['product', 'documentation', 'marketing'].map((context) => (
-              <div key={context} data-w9={context} className="w9-panel">
-                <code>{context}</code>
-                <p>{t('Manage applications across cloud regions', '管理多个云区域中的应用')}</p>
-                <small>
-                  space-md · {context === 'product' ? 12 : context === 'marketing' ? 20 : 16}px
-                </small>
-              </div>
-            ))}
-          </div>
+          <ContextComparison zh={zh} />
           <p>
             {t(
               'Use w9-grid for equal columns and w9-row for wrapping actions. The grid stacks when two 200 px columns and their gap no longer fit. Keep the resource name before the status and actions.',
@@ -361,7 +455,7 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
               '正文行高：产品与营销页为 1.6，文档为 1.72。',
             )}
           </p>
-          <code>font: var(--w9-text-body)/1.6 var(--w9-font-sans);</code>
+          <code>font: var(--w9-text-body)/var(--w9-leading-body) var(--w9-font-sans);</code>
         </>
       )
     case 'ui-writing':
@@ -387,6 +481,10 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
           <a href="#brand-voice">{t('Voice & style', '语气与写法')} →</a>
         </>
       )
+    case 'internationalization':
+    case 'brand-localization':
+    case 'product-localization':
+      return <LocaleExamples page={page} />
     case 'terminology':
       return (
         <>
@@ -397,7 +495,10 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
           <Table
             label={t('Cloud terms', '云产品术语')}
             columns={['English', '中文']}
-            rows={Object.entries(guidance.terms)}
+            rows={Object.entries(guidance.terms).map(([en, cn]) => [
+              <span lang="en">{en}</span>,
+              <span lang="zh-CN">{cn}</span>,
+            ])}
           />
           <p>
             {t(
@@ -408,36 +509,40 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
         </>
       )
     case 'formats': {
-      const locale = zh ? 'zh-CN' : 'en-US'
       const instant = '2026-05-14T08:30:00Z'
-      const price = new Intl.NumberFormat(locale, {
-        style: 'currency',
-        currency: 'USD',
-        currencyDisplay: 'code',
-      }).format(29)
       return (
-        <div className="demo">
-          <code>{instant}</code>
-          <p>
-            <time dateTime={instant}>
-              {new Intl.DateTimeFormat(locale, {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-                timeZone: 'UTC',
-              }).format(new Date(instant))}{' '}
-              UTC
-            </time>
-          </p>
-          <code>29 · USD</code>
-          <p>
-            {price} {t('per month', '每月')}
-          </p>
-          <small>
-            {t(
-              'Sample data. Use the billing system’s amount, currency and period.',
-              '仅为示例。金额、币种和周期以计费系统为准。',
-            )}
-          </small>
+        <div className="w9-grid">
+          {['en-US', 'zh-CN'].map((locale) => {
+            const price = new Intl.NumberFormat(locale, {
+              style: 'currency',
+              currency: 'USD',
+              currencyDisplay: 'code',
+            }).format(29)
+            return (
+              <div className="w9-panel" lang={locale} key={locale}>
+                <strong>{locale}</strong>
+                <br />
+                <code>{instant}</code>
+                <p>
+                  <time dateTime={instant}>
+                    {new Intl.DateTimeFormat(locale, {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                      timeZone: 'UTC',
+                    }).format(new Date(instant))}{' '}
+                    UTC
+                  </time>
+                </p>
+                <code>29 · USD</code>
+                <p>{locale === 'en-US' ? `${price} per month` : `每月 ${price}`}</p>
+                <small>
+                  {locale === 'en-US'
+                    ? 'Sample data. Use the billing system’s amount, currency and period.'
+                    : '仅为示例。金额、币种和周期以计费系统为准。'}
+                </small>
+              </div>
+            )
+          })}
         </div>
       )
     }
@@ -445,15 +550,15 @@ function Example({ page, zh }: { page: string; zh: boolean }) {
 }
 
 export function Guide({ guide, zh }: { guide: Entry; zh: boolean }) {
-  const locale = zh ? 'zh' : 'en'
+  const text = ruleText(guide, zh)
   return (
     <div className="guide">
       <Example page={guide.page} zh={zh} />
-      <h2>{guide.when[locale]}</h2>
-      <p>{guide.action[locale]}</p>
-      <div className="guide-check">
-        <strong>{zh ? '验证：' : 'Check: '}</strong>
-        {guide.check[locale]}
+      <h2 lang={text.lang}>{text.when}</h2>
+      <p lang={text.lang}>{text.action}</p>
+      <div className="guide-check" lang={text.lang}>
+        <strong>{text.lang === 'en' ? 'Check: ' : '验证：'}</strong>
+        {text.check}
       </div>
     </div>
   )

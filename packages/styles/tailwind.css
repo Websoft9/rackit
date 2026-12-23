@@ -1,5 +1,13 @@
 @theme inline {
   --color-w9-primary: var(--w9-color-primary);
+  --color-w9-primary-hover: var(--w9-color-primary-hover);
+  --color-w9-primary-active: var(--w9-color-primary-active);
+  --color-w9-danger-hover: var(--w9-color-danger-hover);
+  --color-w9-danger-active: var(--w9-color-danger-active);
+  --color-w9-on-danger: var(--w9-color-on-danger);
+  --color-w9-log: var(--w9-color-log);
+  --color-w9-on-log: var(--w9-color-on-log);
+  --color-w9-scrim: var(--w9-color-scrim);
   --color-w9-on-primary: var(--w9-color-on-primary);
   --color-w9-ink: var(--w9-color-ink);
   --color-w9-muted: var(--w9-color-muted);
@@ -17,16 +25,31 @@
   --radius-w9-lg: var(--w9-radius-lg);
   --radius-w9-pill: var(--w9-radius-pill);
 
+  --text-w9-action: var(--w9-text-action);
   --text-w9-sm: var(--w9-text-sm);
   --text-w9-body: var(--w9-text-body);
   --text-w9-title: var(--w9-text-title);
   --text-w9-display: var(--w9-text-display);
 
+  --spacing-w9-section: var(--w9-space-section);
+  --spacing-w9-row: var(--w9-space-row);
+  --spacing-w9-control-y: var(--w9-space-control-y);
   --spacing-w9-xs: var(--w9-space-xs);
   --spacing-w9-sm: var(--w9-space-sm);
   --spacing-w9-md: var(--w9-space-md);
   --spacing-w9-lg: var(--w9-space-lg);
   --spacing-w9-xl: var(--w9-space-xl);
+
+  --spacing-w9-control: var(--w9-size-control);
+  --spacing-w9-focus: var(--w9-size-focus);
+  --spacing-w9-column: var(--w9-size-column);
+  --spacing-w9-icon-sm: var(--w9-size-icon-sm);
+  --spacing-w9-icon-md: var(--w9-size-icon-md);
+  --spacing-w9-icon-lg: var(--w9-size-icon-lg);
+
+  --leading-w9-body: var(--w9-leading-body);
+  --leading-w9-heading: var(--w9-leading-heading);
+  --leading-w9-control: var(--w9-leading-control);
 
   --font-w9-sans: var(--w9-font-sans);
   --font-w9-mono: var(--w9-font-mono);

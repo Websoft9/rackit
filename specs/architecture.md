@@ -1,5 +1,61 @@
 # Architecture and releases
 
+## Architecture principles
+
+Websoft9 owns the experience across products. Choose how much code to maintain by identifying the decision each layer needs to enforce.
+
+1. **Own the Design.** Define brand assets, tokens, typography, density, motion and visual states in WDS. Give Product UI and Brand UI room to use those foundations differently.
+2. **Reuse the Behavior.** Start with native HTML and existing controls. Use accessible headless primitives for complex interactions. Evaluate specialist libraries when a task requires them. Verify keyboard and assistive technology behavior after composition.
+3. **Build the Domain.** Invest in Websoft9 objects and workflows: application identity, deployment progress, resource readings and failure recovery. Keep requests, permissions and retries in the consuming product.
+4. **Standardize the Experience.** Define consistent labels, states, consequences and recovery actions across surfaces. For example, a missing CPU reading must remain distinguishable from a measured zero in both a dashboard and a server detail view.
+5. **Share the Knowledge.** Record each shared decision once in [design rules](design-rules.json). Give designers, developers and agents the same rule ID, English guidance, working example and observable acceptance check.
+6. **Learn from Products.** Observe real tasks, recurring interactions, domain objects and operational constraints. Remove product-specific details and validate the shared requirement. WDS governs visual standards, interaction contracts and accessibility. Consumers adopt those decisions and report results.
+
+## Product feedback
+
+```mermaid
+flowchart LR
+  Product[AppOS and other consumers] --> Evidence[Task and source evidence]
+  Evidence --> Decision{Shared requirement?}
+  Decision -->|One product| Local[Keep local]
+  Decision -->|Reusable| Spec[WDS object or interaction rule]
+  Spec --> Example[Prototype with WDS foundations]
+  Example --> Review[Verify accessibility and consumer cases]
+  Review --> Product
+```
+
+Record the product revision, user task, repeated cases, excluded details and verification in [product research](product-research/appos.md). A repeated requirement may justify a specification before a public component meets the [shared control criteria](#when-to-add-a-shared-control).
+
+## System architecture
+
+Arrows show how decisions and capabilities reach a user experience. See [package dependencies](#package-dependencies) for runtime imports.
+
+```mermaid
+flowchart TD
+    WDS[Websoft9 Design System] --> Knowledge[Design knowledge]
+    WDS --> Implementation[Shared implementation]
+    Knowledge --> Rules[Brand, accessibility, content, objects and patterns]
+    Rules --> Guidance[Design rules, documentation and agent skills]
+    Rules --> Foundations
+    Implementation --> Foundations[Shared foundations: brand, tokens and styles]
+    Implementation --> UI[Shared controls: @websoft9/ui]
+    Native[Native HTML and Radix UI] --> UI
+    Foundations --> UI
+    Foundations --> Product[Product UI: cloud components and workflows]
+    Foundations --> Brand[Brand UI: marketing blocks and pages]
+    UI --> Product
+    UI --> Brand
+    Engines[Specialist libraries as needed] -.-> Product
+    Product --> Console[Console, portal and marketplace operations]
+    Brand --> Website[Website and marketplace discovery]
+```
+
+Product UI composes `@websoft9/components` with shared controls. Brand UI pages can compose `@websoft9/blocks` alongside those controls. The marketplace uses both: comparing apps is a Brand UI task; deploying one is a Product UI task. Documentation is a reading context for both.
+
+### When to add a shared control
+
+Document two real consumer cases and the WDS decision they share. Try composing existing controls first. Add a wrapper when it enforces a useful contract, such as a consistent destructive action or an accessible field error. If a library's public API and theme already meet the need, document its use and keep the integration local until reuse is established. Record the decision and its verification in the pull request.
+
 ## Package dependencies
 
 `brand` and `tokens` have no runtime dependencies. `styles` uses the tokens and exposes Tailwind CSS v4 mappings through a separate entry point. Consumers can use the styles without a global reset.

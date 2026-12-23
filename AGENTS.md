@@ -2,6 +2,10 @@
 
 Start with `specs/master-plan.md`. Apply matching `specs/design-rules.json` rules and report checks by ID. Use `specs/references.md` to select external guidance for unresolved decisions.
 
+Check `specs/component-strategy.md` and `specs/component-catalog.json` before selecting or adding a component. Only `available` entries are WDS exports. Update the catalog with any export change.
+
+For domain decisions, read `specs/object-model.md` and `specs/object-catalog.json`. Apply `object.*` rules, separate state dimensions and trace proposals to `specs/product-research/`. WDS owns design decisions; consumer schemas, routes and permissions stay local.
+
 Use the local `websoft9-design` skill for UI changes. Add `websoft9-marketing`, `websoft9-dashboard` or `websoft9-accessibility` according to the task. Read `specs/` first.
 
 - Use English by default for documentation, interface copy, examples and contributor guidance. Keep Chinese translations available through the language selector and respect explicit language preferences.

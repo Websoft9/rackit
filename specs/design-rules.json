@@ -1,15 +1,39 @@
 {
-  "version": 1,
+  "version": 2,
+  "sourceLocale": "en",
   "contexts": {
     "product": {
       "group": "components",
       "packages": ["@websoft9/ui", "@websoft9/components"],
-      "review": ["ui.context", "interaction.feedback", "content.recovery"]
+      "review": [
+        "object.identity",
+        "object.state",
+        "ui.context",
+        "layout.density",
+        "type.hierarchy",
+        "interaction.feedback",
+        "content.recovery",
+        "i18n.layout",
+        "product.localization",
+        "content.terms",
+        "content.formats"
+      ]
     },
     "marketing": {
       "group": "brand-ui",
       "packages": ["@websoft9/blocks", "@websoft9/ui"],
-      "review": ["ui.context", "brand.composition", "brand.voice", "brand.style"]
+      "review": [
+        "ui.context",
+        "layout.density",
+        "type.hierarchy",
+        "interaction.feedback",
+        "brand.identity",
+        "brand.composition",
+        "brand.voice",
+        "brand.style",
+        "i18n.layout",
+        "brand.localization"
+      ]
     },
     "documentation": {
       "group": "foundations",
@@ -17,33 +41,86 @@
       "review": ["type.hierarchy", "layout.density"]
     }
   },
+  "positioning": {
+    "statement": {
+      "en": "Websoft9 is a unified control panel for applications and infrastructure.",
+      "zh": "Websoft9 是集中管理应用与基础设施的控制面板。"
+    },
+    "headline": {
+      "en": "One control panel for applications and infrastructure",
+      "zh": "一个面板，集中管理应用与基础设施"
+    },
+    "domains": {
+      "applications": {
+        "en": "Self-hosted applications, SaaS applications and AI applications",
+        "zh": "自托管应用、SaaS 应用和 AI 应用"
+      },
+      "infrastructure": {
+        "en": "Servers, containers, storage, networks and cloud resources",
+        "zh": "服务器、容器、存储、网络和云资源"
+      }
+    },
+    "scopeNote": {
+      "en": "These examples describe the product direction. Verify support in the target release before making a feature claim.",
+      "zh": "这些示例说明产品方向。对外介绍具体功能前，请核实目标版本的支持情况。"
+    }
+  },
   "culture": {
     "source": "https://www.websoft9.com/about-us",
     "originalLocale": "zh",
     "statements": [
       {
-        "label": { "zh": "使命与愿景", "en": "Mission and vision" },
+        "label": {
+          "zh": "使命与愿景",
+          "en": "Mission and vision"
+        },
         "zh": "将云原生技术普惠至全球小微企业",
         "en": "Make cloud-native technology accessible to small and micro businesses worldwide."
       },
       {
-        "label": { "zh": "企业哲学", "en": "Philosophy" },
+        "label": {
+          "zh": "企业哲学",
+          "en": "Philosophy"
+        },
         "zh": "技术普惠，连接集成",
         "en": "Make technology accessible through connection and integration."
       },
       {
-        "label": { "zh": "生态定位", "en": "Role in the ecosystem" },
+        "label": {
+          "zh": "官网历史表述（仅供参考）",
+          "en": "Earlier website wording (for reference only)"
+        },
         "zh": "软件提供商与客户之间的云原生连接者",
         "en": "Connect software providers and customers through cloud-native technology."
       },
       {
-        "label": { "zh": "价值观", "en": "Values" },
+        "label": {
+          "zh": "价值观",
+          "en": "Values"
+        },
         "zh": "战略正确，长期坚守；艰苦奋斗，自立更生。",
         "en": "Choose the right strategy and stay the course. Work hard and be self-reliant."
       }
     ]
   },
   "terms": {
+    "Control panel": "控制面板",
+    "Applications": "应用",
+    "Infrastructure": "基础设施",
+    "Self-hosted application": "自托管应用",
+    "SaaS application": "SaaS 应用",
+    "AI application": "AI 应用",
+    "Container": "容器",
+    "Storage": "存储",
+    "Network": "网络",
+    "Cloud resource": "云资源",
+    "Connector": "连接器",
+    "Deploy": "部署",
+    "Instance": "实例",
+    "Credential": "凭据",
+    "Workspace": "工作空间",
+    "Restart": "重启",
+    "Delete": "删除",
     "App": "应用",
     "Server": "服务器",
     "Region": "区域",
@@ -60,199 +137,165 @@
   },
   "guides": [
     {
+      "id": "object.identity",
+      "page": "object-catalog",
+      "when": "Identifying a managed object",
+      "action": "Use the object catalog to distinguish record types, values, operations, events and relationships. Keep scope, type and record ID stable. Treat a candidate as a design hypothesis.",
+      "check": "Can you distinguish a catalog application, a running instance and a service dependency with the same name?"
+    },
+    {
+      "id": "object.representation",
+      "page": "object-views",
+      "when": "Showing the same object across views",
+      "action": "Keep the name and a safe qualifier visible in lists, cards, details and selection. Name the action target. Preserve the selected record when labels or layout change.",
+      "check": "Select the other same-name record. Do all views show its scope and identifier?"
+    },
+    {
+      "id": "object.relationship",
+      "page": "object-relations",
+      "when": "Choosing how to manage an application",
+      "action": "Separate hosting from capability. Offer deployment for eligible self-hosted templates and connection for hosted accounts. Show the direction of dependencies and verify impact before changing them.",
+      "check": "Can the same AI application use a SaaS account without a customer server?"
+    },
+    {
+      "id": "object.state",
+      "page": "object-states",
+      "when": "Reporting independent observations",
+      "action": "Label each state by subject and dimension. Keep the last confirmed runtime and release when an update fails. Mark stale data with its observation time and retain previous attempts.",
+      "check": "Can the operator see a failed update beside a running instance and distinguish disconnection from a stopped workload?"
+    },
+    {
+      "id": "object.reuse",
+      "page": "object-gaps",
+      "when": "Evaluating a product-derived control",
+      "action": "Identify the shared task, remove provider details and compare available controls with candidates. Require two consumer cases and interaction checks before publishing a shared control.",
+      "check": "Can the reviewer identify the evidence and tell which controls are available to import?"
+    },
+    {
+      "id": "i18n.layout",
+      "page": "internationalization",
+      "when": "Designing for more than one locale",
+      "action": "Let the application supply complete messages, accessible names and locale preferences. Set lang and dir, use logical spacing and allow labels to grow. Mirror directional arrows in RTL, preserve logos and isolate embedded identifiers with bdi.",
+      "check": "At 320 px and 200% zoom, can you read the longest label, navigate by keyboard and distinguish the server name in Arabic?"
+    },
+    {
+      "id": "brand.localization",
+      "page": "brand-localization",
+      "when": "Adapting a campaign for a new market",
+      "action": "Rewrite the headline and call to action together. Preserve the approved claim, brand names and destination. Review imagery, alternative text and local usage rights. Supply localized metadata and reciprocal hreflang links for published equivalents.",
+      "check": "Follow each call to action. Does the next page deliver the same promise in the intended language without changing the offer?"
+    },
+    {
+      "id": "product.localization",
+      "page": "product-localization",
+      "when": "Localizing an operational workflow",
+      "action": "Keep resource IDs and status codes stable. Translate visible and accessible labels from the same glossary. Use locale plural rules and whole messages with named variables. Preserve form values, focus, time zone and billing currency across changes.",
+      "check": "Compare zero, one and multiple resources. Can operators identify the same target, failure and recovery action in each locale?"
+    },
+    {
       "id": "ui.context",
       "page": "ui-contexts",
-      "when": { "en": "Choosing a UI for a task", "zh": "为任务选择界面时" },
-      "action": {
-        "en": "Use Brand UI (marketing) to explain and compare. Use Product UI (product) when people change a resource, manage costs or recover from failure. Give each section its own data-w9 context. Share tokens, accessibility and terminology.",
-        "zh": "介绍、比较和选择用品牌界面（marketing）。变更资源、管理费用或恢复故障用产品界面（product）。按区块设置 data-w9，共享设计变量、无障碍要求和术语。"
-      },
-      "check": {
-        "en": "Can the visitor tell when browsing ends and an action will change a resource? Test keyboard navigation across the transition.",
-        "zh": "访客能否辨认浏览结束、操作即将改变资源的节点？用键盘验证这一过渡。"
-      }
+      "when": "Choosing a UI for a task",
+      "action": "Use Brand UI (marketing) to explain and compare. Use Product UI (product) when people change a resource, manage costs or recover from failure. Give each section its own data-w9 context. Share tokens, accessibility and terminology.",
+      "check": "Can the visitor tell when browsing ends and an action will change a resource? Test keyboard navigation across the transition."
     },
     {
       "id": "brand.culture",
       "page": "brand-culture",
-      "when": { "en": "Turning values into design decisions", "zh": "将理念转化为设计决策时" },
-      "action": {
-        "en": "Show prerequisites before setup. Name the software publisher, explain what Websoft9 manages and identify what the customer controls. Attribute corporate statements to the Chinese About page and distinguish translations from the original.",
-        "zh": "配置前展示前提条件。标明软件发布者，说明 Websoft9 管理的内容和客户掌握的权限。企业表述引用中文官网，译文和设计解读单独标明。"
-      },
-      "check": {
-        "en": "Can a first-time operator tell what they need, who provides the app and who manages the server?",
-        "zh": "首次使用者能否说出所需条件、应用提供者和服务器管理方？"
-      }
+      "when": "Turning values into design decisions",
+      "action": "Use positioning.statement for product introductions. Cite the Chinese About page only for corporate history and values. Identify the publisher, operator and customer responsibilities for the task.",
+      "check": "Can readers distinguish current product positioning from historical corporate statements and tell who operates the application?"
     },
     {
       "id": "brand.style",
       "page": "brand-style",
-      "when": { "en": "Editing bilingual marketing copy", "zh": "编辑双语品牌文案时" },
-      "action": {
-        "en": "Use sentence case for English headings and actions. Preserve the exact spelling of brands, acronyms and code. Prefer active verbs, local punctuation and parallel list items.",
-        "zh": "英文标题和操作使用句首大写。保留品牌、缩写、代码的原始拼写。优先使用主动动词、对应语言的标点和结构一致的列表项。"
-      },
-      "check": {
-        "en": "Compare the headline, navigation and CTA in both languages. Check product casing, identifiers, numbers and the promise behind each link.",
-        "zh": "对照两种语言的标题、导航和行动入口，核对产品大小写、标识符、数字和链接目标。"
-      }
+      "when": "Editing bilingual marketing copy",
+      "action": "Use sentence case for English headings and actions. Preserve the exact spelling of brands, acronyms and code. Prefer active verbs, local punctuation and parallel list items.",
+      "check": "Compare the headline, navigation and CTA in both languages. Check product casing, identifiers, numbers and the promise behind each link."
     },
     {
       "id": "brand.composition",
       "page": "brand-blocks",
-      "when": { "en": "Helping a visitor choose", "zh": "帮助访客做选择时" },
-      "action": {
-        "en": "Use one headline, one primary destination and verifiable evidence. Keep campaign changes inside marketing blocks. Hand off to Product UI before asking for configuration, payment or confirmation.",
-        "zh": "用一个主标题、一个主要目标和可核实的依据。活动改版限定在营销区块内。进入配置、付款或确认前切换到产品界面。"
-      },
-      "check": {
-        "en": "Follow each link. Browsing should leave resources unchanged and the destination should match the label.",
-        "zh": "逐一验证链接。浏览不改变资源，目标页应符合入口文案。"
-      }
+      "when": "Helping a visitor choose",
+      "action": "Use one headline, one primary destination and verifiable evidence. Keep campaign changes inside marketing blocks. Hand off to Product UI before asking for configuration, payment or confirmation.",
+      "check": "Follow each link. Browsing should leave resources unchanged and the destination should match the label."
     },
     {
       "id": "brand.identity",
       "page": "brand-introduction",
-      "when": { "en": "Introducing Websoft9", "zh": "介绍 Websoft9 时" },
-      "action": {
-        "en": "Write Websoft9 in both languages. Describe what people can do: choose an app, deploy it to a server and check its status. Keep the platform name separate from the app publisher’s name.",
-        "zh": "中英文均写作 Websoft9。用具体任务介绍产品：选择应用、部署到服务器、查看运行状态。区分平台名称与应用发布者。"
-      },
-      "check": {
-        "en": "Can a reader tell who provides the platform and which app they are deploying?",
-        "zh": "读者能否分清平台提供方和要部署的应用？"
-      }
+      "when": "Introducing Websoft9",
+      "action": "Use positioning.statement for the product definition. Lead with applications and infrastructure. Keep services in specific operational contexts. Explain APIs, MCP and Skills through concrete integration or automation tasks. Verify each capability against the target release.",
+      "check": "Can a reader name both domains, distinguish the app publisher from Websoft9 and tell which capabilities the example demonstrates?"
     },
     {
       "id": "brand.voice",
       "page": "brand-voice",
-      "when": { "en": "Writing a headline or call to action", "zh": "撰写标题或行动号召时" },
-      "action": {
-        "en": "Lead with a task. Use sentence case in English and natural word order in Chinese. Describe the next step. Only promise a deployment time, price or level of availability when a verified source supports it.",
-        "zh": "先说用户要完成的任务。英文仅句首和专名大写，中文按自然语序表达。写清下一步。部署耗时、价格和可用性承诺必须有可核实的依据。"
-      },
-      "check": {
-        "en": "Follow the call to action. Does its label describe the destination or immediate result?",
-        "zh": "点击行动入口，核对文案是否准确描述目标页面或直接结果。"
-      }
+      "when": "Writing a headline or call to action",
+      "action": "Lead with a task. Use sentence case in English and natural word order in Chinese. Describe the next step. Only promise a deployment time, price or level of availability when a verified source supports it.",
+      "check": "Follow the call to action. Does its label describe the destination or immediate result?"
     },
     {
       "id": "brand.logo",
       "page": "brand",
-      "when": { "en": "Placing the logo", "zh": "放置标志时" },
-      "action": {
-        "en": "Use the horizontal SVG on light surfaces. On dark surfaces, pair the original gradient symbol with high-contrast text. Preserve proportions and leave about one quarter of the symbol width clear on each side. Keep partner marks separate.",
-        "zh": "浅色背景使用横版 SVG。深色背景使用原始渐变图形搭配高对比度文字。保持原比例，四周留白约为图形宽度的四分之一。合作伙伴标志应独立展示。"
-      },
-      "check": {
-        "en": "At a symbol width of 40 px, allow 10 px of clear space. Use alt=\"Websoft9\" for a standalone logo and alt=\"\" next to the same visible name.",
-        "zh": "图形宽 40 px 时留白 10 px。独立标志使用 alt=\"Websoft9\"，旁边已有同名文字时使用 alt=\"\"。"
-      }
+      "when": "Placing the logo",
+      "action": "Use the horizontal SVG on light surfaces. On dark surfaces, pair the original gradient symbol with high-contrast text. Preserve proportions and leave about one quarter of the symbol width clear on each side. Keep partner marks separate.",
+      "check": "At a symbol width of 40 px, allow 10 px of clear space. Use alt=\"Websoft9\" for a standalone logo and alt=\"\" next to the same visible name."
     },
     {
       "id": "brand.visual",
       "page": "brand-visual",
-      "when": { "en": "Combining brand color and type", "zh": "搭配品牌色与字体时" },
-      "action": {
-        "en": "Use primary with on-primary for the main action. Keep body text in ink on surface. Use Inter for Latin text and system fallbacks for Chinese. Reserve the logo gradient for the original artwork.",
-        "zh": "主操作使用 primary 背景搭配 on-primary 文字。正文使用 surface 背景和 ink 文字。拉丁文字用 Inter，中文使用系统回退字体。标志渐变仅用于原始图稿。"
-      },
-      "check": {
-        "en": "Switch themes. The action should stay legible and status should remain identifiable by text and icon.",
-        "zh": "切换主题，检查主操作是否清晰，状态能否通过文字和图标辨认。"
-      }
+      "when": "Combining brand color and type",
+      "action": "Use primary with on-primary for the main action. Keep body text in ink on surface. Use Inter for Latin text and system fallbacks for Chinese. Reserve the logo gradient for the original artwork.",
+      "check": "Switch themes. The action should stay legible and status should remain identifiable by text and icon."
     },
     {
       "id": "brand.imagery",
       "page": "brand-imagery",
-      "when": { "en": "Selecting a screenshot, illustration or photo", "zh": "选择截图、插画或照片时" },
-      "action": {
-        "en": "Use current screenshots for steps, diagrams for relationships and licensed photos for real settings. Record the source and rights. Use sample data and remove account details, credentials and private URLs before capture.",
-        "zh": "操作步骤用当前版本截图，关系用示意图，真实场景用授权照片。记录来源和使用权。截图前改用示例数据，移除账户信息、凭据和私有网址。"
-      },
-      "check": {
-        "en": "Describe the takeaway in nearby text. Hide decorative artwork from assistive technology and verify that a still frame communicates the result.",
-        "zh": "用相邻文字说明要点。对辅助技术隐藏装饰图，确认静态画面也能传达结果。"
-      }
+      "when": "Selecting a screenshot, illustration or photo",
+      "action": "Use current screenshots for steps, diagrams for relationships and licensed photos for real settings. Record the source and rights. Use sample data and remove account details, credentials and private URLs before capture.",
+      "check": "Describe the takeaway in nearby text. Hide decorative artwork from assistive technology and verify that a still frame communicates the result."
     },
     {
       "id": "layout.density",
       "page": "layout",
-      "when": { "en": "Choosing page density", "zh": "选择页面密度时" },
-      "action": {
-        "en": "Set data-w9 on the feature wrapper. Use product for readings, documentation for prose and marketing for discovery. Let cards stack as space shrinks. Keep horizontal scrolling inside tables or code blocks.",
-        "zh": "在功能容器设置 data-w9。数据读数选 product，长文选 documentation，产品介绍选 marketing。容器变窄时卡片改为单列。仅表格或代码块内部允许横向滚动。"
-      },
-      "check": {
-        "en": "At 375 px, can a long translated heading wrap without pushing actions off screen?",
-        "zh": "在 375 px 宽度下，翻译后的长标题能否换行并保留所有操作？"
-      }
+      "when": "Choosing page density",
+      "action": "Set data-w9 on each section: product for readings and actions, marketing for discovery, documentation for prose. Use context tokens for type, spacing and control height. Preserve the theme, focus ring and status meanings across sections. Stack cards on narrow screens and confine horizontal scrolling to tables and code.",
+      "check": "At 375 px, can a long translated heading wrap without pushing actions off screen?"
     },
     {
       "id": "interaction.feedback",
       "page": "interaction",
-      "when": { "en": "Communicating a change of state", "zh": "表达交互状态变化时" },
-      "action": {
-        "en": "Keep keyboard focus visible. Pair selection with an indicator and accessible state. Explain disabled actions nearby. Use duration-fast for brief feedback and honor reduced motion.",
-        "zh": "保留清晰的键盘焦点。选中项同时提供视觉标记和辅助技术可读的状态。在禁用操作旁解释原因。短反馈使用 duration-fast，尊重减少动态效果偏好。"
-      },
-      "check": {
-        "en": "With motion reduced, use Tab and the arrow keys. Can you locate focus, identify the selected tab and understand why an action is unavailable?",
-        "zh": "启用减少动态效果，用 Tab 和方向键操作，能否定位焦点、识别选项并理解操作不可用的原因？"
-      }
+      "when": "Communicating a change of state",
+      "action": "Keep keyboard focus visible. Pair selection with an indicator and accessible state. Explain disabled actions nearby. Use duration-fast for brief feedback and honor reduced motion.",
+      "check": "With motion reduced, use Tab and the arrow keys. Can you locate focus, identify the selected tab and understand why an action is unavailable?"
     },
     {
       "id": "type.hierarchy",
       "page": "typography",
-      "when": { "en": "Setting a reading hierarchy", "zh": "建立阅读层级时" },
-      "action": {
-        "en": "Use display for a short campaign headline, title for sections, body for instructions and sm for dense readings. Use regular weight for prose, semibold for actions and monospace for commands and logs.",
-        "zh": "短宣传标题用 display，章节标题用 title，说明文字用 body，密集读数用 sm。正文使用常规字重，操作使用半粗体，命令和日志使用等宽字体。"
-      },
-      "check": {
-        "en": "Check heading order independently of size. Allow Chinese headings to wrap with normal letter spacing at 200% zoom.",
-        "zh": "单独检查标题语义层级。在 200% 缩放下，中文标题应保持正常字距并自动换行。"
-      }
+      "when": "Setting a reading hierarchy",
+      "action": "Use display for a short campaign headline, title for sections, body for instructions and sm for dense readings. Use regular weight for prose, semibold for actions and monospace for commands and logs.",
+      "check": "Check heading order independently of size. Allow Chinese headings to wrap with normal letter spacing at 200% zoom."
     },
     {
       "id": "content.recovery",
       "page": "ui-writing",
-      "when": { "en": "Writing an actionable error", "zh": "撰写错误提示时" },
-      "action": {
-        "en": "Name the affected resource, give the known cause and offer a safe next step. Keep user input. Use a verb and object for actions and omit the final period on buttons.",
-        "zh": "指出受影响的资源、已知原因和安全的下一步。保留用户输入。按钮用动词加对象，末尾不加句号。"
-      },
-      "check": {
-        "en": "Can someone fix the problem without interpreting an error code or guessing whether changes were saved?",
-        "zh": "用户能否直接修复问题，并知道更改是否已保存？"
-      }
+      "when": "Writing an actionable error",
+      "action": "Name the affected resource, give the known cause and offer a safe next step. Keep user input. Use a verb and object for actions and omit the final period on buttons.",
+      "check": "Can someone fix the problem without interpreting an error code or guessing whether changes were saved?"
     },
     {
       "id": "content.terms",
       "page": "terminology",
-      "when": { "en": "Naming an app or reporting its status", "zh": "显示应用名称或状态时" },
-      "action": {
-        "en": "Keep product names, versions and identifiers unchanged. Translate the visible status with the glossary. Map provider states in the consumer. Unknown means the state could not be determined.",
-        "zh": "产品名称、版本和标识符保持原样。按术语表翻译可见状态。由业务应用映射云厂商状态。“未知”表示无法确定当前状态。"
-      },
-      "check": {
-        "en": "Compare the same deployment in the marketplace and console. Its name, version and state should agree in both languages.",
-        "zh": "对比应用市场和控制台里的同一部署。切换语言后，名称、版本和状态仍应一致。"
-      }
+      "when": "Naming an app or reporting its status",
+      "action": "Keep product names, versions and identifiers unchanged. Translate the visible status with the glossary. Map provider states in the consumer. Unknown means the state could not be determined.",
+      "check": "Compare the same deployment in the marketplace and console. Its name, version and state should agree in both languages."
     },
     {
       "id": "content.formats",
       "page": "formats",
-      "when": { "en": "Displaying a timestamp or charge", "zh": "显示时间或费用时" },
-      "action": {
-        "en": "Use the viewer’s locale and show the time zone for operational events. Format the supplied amount and currency together. Include the billing period for recurring prices. A language switch must preserve the instant and currency.",
-        "zh": "按用户语言格式化，运维事件注明时区。金额和币种使用业务提供的值，周期性费用注明计费周期。切换语言时保持时间点和币种不变。"
-      },
-      "check": {
-        "en": "Compare the English and Chinese examples. Can you identify the same time, amount, currency and period?",
-        "zh": "对照中英文示例，能否确认时间、金额、币种和周期一致？"
-      }
+      "when": "Displaying a timestamp or charge",
+      "action": "Use the viewer’s locale and show the time zone for operational events. Format the supplied amount and currency together. Include the billing period for recurring prices. A language switch must preserve the instant and currency.",
+      "check": "Compare the English and Chinese examples. Can you identify the same time, amount, currency and period?"
     }
   ],
   "rules": [
@@ -260,124 +303,70 @@
       "id": "field.validation",
       "component": "field",
       "api": "Field(label, id?, required?, hint?, error?, children: props => control)",
-      "when": { "en": "Validating an editable field", "zh": "校验可编辑字段时" },
-      "action": {
-        "en": "Spread the supplied props on one Input, Select or Textarea. Keep a visible label and hint. On submit, explain the error beside the field, preserve values and focus the first invalid control.",
-        "zh": "把传入的属性展开到一个 Input、Select 或 Textarea 上。保留可见标签和提示。提交时在字段旁说明错误，保留输入并聚焦第一个无效控件。"
-      },
-      "check": {
-        "en": "Leave the name empty and submit. Check focus, the linked error and retained notes. Correct the name and resubmit.",
-        "zh": "留空名称并提交，检查焦点、关联错误和保留的备注。修正名称后重新提交。"
-      }
+      "when": "Validating an editable field",
+      "action": "Spread the supplied props on one Input, Select or Textarea. Keep a visible label and hint. On submit, explain the error beside the field, preserve values and focus the first invalid control.",
+      "check": "Leave the name empty and submit. Check focus, the linked error and retained notes. Correct the name and resubmit."
     },
     {
       "id": "form.multiline",
       "component": "textarea",
       "api": "Textarea(rows = 4, maxLength?, value?, onChange?, …nativeProps)",
-      "when": { "en": "Collecting multiline notes", "zh": "输入多行备注时" },
-      "action": {
-        "en": "Use a labeled Textarea for notes and Input for a single identifier. State limits before entry. Use disabled for unavailable input and readOnly for selectable text.",
-        "zh": "备注使用带标签的 Textarea，单个标识符使用 Input。提前说明长度限制。不可用时用 disabled，需要保留文本选择时用 readOnly。"
-      },
-      "check": {
-        "en": "Enter inserts a new line. Tab moves to the next control. Verify the length limit with pasted text.",
-        "zh": "Enter 换行，Tab 移至下一控件。粘贴文本检验长度限制。"
-      }
+      "when": "Collecting multiline notes",
+      "action": "Use a labeled Textarea for notes and Input for a single identifier. State limits before entry. Use disabled for unavailable input and readOnly for selectable text.",
+      "check": "Enter inserts a new line. Tab moves to the next control. Verify the length limit with pasted text."
     },
     {
       "id": "form.choice",
       "component": "checkbox",
       "api": "Checkbox(label, name?, checked?, onChange?, defaultChecked?, disabled?)",
-      "when": { "en": "Choosing an option before submission", "zh": "提交前选择选项时" },
-      "action": {
-        "en": "Use an explicit label for a pending choice. Reserve Switch for settings that apply immediately. Pair checked with onChange, or use defaultChecked for an uncontrolled form.",
-        "zh": "为待提交选项提供明确标签。即时生效的设置使用开关。受控状态搭配 checked 和 onChange，非受控表单用 defaultChecked。"
-      },
-      "check": {
-        "en": "Tab to the checkbox. Space and clicking its label should both toggle it without submitting.",
-        "zh": "用 Tab 聚焦复选框。空格和点击标签均可切换选项，且不会提交表单。"
-      }
+      "when": "Choosing an option before submission",
+      "action": "Use an explicit label for a pending choice. Reserve Switch for settings that apply immediately. Pair checked with onChange, or use defaultChecked for an uncontrolled form.",
+      "check": "Tab to the checkbox. Space and clicking its label should both toggle it without submitting."
     },
     {
       "id": "alert.priority",
       "component": "alert",
       "api": "Alert(title, tone?: info | success | warning | danger, children?)",
-      "when": { "en": "Reporting an operation result", "zh": "报告操作结果时" },
-      "action": {
-        "en": "Use info, success or warning for polite status updates. Reserve danger for urgent errors. State the resource and recovery step. Keep field-specific validation in Field.",
-        "zh": "普通进度、成功或警告使用 info、success 或 warning。紧急错误才用 danger。写明资源和恢复步骤。字段错误放在 Field 内。"
-      },
-      "check": {
-        "en": "Trigger failure. The status becomes an alert and keyboard focus stays on the triggering action.",
-        "zh": "模拟失败，状态变为紧急提示，键盘焦点保留在触发操作上。"
-      }
+      "when": "Reporting an operation result",
+      "action": "Use info, success or warning for polite status updates. Reserve danger for urgent errors. State the resource and recovery step. Keep field-specific validation in Field.",
+      "check": "Trigger failure. The status becomes an alert and keyboard focus stays on the triggering action."
     },
     {
       "id": "confirm.destructive",
       "component": "confirm-dialog",
       "api": "ConfirmDialog(trigger, title, description, cancelLabel, confirmLabel, onConfirm)",
-      "when": { "en": "Confirming irreversible loss", "zh": "确认不可逆的数据损失时" },
-      "action": {
-        "en": "Pass a single focusable trigger. Name the target and consequence. Put focus on Cancel. Only the explicit confirmation calls onConfirm. The dialog closes immediately; the caller owns pending and failure feedback.",
-        "zh": "传入单个可聚焦触发器。写明对象与后果，默认聚焦取消。只有明确确认才调用 onConfirm。对话框立即关闭，等待和失败反馈由调用方负责。"
-      },
-      "check": {
-        "en": "Escape and Cancel keep the backup and restore focus. Confirm once and verify the named backup disappears and focus moves to Reset example.",
-        "zh": "Escape 和取消均保留备份并归还焦点。确认一次，仅指定备份消失，焦点移至“重置示例”。"
-      }
+      "when": "Confirming irreversible loss",
+      "action": "Pass a single focusable trigger. Name the target and consequence. Put focus on Cancel. Only the explicit confirmation calls onConfirm. The dialog closes immediately; the caller owns pending and failure feedback.",
+      "check": "Escape and Cancel keep the backup and restore focus. Confirm once and verify the named backup disappears and focus moves to Reset example."
     },
     {
       "id": "table.row-action",
       "component": "table",
       "api": "Table(label, columns: string[], rows: ReactNode[][])",
-      "when": { "en": "Adding actions to a table", "zh": "为表格添加操作时" },
-      "action": {
-        "en": "Put row actions in a labeled column. Include the resource name in each button’s accessible name. Move focus to the next available action when a row disappears.",
-        "zh": "操作列应有表头，按钮的无障碍名称应包含资源名。移除行后，将焦点移至下一个可用操作。"
-      },
-      "check": {
-        "en": "Tab through actions, confirm deletion and verify the next control receives focus. Reset the sample to restore the rows.",
-        "zh": "用 Tab 依次聚焦操作，确认删除并检查下一个控件是否获得焦点。重置示例恢复数据。"
-      }
+      "when": "Adding actions to a table",
+      "action": "Put row actions in a labeled column. Include the resource name in each button’s accessible name. Move focus to the next available action when a row disappears.",
+      "check": "Tab through actions, confirm deletion and verify the next control receives focus. Reset the sample to restore the rows."
     },
     {
       "id": "deployment.failed",
       "component": "deployment-status",
-      "when": { "en": "A deployment fails", "zh": "部署失败时" },
-      "action": {
-        "en": "Use Failed with a localized label. Keep the failed step and timestamp visible beside the status. Link to redacted logs if available.",
-        "zh": "使用 Failed 状态和本地化标签。在状态旁保留失败步骤和时间。如有脱敏日志，提供查看入口。"
-      },
-      "check": {
-        "en": "Hide status colors. Can you still identify the failure and the affected step?",
-        "zh": "隐藏状态颜色后，能否看出部署失败以及失败发生在哪一步？"
-      }
+      "when": "A deployment fails",
+      "action": "Use Failed with a localized label. Keep the failed step and timestamp visible beside the status. Link to redacted logs if available.",
+      "check": "Hide status colors. Can you still identify the failure and the affected step?"
     },
     {
       "id": "resource.missing-reading",
       "component": "resource-usage",
-      "when": { "en": "A resource reading is missing", "zh": "缺少资源读数时" },
-      "action": {
-        "en": "Show the resource name and “Unknown” in place of the meter. Reserve 0% for a measured zero.",
-        "zh": "显示资源名称和“未知”，隐藏进度条。只有读数确实为零时才显示 0%。"
-      },
-      "check": {
-        "en": "Compare a missing CPU reading with a measured 0%. Can you distinguish them with a screen reader?",
-        "zh": "用屏幕阅读器对比缺失的 CPU 读数和实测的 0%，能否区分两者？"
-      }
+      "when": "A resource reading is missing",
+      "action": "Show the resource name and “Unknown” in place of the meter. Reserve 0% for a measured zero.",
+      "check": "Compare a missing CPU reading with a measured 0%. Can you distinguish them with a screen reader?"
     },
     {
       "id": "action.delete-app",
       "component": "button",
-      "when": { "en": "Deleting an application permanently", "zh": "永久删除应用时" },
-      "action": {
-        "en": "Name the application and explain what data will be lost in a confirmation dialog. Label the danger button “Delete app” and offer Cancel.",
-        "zh": "在确认对话框中写明应用名称和将丢失的数据。危险操作按钮标为“删除应用”，并提供“取消”选项。"
-      },
-      "check": {
-        "en": "Press Escape before confirming. The app should remain intact and focus should return to the trigger.",
-        "zh": "确认前按 Escape，应用应保持原样，焦点应返回触发按钮。"
-      }
+      "when": "Deleting an application permanently",
+      "action": "Name the application and explain what data will be lost in a confirmation dialog. Label the danger button “Delete app” and offer Cancel.",
+      "check": "Press Escape before confirming. The app should remain intact and focus should return to the trigger."
     }
   ]
 }
