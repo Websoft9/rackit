@@ -49,7 +49,7 @@ test('component catalog covers registry exports and keeps candidates separate', 
     assert.ok(Object.hasOwn(catalog.ownership, item.category), item.name)
     assert.ok(item.provider.trim(), item.name)
   }
-  for (const item of catalog.candidates) {
+  for (const item of catalog.candidates as { name: string; when: string }[]) {
     assert.ok(item.when.trim(), item.name)
     assert.ok(!('package' in item), item.name)
   }
@@ -61,7 +61,18 @@ test('component catalog covers registry exports and keeps candidates separate', 
     const pkg = item.category === 'brand' ? 'blocks' : item.category === 'domain' ? 'components' : 'ui'
     assert.equal(item.package, `@websoft9/${pkg}`, item.name)
     assert.equal(entry.type, `registry:${pkg.replace(/s$/, '')}`, item.name)
-    if (item.category === 'primitive') assert.ok(entry.dependencies.includes('radix-ui'), item.name)
+    if (item.category === 'primitive')
+      assert.ok(
+        entry.dependencies
+          .map((name: string) => name.replace(/@\^.*$/, ''))
+          .includes(item.provider === 'React Aria' ? 'react-aria-components' : 'radix-ui'),
+        item.name,
+      )
+    if (item.category === 'integration')
+      assert.ok(
+        entry.dependencies.some((name: string) => !name.startsWith('@websoft9/')),
+        item.name,
+      )
     return name
   })
   assert.deepEqual(expected.sort(), read('items.json').sort())
@@ -166,4 +177,42 @@ test('registry and skill exports', () => {
   }
   for (const id of ['design', 'accessibility', 'dashboard', 'marketing'])
     assert.ok(read(`websoft9-${id}.md`).includes(`name: websoft9-${id}\n`))
+})
+
+test('governance.release: manifest versions and paths match the distributed assets', () => {
+  const read = (file: string) => readFileSync(file, 'utf8')
+  const manifest = JSON.parse(read('apps/docs/public/release-manifest.json'))
+  assert.equal(manifest.version, 1)
+  assert.deepEqual(
+    manifest.packages,
+    Object.fromEntries(
+      ['blocks', 'brand', 'components', 'styles', 'tokens', 'ui'].map((pkg) => {
+        const { name, version } = JSON.parse(read(`packages/${pkg}/package.json`))
+        return [name, version]
+      }),
+    ),
+  )
+  assert.deepEqual(Object.keys(manifest.catalogs).sort(), [
+    'component-catalog',
+    'design-rules',
+    'object-catalog',
+    'pattern-catalog',
+  ])
+  for (const [name, value] of Object.entries(manifest.catalogs)) {
+    const file = `${name}.json`
+    const source = read(`specs/${file}`)
+    assert.deepEqual(value, { file, version: JSON.parse(source).version })
+    assert.equal(read(`apps/docs/public/${file}`), source)
+  }
+  for (const [name, source] of Object.entries({
+    'design.json': 'packages/tokens/design.json',
+    'tokens.css': 'packages/tokens/tokens.css',
+    'mark.svg': 'packages/brand/mark.svg',
+    'websoft9.svg': 'packages/brand/websoft9.svg',
+    'websoft9-design.md': '.agents/skills/websoft9-design/SKILL.md',
+  })) {
+    assert.ok(manifest.assets.includes(name), name)
+    assert.equal(read(`apps/docs/public/${name}`), read(source), name)
+  }
+  for (const asset of manifest.assets) assert.ok(read(`apps/docs/public/${asset}`).length, asset)
 })

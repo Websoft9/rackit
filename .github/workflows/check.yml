@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -18,6 +20,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - name: Check generated assets and PR changesets
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: pnpm check:governance ${PR_BASE:+"$PR_BASE"}
       - run: node scripts/consumer.mjs
       - run: pnpm build
       - run: pnpm e2e

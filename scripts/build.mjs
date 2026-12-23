@@ -85,11 +85,17 @@ const pub = 'apps/docs/public'
 mkdirSync(pub + '/r', { recursive: true })
 // Keep Storybook iframe.html query parameters intact in the local static server.
 copyFileSync('scripts/serve.json', `${pub}/serve.json`)
-copyFileSync('specs/design-rules.json', `${pub}/design-rules.json`)
-copyFileSync('specs/component-catalog.json', `${pub}/component-catalog.json`)
-copyFileSync('specs/object-catalog.json', `${pub}/object-catalog.json`)
-for (const skill of ['design', 'accessibility', 'marketing', 'dashboard'])
-  copyFileSync(`.agents/skills/websoft9-${skill}/SKILL.md`, `${pub}/websoft9-${skill}.md`)
+const catalogs = {}
+for (const name of ['design-rules', 'component-catalog', 'object-catalog', 'pattern-catalog']) {
+  const file = `${name}.json`
+  copyFileSync(`specs/${file}`, `${pub}/${file}`)
+  catalogs[name] = { file, version: JSON.parse(read(`${pub}/${file}`)).version }
+}
+const skills = ['design', 'accessibility', 'marketing', 'dashboard'].map((skill) => {
+  const file = `websoft9-${skill}.md`
+  copyFileSync(`.agents/skills/websoft9-${skill}/SKILL.md`, `${pub}/${file}`)
+  return file
+})
 const logo = read('packages/brand/websoft9.svg')
 const symbol = logo.slice(logo.indexOf('<linearGradient'), logo.lastIndexOf('</g>'))
 write(
@@ -125,7 +131,7 @@ for (const pkg of ['ui', 'components', 'blocks'])
     ],
     { stdio: 'inherit' },
   )
-const items = ['ui', 'components', 'blocks'].flatMap(registryItems)
+const items = ['ui', 'components', 'blocks'].flatMap((pkg) => registryItems(pkg))
 json(
   `${pub}/items.json`,
   items.map((item) => item.name),
@@ -140,4 +146,39 @@ json(`${pub}/registry.json`, {
   name: 'websoft9',
   homepage: 'https://design.websoft9.com',
   items,
+})
+
+const packages = {}
+for (const pkg of ['blocks', 'brand', 'components', 'styles', 'tokens', 'ui']) {
+  const { name, version } = JSON.parse(read(`packages/${pkg}/package.json`))
+  packages[name] = version
+}
+let source = { commit: null, dirty: null }
+try {
+  const git = (args) =>
+    execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  if (git(['rev-parse', '--show-prefix']) === '') {
+    source = {
+      commit: git(['rev-parse', 'HEAD']),
+      dirty: Boolean(git(['status', '--porcelain', '--untracked-files=normal'])),
+    }
+  }
+} catch {
+  // Source archives can build without Git metadata. The release workflow requires a clean commit.
+}
+json(`${pub}/release-manifest.json`, {
+  version: 1,
+  source,
+  releaseTag: process.env.WDS_RELEASE_TAG || null,
+  packages,
+  catalogs,
+  assets: [
+    'design.json',
+    'tokens.css',
+    'theme.css',
+    'mark.svg',
+    'websoft9.svg',
+    'registry.json',
+    ...skills,
+  ],
 })

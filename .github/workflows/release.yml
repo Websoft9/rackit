@@ -52,8 +52,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm check:governance
       - run: node scripts/consumer.mjs
       - run: pnpm build
+        env:
+          WDS_RELEASE_TAG: ${{ inputs.version }}
       - run: pnpm e2e
       - uses: actions/upload-artifact@v7
         if: failure()
@@ -94,6 +97,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NOTES: ${{ inputs.notes }}
         run: |
+          manifest=apps/docs/out/release-manifest.json
+          if ! jq -e --arg sha "$GITHUB_SHA" --arg tag "$TAG" \
+            '.version == 1 and .source.commit == $sha and .source.dirty == false and .releaseTag == $tag' \
+            "$manifest" >/dev/null; then
+            echo '::error::The site manifest does not match the clean release commit and tag'
+            exit 1
+          fi
           releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
             jq -s --arg tag "$TAG" '[.[][] | select(.tag_name == $tag)]')
           if ! jq -e 'length <= 1 and all(.draft)' <<< "$releases" >/dev/null; then
@@ -103,6 +113,12 @@ jobs:
           echo "draft_id=$(jq -r '.[0].id // empty' <<< "$releases")" >> "$GITHUB_OUTPUT"
           {
             if [[ -n "$NOTES" ]]; then printf '%s\n\n' "$NOTES"; fi
+            printf 'Source: [`%s`](%s/%s/tree/%s) · [Verified build](%s/%s/actions/runs/%s)\n\n' \
+              "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA" \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            printf 'Workspace package versions (see npm for publication status):\n\n'
+            jq -r '.packages | to_entries[] | "- `\(.key)` `\(.value)`"' "$manifest"
+            printf '\n'
             gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
               -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" --jq '.body'
           } > "$RUNNER_TEMP/release-notes.md"

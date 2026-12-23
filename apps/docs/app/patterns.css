@@ -1,0 +1,62 @@
+.w9-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--w9-space-md);
+  margin-block: var(--w9-space-md);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.w9-flow .w9-picker-input input:focus-visible {
+  outline: none;
+}
+.w9-flow > .w9-btn {
+  justify-self: start;
+}
+.w9-flow .w9-field {
+  align-content: start;
+}
+.w9-flow .w9-field .w9-input {
+  width: 100%;
+}
+.w9-flow :is(p, pre) {
+  margin-block: 0;
+}
+.w9-flow small {
+  font-size: var(--w9-text-sm);
+  color: var(--w9-color-muted);
+}
+.w9-flow .w9-panel > .w9-identity {
+  display: flex;
+  padding-block: var(--w9-space-sm);
+}
+.w9-flow [role='listitem'] {
+  padding: var(--w9-space-sm);
+  border-bottom: 1px solid var(--w9-color-line);
+}
+.w9-flow .w9-overflow {
+  min-width: 0;
+}
+.w9-flow .w9-table {
+  overflow-wrap: normal;
+}
+.w9-flow .w9-table input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--w9-color-primary);
+}
+.w9-flow .w9-table input:focus-visible {
+  outline-offset: 1px;
+}
+.w9-flow details summary {
+  cursor: pointer;
+  min-height: var(--w9-size-control);
+}
+.w9-flow .w9-scroll {
+  background: var(--w9-color-wash);
+  border-radius: var(--w9-radius-sm);
+}
+.w9-flow .w9-scroll [data-radix-scroll-area-viewport] {
+  padding: var(--w9-space-md);
+  box-sizing: border-box;
+}

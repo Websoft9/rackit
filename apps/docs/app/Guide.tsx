@@ -3,12 +3,15 @@ import { Button, Table, Tabs } from '@websoft9/ui'
 import base from '@websoft9/tokens/base.json'
 import { context as modes } from '@websoft9/tokens/design.json'
 import palette from '@websoft9/tokens/palette.json'
+import uiPackage from '../../../packages/ui/package.json'
 import guidance from '../../../specs/design-rules.json'
 import { Stack } from './Art'
 import { BrandGuide } from './BrandGuide'
 import { ruleText } from './ruleText'
 import { LocaleExamples } from './LocaleExamples'
 import { ObjectGuide } from './ObjectGuide'
+import { Pattern } from './Patterns'
+import { patterns } from '../../../specs/pattern-catalog.json'
 import './guide.css'
 
 type Entry = (typeof guidance.guides)[number]
@@ -132,8 +135,30 @@ export function ContextComparison({ zh }: { zh: boolean }) {
 }
 
 function Example({ page, zh }: { page: string; zh: boolean }) {
+  if (patterns.some((p) => p.id === page)) return <Pattern id={page} zh={zh} />
   const t = (en: string, cn: string) => (zh ? cn : en)
   switch (page) {
+    case 'changelog':
+      return (
+        <>
+          <p>
+            {t('Workspace UI package version', '工作区 UI 软件包版本')} <code>{uiPackage.version}</code>
+          </p>
+          <ul>
+            <li>
+              <a href="/release-manifest.json">{t('Build manifest (JSON)', '构建清单（JSON）')}</a>
+            </li>
+            <li>
+              <a href="https://github.com/Websoft9/rackit/releases">{t('Release notes', '发布说明')}</a>
+            </li>
+            <li>
+              <a href="https://github.com/Websoft9/rackit/blob/main/specs/governance.md">
+                {t('Contribution and migration guide', '贡献与迁移指南')}
+              </a>
+            </li>
+          </ul>
+        </>
+      )
     case 'object-catalog':
     case 'object-views':
     case 'object-relations':

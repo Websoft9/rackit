@@ -14,7 +14,8 @@ test('object reference edition covers all fields, actions, relationships and can
   for (const action of model.objects.flatMap((o) => o.actions))
     assert.ok(Object.hasOwn(chinese.actions, action), action)
   for (const edge of model.relations) assert.ok(Object.hasOwn(chinese.verbs, edge.verb), edge.verb)
-  for (const c of components.candidates) assert.ok(Object.hasOwn(chinese.candidates, c.name), c.name)
+  for (const c of components.available.filter((item) => item.when))
+    assert.ok(Object.hasOwn(chinese.candidates, c.name), c.name)
 })
 
 test('object catalog: source, public copy, domains, evidence and rule IDs agree', () => {
@@ -55,7 +56,7 @@ test('object catalog: source, public copy, domains, evidence and rule IDs agree'
     if (item.kind === 'operation') assert.deepEqual(item.dimensions, ['operation'])
     for (const axis of item.dimensions) assert.ok(Object.hasOwn(model.dimensions, axis), axis)
   }
-  for (const c of components.candidates) if (c.priority) assert.match(c.priority, /^P[012]$/)
+  for (const c of components.available) if (c.priority) assert.match(c.priority, /^P[012]$/)
 })
 
 test('relationships: unique IDs, valid edges, optional hosting and reverse coverage', () => {

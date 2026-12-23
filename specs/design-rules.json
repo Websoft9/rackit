@@ -137,6 +137,76 @@
   },
   "guides": [
     {
+      "id": "governance.release",
+      "page": "changelog",
+      "when": "Using guidance or assets for a specific WDS version",
+      "action": "Use the build manifest to match package versions, catalogs and assets to a source revision. For copied registry source, record the source commit or release tag.",
+      "check": "Compare the installed package versions or recorded registry revision against the manifest before applying guidance."
+    },
+    {
+      "id": "pattern.collection",
+      "page": "resource-collection",
+      "when": "Managing a resource collection",
+      "action": "Expose loading, failure, empty and filtered states. Keep selection by record ID during sorting and filtering. Name the scope of a bulk action.",
+      "check": "Select two records, filter one out and verify that the review still names both."
+    },
+    {
+      "id": "pattern.detail",
+      "page": "resource-detail",
+      "when": "Inspecting a resource in context",
+      "action": "Keep the resource identity and parent path visible. Separate the saved value from a draft. Return focus to the trigger on close.",
+      "check": "Edit a label, cancel with Escape and verify that the saved label is unchanged."
+    },
+    {
+      "id": "pattern.creation",
+      "page": "resource-creation",
+      "when": "Creating a named resource",
+      "action": "Ask for essential values first. Reveal optional settings on demand. Preserve valid input and put focus on the first error.",
+      "check": "Submit a duplicate name, correct it and confirm that the region and date survive."
+    },
+    {
+      "id": "pattern.reference",
+      "page": "reference-selection",
+      "when": "Binding a dependency",
+      "action": "Show eligible references in scope. Explain disabled choices. Create inline without replacing the parent draft. Use an account for SaaS.",
+      "check": "Switch hosting models, cancel inline creation and check both selections."
+    },
+    {
+      "id": "pattern.connection",
+      "page": "connection-testing",
+      "when": "Testing a connection",
+      "action": "Test the chosen target explicitly. Announce progress and timestamp the result. Keep configuration independent of reachability. Reset the result when the target changes.",
+      "check": "Can an enabled connector be disconnected? Correct the target and retest."
+    },
+    {
+      "id": "pattern.deployment",
+      "page": "deployment",
+      "when": "Reviewing a deployment",
+      "action": "Validate configuration before review. Show the exact target, version and impact. Require a separate confirmation before starting the operation.",
+      "check": "Return to the saved draft and verify that the target and validated version match the confirmation."
+    },
+    {
+      "id": "pattern.monitoring",
+      "page": "operation-monitoring",
+      "when": "Investigating telemetry",
+      "action": "Show units, range, time zone and missing readings. Provide a table and text transcript. Use only redacted sample output.",
+      "check": "Does the table distinguish zero from missing data after a range change?"
+    },
+    {
+      "id": "pattern.recovery",
+      "page": "failure-recovery",
+      "when": "Retrying a failed operation",
+      "action": "Name the failed step and time. Offer a correction, prevent duplicate retries and append a new attempt. Preserve the last confirmed runtime.",
+      "check": "Can you see both outcomes and the still-running release after retry?"
+    },
+    {
+      "id": "pattern.destructive",
+      "page": "destructive-actions",
+      "when": "Removing a resource",
+      "action": "Name the target, scope and irreversible consequences. Keep unrelated dependencies intact. Default focus to Cancel and move focus predictably after deletion.",
+      "check": "Escape leaves the target intact. Confirmation removes only the named resource."
+    },
+    {
       "id": "object.identity",
       "page": "object-catalog",
       "when": "Identifying a managed object",

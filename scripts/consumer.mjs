@@ -30,6 +30,21 @@ execFileSync(
     '-e',
     `
 import {createElement} from 'react';import {renderToString} from 'react-dom/server';
+import * as ui from '@websoft9/ui';import * as cloud from '@websoft9/components';
+import {readFileSync} from 'node:fs';
+const kit=JSON.parse(readFileSync('../../specs/component-catalog.json','utf8'));
+for(const c of kit.available.filter(c=>c.when)){
+  if(typeof (c.package==='@websoft9/ui'?ui:cloud)[c.name]!=='function')throw Error('Missing export: '+c.name);
+}
+for(const [C,props] of [
+  [ui.DatePicker,{label:'Date',value:'2026-05-10',onChange:()=>{}}],
+  [ui.DataTable,{label:'Items',rows:[{id:'1'}],columns:[{id:'key',label:'Key',value:r=>r.id}]}],
+  [ui.Chart,{label:'CPU',points:[{label:'May',value:null}],unit:'%'}],
+  [ui.CodeEditor,{label:'JSON',value:'{}',readOnly:true}],
+  [ui.TerminalEmulator,{label:'Replay',output:'Ready'}],
+  [cloud.ObjectPicker,{label:'Host',items:[],value:null,onChange:()=>{}}],
+  [cloud.StatusIndicator,{axis:'Runtime',label:'Running',tone:'success'}],
+])if(!renderToString(createElement(C,props)))throw Error('Pattern render failed');
 import {Dashboard} from '@websoft9/components';import {Hero} from '@websoft9/blocks';import {Button, Field, Textarea, Checkbox, Alert, ConfirmDialog} from '@websoft9/ui';
 for (const [C,props] of [
   [Field,{label:'Notes',children:props=>createElement(Textarea,props)}],

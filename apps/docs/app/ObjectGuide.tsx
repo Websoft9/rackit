@@ -422,8 +422,8 @@ function Gaps({ zh }: Props) {
     <>
       <p>
         {zh
-          ? 'AppOS 提供任务证据。WDS 独立决定交互、样式和无障碍要求。优先级仅表示评估顺序。'
-          : 'AppOS provides task evidence. WDS governs interaction, visual design and accessibility. Priority indicates review order only.'}
+          ? 'AppOS 提供任务证据。以下组件已在 WDS 工作区实现，按原评估优先级排列。使用前请核对安装版本。'
+          : 'AppOS supplies task evidence. The workspace now implements the following controls, grouped by original review priority. Check your installed version.'}
       </p>
       <a href={`https://github.com/Websoft9/AppOS/tree/${model.reference.revision}/web/src`}>
         AppOS · {model.reference.revision.slice(0, 7)} ↗
@@ -435,17 +435,17 @@ function Gaps({ zh }: Props) {
           .map((c) => c.name)
           .join(' · ')}
       </p>
-      <h2 className="w9-title">{zh ? '候选项 · 尚不可导入' : 'Candidates · unavailable for import'}</h2>
+      <h2 className="w9-title">{zh ? '已实现的候选组件' : 'Implemented candidates'}</h2>
       {['P0', 'P1', 'P2', ''].map((priority) => (
         <details key={priority} className="w9-panel" open={priority === 'P0'}>
           <summary>{priority || (zh ? '待排序' : 'Unranked')}</summary>
           <dl>
-            {controls.candidates
-              .filter((c) => (c.priority ?? '') === priority)
+            {controls.available
+              .filter((c) => c.when && (c.priority ?? '') === priority)
               .map((c) => (
                 <div key={c.name}>
                   <dt>
-                    <strong>{c.name}</strong>
+                    <a href={'#' + c.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}>{c.name}</a>
                   </dt>
                   <dd>{zh ? candidates[c.name] : c.when}</dd>
                 </div>

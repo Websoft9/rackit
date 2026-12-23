@@ -7,6 +7,7 @@
   "scripts": {
     "cms": "node scripts/cms.mjs",
     "check:cms": "node scripts/check-cms.mjs",
+    "check:governance": "node scripts/check-governance.mjs",
     "consumer": "pnpm prepare:site && node scripts/consumer.mjs",
     "bundle": "pnpm consumer && pnpm build && node scripts/bundle.mjs",
     "prepare:site": "node scripts/build.mjs",

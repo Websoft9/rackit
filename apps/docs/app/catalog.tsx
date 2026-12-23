@@ -68,7 +68,8 @@ import { ruleText } from './ruleText'
 import { CpuReadings } from './CpuReadings'
 import { Guide, AppIdentity } from './Guide'
 import { AppActions, BackupAction, Feedback, ServerForm } from './ProductExamples'
-import uiPackage from '../../../packages/ui/package.json'
+import { Pattern, additions, slug } from './Patterns'
+import { patterns } from '../../../specs/pattern-catalog.json'
 export const groups = [
   [
     'start',
@@ -143,6 +144,7 @@ export const groups = [
       ['resource-usage', 'Resource usage', '资源使用', Server],
       ['operations', 'Operations', '运维工具', TerminalSquare],
       ['product-localization', 'Product localization', '产品本地化', Languages],
+      ...additions.map((c) => [slug(c.name), c.name, c.name, Blocks] as const),
     ],
   ],
   [
@@ -156,6 +158,12 @@ export const groups = [
       ['object-states', 'State dimensions', '状态维度', Activity],
       ['object-gaps', 'Component gaps', '组件缺口', ListChecks],
     ],
+  ],
+  [
+    'workflows',
+    'Business patterns',
+    '业务模式',
+    patterns.map((p) => [p.id, p.en, p.zh, Workflow] as const),
   ],
   [
     'patterns',
@@ -465,6 +473,7 @@ export function Code({ children }: { children: string }) {
   )
 }
 export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boolean }) {
+  if (additions.some((c) => slug(c.name) === id)) return <Pattern id={id} zh={zh} />
   const t = (a: string, b: string) => (zh ? b : a)
   if (id === 'reference-pages')
     return (
@@ -596,18 +605,6 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
           <a href="/tokens.css" download>
             CSS variables ↓
           </a>
-        </>
-      )
-    case 'changelog':
-      return (
-        <>
-          <h2>v{uiPackage.version}</h2>
-          <p>
-            {t(
-              'Initial workspace release: design tokens, light and dark themes, React components, page patterns, registry and agent skills.',
-              '首个工作区版本：设计变量、明暗主题、React 组件、页面模式、Registry 和智能体技能。',
-            )}
-          </p>
         </>
       )
     case 'colors':

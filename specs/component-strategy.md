@@ -25,6 +25,8 @@ For example, a server list with one action per row can use `Table` and `Button` 
 
 ## Product evidence and gaps
 
+Phase 5 implements the 24 reviewed candidates in the workspace. The decisions below record the original evaluation. `available[].when` and `priority` preserve the original task and review order. Check [business patterns](business-patterns.md) for current contracts, provider choices and limits. Validate with consumer data before broad adoption.
+
 The [AppOS study](product-research/appos.md) informs the optional `priority` on candidates: P0 review first, P1 review with a matching task, P2 wait for stronger evidence. Omitted priorities remain unranked. A priority never implies an installed provider, available export or delivery commitment.
 
 | Evidence | Decision | Acceptance before promotion |

@@ -280,11 +280,11 @@
       "provider": "WDS",
       "package": "@websoft9/blocks",
       "use": "Present a next step with a section heading."
-    }
-  ],
-  "candidates": [
+    },
     {
       "name": "Sheet",
+      "package": "@websoft9/ui",
+      "use": "Edit a resource while preserving its list context.",
       "category": "primitive",
       "provider": "radix-ui/Dialog",
       "priority": "P0",
@@ -292,6 +292,8 @@
     },
     {
       "name": "Collapsible",
+      "package": "@websoft9/ui",
+      "use": "Reveal advanced settings on demand.",
       "category": "primitive",
       "provider": "radix-ui/Collapsible",
       "priority": "P1",
@@ -299,6 +301,8 @@
     },
     {
       "name": "ObjectIdentity",
+      "package": "@websoft9/components",
+      "use": "Show a stable identifier and scope beside a name.",
       "category": "domain",
       "provider": "WDS",
       "priority": "P0",
@@ -306,6 +310,8 @@
     },
     {
       "name": "ObjectPicker",
+      "package": "@websoft9/components",
+      "use": "Select an eligible reference and offer inline creation.",
       "category": "domain",
       "provider": "WDS",
       "priority": "P1",
@@ -313,6 +319,8 @@
     },
     {
       "name": "StatusIndicator",
+      "package": "@websoft9/components",
+      "use": "Pair a dimension with a localized state and observation time.",
       "category": "domain",
       "provider": "WDS",
       "priority": "P0",
@@ -320,6 +328,8 @@
     },
     {
       "name": "OperationTimeline",
+      "package": "@websoft9/components",
+      "use": "Preserve attempt outcomes, timing and retry actions.",
       "category": "domain",
       "provider": "WDS",
       "priority": "P1",
@@ -327,6 +337,8 @@
     },
     {
       "name": "TimeRangeSelector",
+      "package": "@websoft9/components",
+      "use": "Choose a preset or a custom calendar interval.",
       "category": "domain",
       "provider": "WDS",
       "priority": "P2",
@@ -334,6 +346,8 @@
     },
     {
       "name": "Breadcrumb",
+      "package": "@websoft9/ui",
+      "use": "Link to ancestors and label the current page.",
       "category": "native",
       "provider": "nav + ordered list",
       "priority": "P1",
@@ -341,6 +355,8 @@
     },
     {
       "name": "Skeleton",
+      "package": "@websoft9/ui",
+      "use": "Reserve space while announcing a pending request.",
       "category": "native",
       "provider": "CSS + aria-busy",
       "priority": "P2",
@@ -348,6 +364,8 @@
     },
     {
       "name": "Separator",
+      "package": "@websoft9/ui",
+      "use": "Mark a semantic or decorative boundary.",
       "category": "native",
       "provider": "hr or CSS",
       "priority": "P2",
@@ -355,6 +373,8 @@
     },
     {
       "name": "ScrollArea",
+      "package": "@websoft9/ui",
+      "use": "Provide a keyboard reachable scrolling region.",
       "category": "primitive",
       "provider": "radix-ui/ScrollArea",
       "priority": "P2",
@@ -362,6 +382,8 @@
     },
     {
       "name": "DateRangePicker",
+      "package": "@websoft9/ui",
+      "use": "Choose an inclusive pair of ISO dates using local formatting.",
       "category": "primitive",
       "provider": "React Aria",
       "priority": "P2",
@@ -369,6 +391,8 @@
     },
     {
       "name": "DropdownMenu",
+      "package": "@websoft9/ui",
+      "use": "Group secondary actions in a keyboard menu.",
       "priority": "P0",
       "category": "primitive",
       "provider": "radix-ui/DropdownMenu",
@@ -376,6 +400,8 @@
     },
     {
       "name": "Tooltip",
+      "package": "@websoft9/ui",
+      "use": "Add supplementary guidance to a named control.",
       "priority": "P0",
       "category": "primitive",
       "provider": "radix-ui/Tooltip",
@@ -383,6 +409,8 @@
     },
     {
       "name": "Popover",
+      "package": "@websoft9/ui",
+      "use": "Show a nonmodal task anchored to its trigger.",
       "priority": "P1",
       "category": "primitive",
       "provider": "radix-ui/Popover",
@@ -390,18 +418,24 @@
     },
     {
       "name": "Accordion",
+      "package": "@websoft9/ui",
+      "use": "Open a single related panel at a time.",
       "category": "primitive",
       "provider": "radix-ui/Accordion",
       "when": "Coordinated panel state exceeds native details and FAQ behavior."
     },
     {
       "name": "Pagination",
+      "package": "@websoft9/ui",
+      "use": "Move through a known number of result pages.",
       "category": "native",
       "provider": "nav + links or buttons",
       "when": "Applications and invoices have real page boundaries, counts and loading behavior."
     },
     {
       "name": "Combobox",
+      "package": "@websoft9/ui",
+      "use": "Search a labeled list and select a stable ID.",
       "priority": "P1",
       "category": "primitive",
       "provider": "React Aria",
@@ -409,12 +443,16 @@
     },
     {
       "name": "DatePicker",
+      "package": "@websoft9/ui",
+      "use": "Edit a bounded ISO date using a localized calendar.",
       "category": "primitive",
       "provider": "React Aria",
       "when": "Localized ranges or calendar constraints exceed native date inputs."
     },
     {
       "name": "DataTable",
+      "package": "@websoft9/ui",
+      "use": "Filter, sort and select rows by stable ID.",
       "priority": "P1",
       "category": "integration",
       "provider": "TanStack Table",
@@ -422,27 +460,36 @@
     },
     {
       "name": "VirtualList",
+      "package": "@websoft9/ui",
+      "use": "Window large read-only lists with a full-list alternative.",
       "category": "integration",
       "provider": "TanStack Virtual",
       "when": "Measured rendering cost justifies windowing and focus can be preserved."
     },
     {
       "name": "Chart",
+      "package": "@websoft9/ui",
+      "use": "Plot a time series with a table and explicit gaps.",
       "category": "integration",
-      "provider": "ECharts or Recharts",
+      "provider": "Chart.js",
       "when": "Users need trends across time with a text or table equivalent."
     },
     {
       "name": "CodeEditor",
+      "package": "@websoft9/ui",
+      "use": "Edit JSON with syntax diagnostics and undo.",
       "category": "integration",
-      "provider": "CodeMirror or Monaco",
+      "provider": "CodeMirror",
       "when": "Configuration editing needs syntax diagnostics beyond Textarea."
     },
     {
       "name": "TerminalEmulator",
+      "package": "@websoft9/ui",
+      "use": "Replay redacted ANSI output with a text transcript. Read-only; no shell.",
       "category": "integration",
       "provider": "xterm.js",
-      "when": "Interactive terminal protocols exceed the existing Terminal command form."
+      "when": "ANSI output needs terminal rendering and an accessible transcript."
     }
-  ]
+  ],
+  "candidates": []
 }

@@ -1,4 +1,4 @@
-import { Badge } from '@websoft9/ui'
+import { StatusIndicator } from '@websoft9/components'
 import { dimensions, states } from '../../../specs/object-catalog.json'
 
 const tones = ['primary', 'muted', 'success', 'danger', 'warning'] as const
@@ -17,9 +17,10 @@ export function StateFact({
   const state = states[label as keyof typeof states]
   const tone = tones.find((v) => v === state.tone) ?? 'muted'
   return (
-    <div className="w9-row">
-      <span>{dimensions[axis][zh ? 'zh' : 'en']}</span>
-      <Badge tone={tone}>{zh ? state.zh : label}</Badge>
-    </div>
+    <StatusIndicator
+      axis={dimensions[axis][zh ? 'zh' : 'en']}
+      tone={tone}
+      label={zh ? state.zh : label}
+    />
   )
 }

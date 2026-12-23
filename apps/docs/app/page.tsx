@@ -13,11 +13,12 @@ import {
   X,
   Box,
   BookOpen,
+  History,
+  Package,
 } from 'lucide-react'
 import { Button } from '@websoft9/ui'
 import { Stack, Illustration } from './Art'
 import { cards, pages, groups, Content } from './catalog'
-import uiPackage from '../../../packages/ui/package.json'
 function Github() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -32,8 +33,11 @@ export default function Page() {
     [menu, toggle] = useState(false),
     [search, show] = useState(false),
     [query, type] = useState(''),
-    [collapsed, fold] = useState<string[]>(() => groups.map(([key]) => key))
+    [collapsed, fold] = useState<string[]>(() => groups.map(([key]) => key)),
+    [toc, setToc] = useState<{ id: string; text: string; level: number }[]>([]),
+    [activeHeading, setActiveHeading] = useState('')
   const main = useRef<HTMLElement>(null)
+  const article = useRef<HTMLElement>(null)
   const current = pages.find((p) => p.key === id),
     group = groups.find((g) => g[0] === id)
   const t = (en: string, cn: string) => (zh ? cn : en)
@@ -67,6 +71,83 @@ export default function Page() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
     document.documentElement.lang = zh ? 'zh-CN' : 'en'
   }, [dark, zh])
+  useEffect(() => {
+    if (id === 'overview') {
+      setToc([])
+      setActiveHeading('')
+      return
+    }
+    const frame = requestAnimationFrame(() => {
+      const root = article.current
+      if (!root) return
+      const used = new Set<string>()
+      const items = Array.from(root.querySelectorAll<HTMLElement>('h2, h3'))
+        .filter((heading) => {
+          const context = heading.closest('[data-w9]')
+          return (
+            !heading.closest('.demo, .w9-panel') &&
+            !heading.classList.contains('w9-title') &&
+            (!context || context === document.body)
+          )
+        })
+        .filter((heading) => heading.textContent?.trim())
+        .map((heading, index) => {
+          const text = heading.textContent!.trim()
+          const base =
+            text
+              .toLowerCase()
+              .replace(/[^\p{L}\p{N}]+/gu, '-')
+              .replace(/^-+|-+$/g, '') || `section-${index + 1}`
+          let key = heading.id || `doc-${base}`
+          let suffix = 2
+          while (used.has(key) || (!heading.id && document.getElementById(key))) {
+            key = `doc-${base}-${suffix++}`
+          }
+          used.add(key)
+          heading.id = key
+          return { id: key, text, level: heading.tagName === 'H3' ? 3 : 2 }
+        })
+      setToc(items)
+      setActiveHeading((previous) =>
+        items.some((item) => item.id === previous) ? previous : (items[0]?.id ?? ''),
+      )
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [id, zh, dark])
+  useEffect(() => {
+    if (toc.length === 0) return
+    const update = () => {
+      const headings = toc
+        .map((item) => document.getElementById(item.id))
+        .filter((heading): heading is HTMLElement => Boolean(heading))
+      if (headings.length === 0) return
+      const bar = document.querySelector('.bar')?.getBoundingClientRect().bottom ?? 72
+      let current = headings[0].id
+      for (const heading of headings)
+        if (heading.getBoundingClientRect().top <= bar + 56) current = heading.id
+      setActiveHeading((previous) => (previous === current ? previous : current))
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [toc])
+  const jumpTo = (targetId: string) => {
+    const target = document.getElementById(targetId)
+    if (!target) return
+    const bar = document.querySelector('.bar')?.getBoundingClientRect().height ?? 72
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({
+      top: target.getBoundingClientRect().top + window.scrollY - bar - 24,
+      behavior: reduce ? 'auto' : 'smooth',
+    })
+    setActiveHeading(targetId)
+  }
+  const storybook =
+    process.env.NODE_ENV === 'production' ? '/storybook/' : 'http://localhost:6006/'
   const matches = pages.filter((p) =>
     [p.key, p.name, p.title, p.en, p.zh].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   )
@@ -83,11 +164,7 @@ export default function Page() {
         </button>
         <a href="#overview" className="brand">
           <img src="/mark.svg" alt="" width="32" height="35" />
-          Websoft9
-        </a>
-        <span className="product">Design System</span>
-        <a className="version" href="#changelog">
-          v{uiPackage.version}
+          Rackit
         </a>
         <Dialog.Root
           open={search}
@@ -147,7 +224,7 @@ export default function Page() {
         <a
           className="icon github"
           href="https://github.com/Websoft9/rackit"
-          aria-label="Websoft9 on GitHub"
+          aria-label="Rackit on GitHub"
         >
           <Github />
         </a>
@@ -166,18 +243,46 @@ export default function Page() {
                   {t(en, cn)}
                   {closed ? <ChevronRight /> : <ChevronDown />}
                 </button>
-                {!closed &&
-                  links.map(([slug, title, name, Icon]) => (
-                    <a
-                      key={slug}
-                      href={'#' + slug}
-                      onClick={() => toggle(false)}
-                      aria-current={slug === id ? 'page' : undefined}
-                    >
-                      <Icon />
-                      {t(title, name)}
-                    </a>
-                  ))}
+                {!closed && (
+                  <>
+                    {links.map(([slug, title, name, Icon]) => (
+                      <a
+                        key={slug}
+                        href={'#' + slug}
+                        onClick={() => toggle(false)}
+                        aria-current={slug === id ? 'page' : undefined}
+                      >
+                        <Icon />
+                        {t(title, name)}
+                      </a>
+                    ))}
+                    {key === 'resources' && (
+                      <>
+                        <a
+                          href="#brand"
+                          onClick={() => toggle(false)}
+                          aria-current={id === 'brand' ? 'page' : undefined}
+                        >
+                          <Package />
+                          {t('Logo & downloads', '标志与下载')}
+                        </a>
+                        <a href={storybook} onClick={() => toggle(false)}>
+                          <BookOpen />
+                          Storybook
+                          <ArrowUpRight className="external" />
+                        </a>
+                        <a
+                          href="#changelog"
+                          onClick={() => toggle(false)}
+                          aria-current={id === 'changelog' ? 'page' : undefined}
+                        >
+                          <History />
+                          {t('Changelog', '更新日志')}
+                        </a>
+                      </>
+                    )}
+                  </>
+                )}
               </section>
             )
           })}
@@ -246,11 +351,7 @@ export default function Page() {
                         <ArrowRight />
                       </a>
                     ))}
-                  <a
-                    href={
-                      process.env.NODE_ENV === 'production' ? '/storybook/' : 'http://localhost:6006/'
-                    }
-                  >
+                  <a href={storybook}>
                     <BookOpen />
                     Storybook
                     <ArrowUpRight />
@@ -259,40 +360,115 @@ export default function Page() {
               </section>
             </>
           ) : (
-            <article className="doc">
-              <div className="crumb">
-                <a href="#overview">{t('Overview', '概览')}</a>
-                {current && (
-                  <>
-                    <ChevronRight size={15} />
-                    <a href={'#' + current.id}>{t(current.en, current.zh)}</a>
-                  </>
-                )}
-              </div>
-              {zh && (
-                <a lang="en" href={'/#' + id}>
-                  English original
-                </a>
-              )}
-              <h1>{current ? t(current.title, current.name) : group ? t(group[1], group[2]) : '404'}</h1>
-              {group ? (
-                <div className="listing">
-                  {pages
-                    .filter((p) => p.id === id)
-                    .map(({ key, title, name, icon: Icon }) => (
-                      <a href={'#' + key} key={key}>
-                        <Icon />
-                        {t(title, name)}
-                        <ArrowRight />
-                      </a>
-                    ))}
+            <div className="doc-layout">
+              <article ref={article} className="doc">
+                <div className="crumb">
+                  <a href="#overview">{t('Overview', '概览')}</a>
+                  {current && (
+                    <>
+                      <ChevronRight size={15} />
+                      <a href={'#' + current.id}>{t(current.en, current.zh)}</a>
+                    </>
+                  )}
                 </div>
-              ) : (
-                <Content key={id} id={id} dark={dark} zh={zh} />
+                {zh && (
+                  <a lang="en" href={'/#' + id}>
+                    English original
+                  </a>
+                )}
+                <h1>
+                  {current ? t(current.title, current.name) : group ? t(group[1], group[2]) : '404'}
+                </h1>
+                {group ? (
+                  <div className="listing">
+                    {pages
+                      .filter((p) => p.id === id)
+                      .map(({ key, title, name, icon: Icon }) => (
+                        <a href={'#' + key} key={key}>
+                          <Icon />
+                          {t(title, name)}
+                          <ArrowRight />
+                        </a>
+                      ))}
+                  </div>
+                ) : (
+                  <Content key={id} id={id} dark={dark} zh={zh} />
+                )}
+              </article>
+              {toc.length > 0 && (
+                <nav className="page-toc" aria-label={t('On this page', '本页内容')}>
+                  <h2>{t('On this page', '本页内容')}</h2>
+                  <ul>
+                    {toc.map((item) => (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          className={item.level === 3 ? 'depth-3' : undefined}
+                          aria-current={activeHeading === item.id ? 'location' : undefined}
+                          onClick={() => jumpTo(item.id)}
+                        >
+                          {item.text}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               )}
-            </article>
+            </div>
           )}
         </div>
+        <footer className="site-footer">
+          <div className="footer-inner">
+            <div className="footer-brand">
+              <a href="#overview" className="brand">
+                <img src="/mark.svg" alt="" width="28" height="31" />
+                Rackit
+              </a>
+              <p>
+                {t(
+                  'Foundations, components and patterns for Websoft9 products and brand experiences.',
+                  '面向 Websoft9 产品与品牌体验的基础规范、组件和页面模式。',
+                )}
+              </p>
+            </div>
+            <nav className="footer-nav" aria-label={t('Footer', '页脚')}>
+              <div>
+                <h2>{t('Documentation', '文档')}</h2>
+                <a href="#installation">{t('Installation', '安装')}</a>
+                <a href="#colors">{t('Foundations', '设计基础')}</a>
+                <a href="#button">{t('Components', '组件')}</a>
+                <a href="#workflows">{t('Patterns', '页面模式')}</a>
+              </div>
+              <div>
+                <h2>{t('Resources', '资源')}</h2>
+                <a href={storybook}>Storybook</a>
+                <a href="#registry">Registry</a>
+                <a href="#skills">{t('Agent skills', '智能体技能')}</a>
+                <a href="#changelog">{t('Changelog', '更新日志')}</a>
+              </div>
+              <div>
+                <h2>{t('Project', '项目')}</h2>
+                <a href="https://github.com/Websoft9/rackit/tree/main/apps/docs">
+                  {t('Page source', '页面源码')}
+                </a>
+                <a href="https://github.com/Websoft9/rackit/issues">
+                  {t('Contribute', '参与贡献')}
+                </a>
+                <a href="https://github.com/Websoft9/rackit/blob/main/LICENSE">License</a>
+              </div>
+            </nav>
+          </div>
+          <div className="footer-meta">
+            <span>
+              © 2026 Rackit powered by{' '}
+              <a className="footer-inline" href="https://www.websoft9.com">
+                Websoft9
+              </a>
+              .
+            </span>
+            <a href="https://github.com/Websoft9/rackit">GitHub</a>
+          </div>
+        </footer>
       </main>
     </>
   )

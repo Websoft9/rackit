@@ -4,9 +4,15 @@ import { readFileSync } from 'node:fs'
 // Keep the registry and npm implementations in sync. Each export gets its own
 // file with the local declarations it uses, so installing a second item never
 // overwrites a customized first one.
-export function registryItems(pkg) {
-  const path = `packages/${pkg}/index.tsx`
+export function registryItems(pkg, file = 'index') {
+  const path = `packages/${pkg}/${file}.tsx`
+  const manifest = JSON.parse(readFileSync(`packages/${pkg}/package.json`, 'utf8'))
   const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true)
+  const children = source.statements.filter(ts.isExportDeclaration).flatMap((node) => {
+    const match = /^\.\/(\w+)\.js$/.exec(node.moduleSpecifier?.text ?? '')
+    if (!match || node.exportClause || file !== 'index') throw Error(`Unsupported re-export in ${path}`)
+    return registryItems(pkg, match[1])
+  })
   const symbols = new Map(),
     exports = []
   for (const node of source.statements) {
@@ -21,9 +27,19 @@ export function registryItems(pkg) {
     )
       exports.push(name)
   }
-  return exports.map((key) => {
+  const items = exports.map((key) => {
     const used = new Set()
+    const lazy = new Set()
     function collect(node) {
+      if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+        const name = node.arguments[0].text
+        lazy.add(
+          name
+            .split('/')
+            .slice(0, name.startsWith('@') ? 2 : 1)
+            .join('/'),
+        )
+      }
       if (ts.isIdentifier(node) && !used.has(node.text)) {
         used.add(node.text)
         if (symbols.has(node.text)) collect(symbols.get(node.text))
@@ -49,8 +65,24 @@ export function registryItems(pkg) {
     return {
       name,
       type,
-      dependencies,
+      // Pin adapters to the API generation tested by this package (Table v9 differs from v8).
+      dependencies: [...new Set([...dependencies, ...lazy])].map((name) => {
+        if (
+          name === 'react-aria-components' ||
+          name.startsWith('@tanstack/') ||
+          name.startsWith('@codemirror/') ||
+          name === 'chart.js' ||
+          name === '@internationalized/date' ||
+          name === '@xterm/xterm'
+        ) {
+          const version = manifest.dependencies?.[name]
+          if (!version) throw Error(`Undeclared provider ${name} in ${file}`)
+          return `${name}@${version}`
+        }
+        return name
+      }),
       files: [{ type, path: `components/websoft9/${name}.tsx`, content: lines.join('\n') + '\n' }],
     }
   })
+  return [...items, ...children]
 }

@@ -52,7 +52,7 @@ Run **Verify design system** manually on `main` to refresh the preview. Pull req
 2. Enter `version` (for example `v1.2.3` or `v1.2.3-rc.1`). Optional `notes` appear above the generated notes. Select `prerelease` to mark the GitHub Release as a pre-release. **Pre-releases still deploy to production.** Select `publish_npm` to run Changesets afterwards; it uses the package versions in the repository.
 3. Click **Run workflow**. The workflow checks the version, tag, tests, consumer installation, build and e2e results. It rejects conflicting tags and published versions before deployment. A failed gate leaves production, tags and releases unchanged.
 
-After verification, the workflow deploys the tested files to [production](https://design.websoft9.com), creates the tag on the verified commit if needed and publishes the GitHub Release. A matching draft gets the version as its title and the newly prepared notes as its body. The run summary links to the release and production site.
+After verification, the workflow checks `release-manifest.json` against the requested tag and source commit, deploys the tested files to [production](https://design.websoft9.com), creates the tag on the verified commit if needed and publishes the GitHub Release. The notes link the source and build run and list the workspace package versions. A matching draft gets the version as its title and the newly prepared notes as its body. The run summary links to the release and production site.
 
 Configure the `preview` and `production` GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs deploy access to Worker `rackit` and its custom domain routes. See [release setup and recovery](specs/architecture.md#releases) for npm and retry details.
 
@@ -64,6 +64,8 @@ make deploy
 ```
 
 ## Packages
+
+Explore [Business patterns](http://localhost:4173/#workflows) for interactive examples, including resource creation, reference selection, deployment, monitoring and recovery. Read [usage and migration](specs/business-patterns.md) and the [pattern catalog](specs/pattern-catalog.json), also served at `/pattern-catalog.json`.
 
 Start with the [object model](specs/object-model.md) when designing a product view. The [object catalog](specs/object-catalog.json) is included in the installation kit and available at `/object-catalog.json`. See [Objects](http://localhost:4173/#objects) for the searchable catalog, cross-view examples, hosting relationships, independent states and component gaps. In Storybook, open **Websoft9 → Library → Product Objects** and switch the page control.
 
@@ -97,6 +99,7 @@ For plain CSS, import `@websoft9/tokens/tokens.css` directly or download `theme.
 
 ## Maintenance
 
+- [Continuous governance](specs/governance.md) covers contribution review, compatibility, deprecation and consumer feedback. Use [Changelog](http://localhost:4173/#changelog) and `release-manifest.json` in the site or installation kit to identify the build and match it to your package versions.
 - [Design system plan](specs/master-plan.md) · [Design references](specs/references.md) · [Shared rules for people and agents](specs/design-rules.json). The documentation site serves the same rules at `/design-rules.json`.
 - [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `#internationalization`, `#brand-localization`, `#product-localization` and `#terminology`.
 - [Architecture and releases](specs/architecture.md) · [Brand](specs/brand.md) · [Design principles](specs/principles.md) · [Accessibility](specs/accessibility.md)

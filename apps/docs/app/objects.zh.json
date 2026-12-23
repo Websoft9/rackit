@@ -23,7 +23,7 @@
     "VirtualList": "实测渲染开销值得采用窗口化，且可保留焦点。",
     "Chart": "用户需要查看时间趋势，并能读取等价的文字或表格。",
     "CodeEditor": "配置编辑需要超出文本域能力的语法诊断。",
-    "TerminalEmulator": "交互式终端协议超出现有命令表单的能力。"
+    "TerminalEmulator": "ANSI 输出需要终端渲染及可访问的文字记录。"
   },
   "fields": {
     "application": ["产品名称与发布者", "类别、托管方式、能力"],

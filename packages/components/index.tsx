@@ -1,6 +1,6 @@
 'use client'
-import { useState, type ReactNode } from 'react'
-import { Badge, Button, Input, Select, Table } from '@websoft9/ui'
+import { useState, type ReactNode, type ComponentProps } from 'react'
+import { Badge, Button, Input, Select, Table, Combobox, DateRangePicker, Field } from '@websoft9/ui'
 import {
   Box,
   CircleCheck,
@@ -33,6 +33,174 @@ export function DeploymentStatus({ status, label = status }: { status: Status; l
 }
 export const ServerStatus = DeploymentStatus
 export const BackupStatus = DeploymentStatus
+export function ObjectIdentity({
+  name,
+  scope,
+  identifier,
+  icon,
+  href,
+}: {
+  name: string
+  scope: string
+  identifier: string
+  icon?: ReactNode
+  href?: string
+}) {
+  return (
+    <span className="w9-identity">
+      {icon && <span aria-hidden>{icon}</span>}
+      <span>
+        {href ? (
+          <a href={href}>
+            <bdi>{name}</bdi>
+          </a>
+        ) : (
+          <strong>
+            <bdi>{name}</bdi>
+          </strong>
+        )}
+        <small>
+          <bdi>{scope}</bdi> · <bdi>{identifier}</bdi>
+        </small>
+      </span>
+    </span>
+  )
+}
+type Pickable = { id: string; name: string; scope: string; unavailable?: string }
+export function ObjectPicker({
+  label,
+  items,
+  value,
+  onChange,
+  locale,
+  empty,
+  create,
+}: {
+  label: string
+  items: Pickable[]
+  value: string | null
+  onChange: (id: string | null) => void
+  locale?: string
+  empty?: string
+  create?: { label: string; onClick: () => void }
+}) {
+  return (
+    <div className="w9-object-picker">
+      <Combobox
+        label={label}
+        locale={locale}
+        empty={empty}
+        items={items.map((item) => ({
+          id: item.id,
+          label: `${item.name} · ${item.scope} · ${item.id}`,
+          description: item.unavailable,
+          disabled: !!item.unavailable,
+        }))}
+        value={value}
+        onChange={onChange}
+      />
+      {create && (
+        <Button variant="outline" onClick={create.onClick}>
+          {create.label}
+        </Button>
+      )}
+    </div>
+  )
+}
+type Indicator = {
+  axis: string
+  label: string
+  tone: ComponentProps<typeof Badge>['tone']
+  observation?: { dateTime: string; label: string; staleLabel?: string }
+}
+export function StatusIndicator({ axis, label, tone, observation }: Indicator) {
+  return (
+    <div className="w9-row">
+      <span>{axis}</span>
+      <Badge tone={tone}>{label}</Badge>
+      {observation && (
+        <small>
+          {observation.staleLabel && `${observation.staleLabel} · `}
+          <time dateTime={observation.dateTime}>{observation.label}</time>
+        </small>
+      )}
+    </div>
+  )
+}
+type Attempt = {
+  id: string
+  label: string
+  dateTime: string
+  time: string
+  outcome: Indicator
+  detail?: ReactNode
+  retry?: { label: string; onClick: () => void; disabled?: boolean }
+}
+export function OperationTimeline({ label, attempts }: { label: string; attempts: Attempt[] }) {
+  return (
+    <ol className="w9-attempts" aria-label={label}>
+      {attempts.map((a) => (
+        <li key={a.id}>
+          <strong>{a.label}</strong> · <time dateTime={a.dateTime}>{a.time}</time>
+          <StatusIndicator {...a.outcome} />
+          {a.detail}
+          {a.retry && (
+            <Button variant="outline" disabled={a.retry.disabled} onClick={a.retry.onClick}>
+              {a.retry.label}
+            </Button>
+          )}
+        </li>
+      ))}
+    </ol>
+  )
+}
+type TimeRange = { preset: string; dates: { start: string; end: string } | null }
+export function TimeRangeSelector({
+  label,
+  options,
+  customLabel,
+  datesLabel,
+  value,
+  onChange,
+  locale,
+}: {
+  label: string
+  options: { id: string; label: string }[]
+  customLabel: string
+  datesLabel: string
+  value: TimeRange
+  onChange: (range: TimeRange) => void
+  locale?: string
+}) {
+  return (
+    <div className="w9-grid">
+      <Field label={label}>
+        {(props) => (
+          <Select
+            {...props}
+            value={value.preset}
+            onChange={(e) => onChange({ ...value, preset: e.target.value })}
+          >
+            {options.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.label}
+              </option>
+            ))}
+            <option value="custom">{customLabel}</option>
+          </Select>
+        )}
+      </Field>
+      {value.preset === 'custom' && (
+        <DateRangePicker
+          locale={locale}
+          label={datesLabel}
+          value={value.dates}
+          onChange={(dates) => onChange({ ...value, dates })}
+        />
+      )}
+    </div>
+  )
+}
 export function AppLogo({ src, name }: { src?: string; name: string }) {
   return src ? (
     <img src={src} width={36} height={36} alt={name} />

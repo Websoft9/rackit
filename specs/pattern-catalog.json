@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "examples": {
+    "Sheet": "<Sheet title=\"Edit server\" trigger={<button>Edit</button>}>\n  {form}\n</Sheet>",
+    "DropdownMenu": "<DropdownMenu label=\"Actions\" trigger={<button>More</button>}\n  items={[{id:'edit', label:'Edit', onSelect:openEditor}]} />",
+    "Popover": "<Popover title=\"New reference\" trigger={<button>Add</button>}>\n  {form}\n</Popover>",
+    "Tooltip": "<Tooltip content=\"Keep filters\"><button>Refresh</button></Tooltip>",
+    "Collapsible": "<Collapsible label=\"Advanced settings\">{fields}</Collapsible>",
+    "Accordion": "<Accordion items={[{id:'apps',label:'Apps',content:apps}]} />",
+    "ScrollArea": "<ScrollArea label=\"Recent checks\" height={130}>{entries}</ScrollArea>",
+    "Breadcrumb": "<Breadcrumb items={[{label:'Servers',href:'/servers'},{label:'db-02'}]} />",
+    "Separator": "<Separator vertical decorative />",
+    "Skeleton": "<Skeleton label=\"Refreshing servers\" lines={3} />",
+    "Pagination": "<Pagination page={page} pages={pages} onChange={setPage} />",
+    "Combobox": "<Combobox label=\"Region\" items={[{id:'west',label:'eu-west-1'}]}\n  value={region} onChange={setRegion} />",
+    "DatePicker": "<DatePicker label=\"Maintenance\" min=\"2026-01-01\"\n  value={date} onChange={setDate} />",
+    "DateRangePicker": "<DateRangePicker label=\"Dates\" value={range} onChange={setRange} />",
+    "DataTable": "<DataTable label=\"Servers\" rows={servers} query={query}\n  columns={[{id:'name',label:'Name',value:row=>row.name}]}\n  selected={ids} onSelectionChange={setIds} />",
+    "VirtualList": "<VirtualList label=\"History\" items={events} height={300}\n  render={event=><code>{event.text}</code>} />",
+    "Chart": "<Chart label=\"CPU\" unit=\"%\"\n  points={[{label:'09:40',value:0},{label:'09:41',value:null}]} />",
+    "CodeEditor": "<CodeEditor label=\"Configuration (JSON)\" value={draft} onChange={setDraft} />",
+    "TerminalEmulator": "<TerminalEmulator label=\"Diagnostics\" output={redactedOutput} />",
+    "ObjectIdentity": "<ObjectIdentity name=\"db-02\" scope=\"production\" identifier=\"srv-17\" />",
+    "ObjectPicker": "<ObjectPicker label=\"Server\" value={serverId} onChange={setServerId}\n  items={[{id:'srv-17',name:'db-02',scope:'production'}]} />",
+    "StatusIndicator": "<StatusIndicator axis=\"Runtime\" label=\"Running\" tone=\"success\" />",
+    "OperationTimeline": "<OperationTimeline label=\"Attempts\" attempts={[{\n  id:'run-1',label:'Bind port',dateTime:'2026-05-10T09:40Z',time:'09:40 UTC',\n  outcome:{axis:'Operation',label:'Failed',tone:'danger'}\n}]} />",
+    "TimeRangeSelector": "<TimeRangeSelector label=\"Interval\" value={range} onChange={setRange}\n  options={[{id:'day',label:'Today'}]} customLabel=\"Custom\" datesLabel=\"Dates\" />"
+  },
+  "patterns": [
+    {
+      "id": "resource-collection",
+      "en": "Resource collection",
+      "zh": "资源列表",
+      "objects": ["server", "app-instance"],
+      "controls": ["DataTable", "Pagination", "Skeleton", "DropdownMenu", "Tooltip"],
+      "steps": ["Load", "Search and sort", "Select by ID", "Review selected rows"],
+      "recovery": "Clear filters or retry without discarding the selection."
+    },
+    {
+      "id": "resource-detail",
+      "en": "Resource detail",
+      "zh": "资源详情",
+      "objects": ["server", "app-instance"],
+      "controls": ["Breadcrumb", "ObjectIdentity", "Sheet", "Separator", "Accordion", "ScrollArea"],
+      "steps": ["Identify scope", "Inspect dependencies", "Edit in context", "Return to trigger"],
+      "recovery": "Cancel the draft and restore focus to the opener."
+    },
+    {
+      "id": "resource-creation",
+      "en": "Resource creation",
+      "zh": "创建资源",
+      "objects": ["server", "schedule"],
+      "controls": ["Combobox", "DatePicker", "Collapsible"],
+      "steps": ["Name target", "Select region", "Set optional maintenance date", "Validate and create"],
+      "recovery": "Focus the first invalid field and retain the other values."
+    },
+    {
+      "id": "reference-selection",
+      "en": "Reference selection",
+      "zh": "引用选择",
+      "objects": ["app-instance", "server", "platform-account"],
+      "controls": ["ObjectPicker", "Popover"],
+      "steps": ["Choose hosting", "Search permitted references", "Select or create", "Bind"],
+      "recovery": "Keep the parent form intact on cancel. Disclose unavailable options."
+    },
+    {
+      "id": "connection-testing",
+      "en": "Connection testing",
+      "zh": "连接测试",
+      "objects": ["connector", "ai-provider"],
+      "controls": ["StatusIndicator", "Switch", "Alert"],
+      "steps": [
+        "Review configuration",
+        "Test a sample target",
+        "Observe reachability",
+        "Correct and retest"
+      ],
+      "recovery": "Preserve the endpoint and separate configuration from observed connectivity."
+    },
+    {
+      "id": "deployment",
+      "en": "Deployment review",
+      "zh": "部署检查",
+      "objects": ["deployment", "configuration", "release"],
+      "controls": ["CodeEditor", "ObjectIdentity"],
+      "steps": ["Edit sample JSON", "Validate", "Review target and version", "Confirm deployment"],
+      "recovery": "Return to the draft without losing input. No operation begins during review."
+    },
+    {
+      "id": "operation-monitoring",
+      "en": "Operation monitoring",
+      "zh": "运行监控",
+      "objects": ["monitor-target", "reading", "log-entry"],
+      "controls": ["TimeRangeSelector", "DateRangePicker", "Chart", "VirtualList", "TerminalEmulator"],
+      "steps": [
+        "Select UTC interval",
+        "Inspect measurements",
+        "Compare the table",
+        "Inspect redacted output"
+      ],
+      "recovery": "Keep gaps visible and provide a complete text alternative."
+    },
+    {
+      "id": "failure-recovery",
+      "en": "Failure recovery",
+      "zh": "故障恢复",
+      "objects": ["deployment", "execution", "step"],
+      "controls": ["OperationTimeline", "StatusIndicator"],
+      "steps": ["Inspect failed step", "Correct the cause", "Retry", "Verify outcome"],
+      "recovery": "Retain previous attempts, the last confirmed release and the input."
+    },
+    {
+      "id": "destructive-actions",
+      "en": "Destructive actions",
+      "zh": "危险操作",
+      "objects": ["app-instance", "backup"],
+      "controls": ["ConfirmDialog", "ObjectIdentity"],
+      "steps": ["Name target", "Explain consequences", "Confirm explicitly", "Move focus"],
+      "recovery": "Escape and Cancel keep all data. After removal focus the next action or reset."
+    }
+  ]
+}

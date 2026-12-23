@@ -37,6 +37,36 @@ test('guidance matches the English agent download and optional translations', as
     }
   }
 })
+test('governance.release: Changelog connects both locales to the build manifest', async ({ page }) => {
+  await page.goto('/#changelog')
+  for (const width of [1440, 375, 320]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const theme of ['light', 'dark']) {
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+      for (const [locale, label] of [
+        ['en', 'Build manifest (JSON)'],
+        ['zh', '构建清单（JSON）'],
+      ]) {
+        await page.goto(locale === 'zh' ? '/?translation=zh#changelog' : '/#changelog')
+        const link = page.getByRole('link', { name: label, exact: true })
+        await expect(link).toHaveAttribute('href', '/release-manifest.json')
+        await link.focus()
+        await expect(link).toBeFocused()
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          width,
+        )
+        const { violations } = await new AxeBuilder({ page }).include('.guide').analyze()
+        expect(violations).toEqual([])
+      }
+      await page.getByRole('button', { name: 'Theme' }).click()
+    }
+  }
+  const response = await page.request.get('/release-manifest.json')
+  expect(response.ok()).toBe(true)
+  const manifest = await response.json()
+  expect(manifest.version).toBe(1)
+  expect(manifest.catalogs['design-rules'].version).toBe(guidance.version)
+})
 test('brand.identity keeps the approved definition and the two domains across locales', async ({
   page,
 }) => {
@@ -396,10 +426,12 @@ test('all pages render and examples work', async ({ page }) => {
     const button = groupButtons.nth(i)
     if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
   }
-  const links = await page.locator('aside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
+  const links = await page
+    .locator('aside a[href^="#"]')
+    .evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))])
   expect(links.length).toBeGreaterThan(25)
   for (const href of links.slice(1)) {
-    await page.locator(`aside a[href="${href}"]`).click()
+    await page.locator(`aside a[href="${href}"]`).first().click()
     await expect(page.locator('main h1').first()).not.toHaveText('404')
     await expect(page.locator('main .doc > :nth-child(3)')).toBeVisible()
   }

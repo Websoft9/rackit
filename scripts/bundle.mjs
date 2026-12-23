@@ -14,7 +14,10 @@ execFileSync('tar', [
   'specs',
   '.agents',
   '-C',
-  'dist/consumer',
+  resolve('apps/docs/out'),
+  'release-manifest.json',
+  '-C',
+  resolve('dist/consumer'),
   'package.json',
   ...Object.values(pnpm.overrides).map((value) => value.slice('file:'.length)),
 ])

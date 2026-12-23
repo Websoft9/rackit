@@ -303,3 +303,294 @@
     transition: none;
   }
 }
+.w9-dialog.w9-sheet {
+  inset: 0 0 0 auto;
+  transform: none;
+  width: min(32rem, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  overflow: auto;
+}
+.w9-sheet .w9-title,
+.w9-pop > strong {
+  display: block;
+  padding-inline-end: var(--w9-space-xl);
+  margin-block: 0 var(--w9-space-md);
+}
+.w9-float,
+.w9-tip {
+  position: relative;
+  z-index: 120;
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border-radius: var(--w9-radius-md);
+  border: 1px solid var(--w9-color-line);
+  padding: var(--w9-space-sm);
+  box-shadow: var(--w9-shadow-sm);
+  max-height: min(70vh, var(--radix-dropdown-menu-content-available-height, 70vh));
+}
+.w9-pop {
+  padding: var(--w9-space-lg);
+  width: 20rem;
+}
+.w9-tip {
+  font: var(--w9-text-sm)/1.5 var(--w9-font-sans);
+  color: var(--w9-color-surface);
+  background: var(--w9-color-ink);
+  max-width: min(20rem, 90vw);
+}
+.w9-option {
+  padding: var(--w9-space-sm) var(--w9-space-md);
+  border-radius: var(--w9-radius-sm);
+  cursor: pointer;
+}
+.w9-option:is([data-highlighted], [data-focused], [data-hovered]) {
+  background: var(--w9-color-accent);
+  outline: 2px solid var(--w9-color-primary);
+  outline-offset: -2px;
+}
+.w9-option[data-disabled] {
+  color: var(--w9-color-muted);
+  cursor: not-allowed;
+}
+.w9-option small,
+.w9-identity small {
+  display: block;
+  color: var(--w9-color-muted);
+  font-size: var(--w9-text-sm);
+}
+.w9-option[data-selected] {
+  font-weight: 700;
+}
+.w9-fold {
+  font: inherit;
+  margin: 0;
+}
+.w9-disclosure,
+.w9-sort,
+.w9-picker button,
+.w9-calendar-nav button {
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  padding: var(--w9-space-xs);
+  min-height: var(--w9-size-control);
+  min-width: var(--w9-size-control);
+}
+.w9-disclosure,
+.w9-calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--w9-space-sm);
+  width: 100%;
+  text-align: start;
+}
+.w9-disclosure[data-state='open'] svg {
+  transform: rotate(180deg);
+}
+.w9-scroll {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
+.w9-scroll [data-radix-scroll-area-viewport] {
+  width: 100%;
+  height: 100%;
+}
+.w9-scroll [data-radix-scroll-area-viewport]:focus-visible,
+.w9-overflow:focus-visible,
+.w9-table .w9-sort:focus-visible {
+  outline-offset: -3px;
+}
+.w9-scroll [data-orientation] {
+  display: flex;
+  background: var(--w9-color-wash);
+  touch-action: none;
+  user-select: none;
+  padding: 2px;
+}
+.w9-scroll [data-orientation='vertical'] {
+  width: 10px;
+}
+.w9-scroll [data-orientation='horizontal'] {
+  height: 10px;
+  flex-direction: column;
+}
+.w9-scroll [data-orientation] > div {
+  background: var(--w9-color-control);
+  border-radius: var(--w9-radius-pill);
+  flex: 1;
+}
+.w9-crumb ol,
+.w9-crumb li,
+.w9-picker-input,
+.w9-identity,
+.w9-object-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--w9-space-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.w9-crumb ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.w9-crumb a,
+.w9-identity a {
+  color: var(--w9-color-primary);
+  text-decoration: underline;
+}
+.w9-separator {
+  height: 1px;
+  background: var(--w9-color-line);
+  margin-block: var(--w9-space-md);
+}
+.w9-separator[data-vertical='true'] {
+  height: auto;
+  align-self: stretch;
+  width: 1px;
+  margin: 0 var(--w9-space-sm);
+}
+.w9-skeleton div {
+  height: 1em;
+  border-radius: var(--w9-radius-sm);
+  background: var(--w9-color-line);
+  margin-block: var(--w9-space-sm);
+}
+.w9-skeleton div:last-child {
+  width: 65%;
+}
+.w9-object-picker {
+  align-items: end;
+}
+.w9-object-picker > .w9-picker {
+  flex: 1 1 14rem;
+}
+.w9-picker {
+  display: grid;
+  min-width: 0;
+  gap: var(--w9-space-xs);
+  grid-template-columns: minmax(0, 1fr);
+}
+.w9-picker label {
+  font-weight: 600;
+}
+.w9-picker-input {
+  min-height: var(--w9-size-control);
+  background: var(--w9-color-surface);
+  border: 1px solid var(--w9-color-control);
+  border-radius: var(--w9-radius-md);
+  padding-inline: var(--w9-space-sm);
+  font-variant-numeric: tabular-nums;
+}
+.w9-picker-input input {
+  flex: 1;
+  min-width: 0;
+  line-height: inherit;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 0;
+}
+.w9-picker-input button {
+  margin-inline-start: auto;
+}
+.w9-picker-input:focus-within,
+.w9-editor .cm-focused {
+  outline: var(--w9-size-focus) solid var(--w9-color-primary);
+  outline-offset: 2px;
+}
+.w9-picker [data-invalid],
+.w9-picker .react-aria-FieldError {
+  color: var(--w9-color-danger);
+}
+.w9-options {
+  width: var(--trigger-width);
+  max-height: min(300px, 60vh);
+}
+.w9-calendar-nav h2 {
+  font-size: var(--w9-text-body);
+  margin: 0;
+}
+.w9-float .react-aria-CalendarCell {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 9vw, 36px);
+  min-height: 34px;
+  border-radius: var(--w9-radius-sm);
+}
+.w9-float .react-aria-CalendarCell[data-disabled] {
+  opacity: var(--w9-opacity-disabled);
+  cursor: not-allowed;
+}
+.w9-picker [data-type][data-focused],
+.w9-float .react-aria-CalendarCell[data-selected] {
+  color: var(--w9-color-on-primary);
+  background: var(--w9-color-primary);
+}
+.w9-float .react-aria-CalendarCell[data-focused] {
+  outline: 2px solid var(--w9-color-ink);
+  outline-offset: -2px;
+}
+.w9-overflow {
+  overflow: auto;
+  max-width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.w9-identity > span {
+  min-width: 0;
+}
+.w9-attempts {
+  padding-inline-start: var(--w9-space-lg);
+}
+.w9-attempts li {
+  padding: var(--w9-space-sm);
+  border-inline-start: 2px solid var(--w9-color-line);
+}
+.w9-attempts li > * {
+  margin-block: var(--w9-space-xs);
+}
+.w9-chart {
+  margin: 0;
+  min-width: 0;
+}
+.w9-chart summary {
+  cursor: pointer;
+}
+.w9-editor .cm-editor {
+  border: 1px solid var(--w9-color-control);
+  border-radius: var(--w9-radius-md);
+  margin-block: var(--w9-space-sm);
+  background: var(--w9-color-surface);
+  color: var(--w9-color-ink);
+}
+.w9-editor .cm-scroller {
+  font-family: var(--w9-font-mono);
+  max-height: 20rem;
+}
+.w9-editor .cm-gutters {
+  background: var(--w9-color-wash);
+  color: var(--w9-color-muted);
+}
+.w9-editor .cm-content {
+  caret-color: var(--w9-color-ink);
+}
+.w9-terminal {
+  background: var(--w9-color-log);
+  width: max-content;
+  min-width: 100%;
+  padding: var(--w9-space-sm);
+  box-sizing: border-box;
+}

@@ -15,6 +15,14 @@ Use the [six architecture principles and system diagram](architecture.md#archite
 
 Before choosing a control or dependency, follow the [component strategy](component-strategy.md) and check the [catalog](component-catalog.json) for existing exports and evaluation criteria.
 
+## Phase 5 · Business patterns
+
+Use [business patterns](business-patterns.md) and [pattern-catalog.json](pattern-catalog.json) to map a task to objects, controls, steps and recovery. Open `#workflows` for examples. Preserve `#patterns` for Templates. Apply `pattern.*` checks from [design rules](design-rules.json).
+
+## Phase 6 · Continuous governance
+
+Use [Continuous governance](governance.md) to review contributions, record consumer adoption and plan upgrades or deprecations. Follow the PR checks by ID and use `#changelog` and `/release-manifest.json` to match documentation, assets and knowledge files to a source revision and package versions. The release workflow checks that the verified site matches the release commit and tag.
+
 ## Choose by task
 
 Start at `#ui-contexts`. [Primer](https://primer.style/) informed this division. The same team can build both experiences with the existing packages.
