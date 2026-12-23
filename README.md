@@ -27,8 +27,8 @@ pnpm test                        # Generate assets, check types and registry ite
 pnpm consumer                    # Install local tarballs in dist/consumer and test server rendering
 pnpm build                       # Export the static documentation site and Storybook
 pnpm e2e                         # Run browser, axe and visual regression tests on the build
-pnpm deploy                      # Upload the built apps/docs/out to Cloudflare Worker rackit (production)
-pnpm deploy:preview              # Upload a preview version of rackit at preview-rackit.<subdomain>.workers.dev
+pnpm run deploy                  # Direct production upload (bypasses the GitHub release gate)
+pnpm deploy:preview              # Upload a preview of rackit at preview.design.websoft9.com
 pnpm exec serve apps/docs/out -l 4173
 ```
 
@@ -40,7 +40,19 @@ Run `pnpm bundle` (or `make bundle`) to build two archives in `dist/`: the stati
 
 The documentation site is exported as static files to `apps/docs/out` and deployed as static assets of Cloudflare Worker `rackit`, configured in `wrangler.jsonc`. No Worker server code or runtime bindings are required.
 
-GitHub Actions builds, tests and deploys on every successful push to `main` to the `preview` environment. Previews use a Cloudflare Worker version alias (`preview-rackit.<subdomain>.workers.dev`) and do not change production traffic; the action log, notice and job summary show the preview URL. Publishing a package release through **Package release** deploys the production Worker (`rackit`) to the `production` environment. Run **Verify design system** manually on `main` to deploy to the chosen `preview` or `production` environment. Configure both GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; the token needs deploy access to the existing `rackit` Worker.
+GitHub Actions builds, tests and deploys on every successful push to `main` to the `preview` environment. Previews use Cloudflare Worker Previews with the fixed name `preview`, served at `https://preview.design.websoft9.com`, and do not change production traffic; the action log, notice and job summary show the preview URL.
+
+Run **Verify design system** manually on `main` to refresh the preview. Pull requests run verification only.
+
+### Publish a release
+
+1. Review the preview, then open **Actions → Release → Run workflow** and select `main`. No existing tag or draft is required. Pushing a tag or saving a draft does not trigger deployment.
+2. Enter `version` (for example `v1.2.3` or `v1.2.3-rc.1`). Optional `notes` appear above the generated notes. Select `prerelease` to mark the GitHub Release as a pre-release. **Pre-releases still deploy to production.** Select `publish_npm` to run Changesets afterwards; it uses the package versions in the repository.
+3. Click **Run workflow**. The workflow checks the version, tag, tests, consumer installation, build and e2e results. It rejects conflicting tags and published versions before deployment. A failed gate leaves production, tags and releases unchanged.
+
+After verification, the workflow deploys the tested files to [production](https://design.websoft9.com), creates the tag on the verified commit if needed and publishes the GitHub Release. A matching draft gets the version as its title and the newly prepared notes as its body. The run summary links to the release and production site.
+
+Configure the `preview` and `production` GitHub environments with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token needs deploy access to Worker `rackit` and its custom domain routes. See [release setup and recovery](specs/architecture.md#releases) for npm and retry details.
 
 For a local deployment, create the connector file, fill in the Cloudflare credentials and run `make deploy` (builds and deploys):
 

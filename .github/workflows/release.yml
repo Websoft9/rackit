@@ -1,20 +1,50 @@
-name: Package release
-on: workflow_dispatch
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version (e.g. v1.2.3 or v1.2.3-rc.1)
+        required: true
+        type: string
+      notes:
+        description: Additional notes to include before the generated release notes
+        type: string
+      prerelease:
+        description: Mark as a GitHub pre-release (still deploys to production)
+        type: boolean
+        default: false
+      publish_npm:
+        description: Publish npm packages with Changesets after the release gate passes
+        required: false
+        type: boolean
+        default: false
 permissions:
-  contents: write
-  pull-requests: write
-concurrency: npm-release
+  contents: read
+env:
+  TAG: ${{ inputs.version }}
+concurrency:
+  group: production-release
+  cancel-in-progress: false
 jobs:
-  release:
-    if: github.ref == 'refs/heads/main'
+  verify:
     runs-on: ubuntu-latest
-    environment: npm
-    outputs:
-      published: ${{ steps.changesets.outputs.published }}
     steps:
+      - name: Validate release branch and version
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo '::error::Run Release from main'
+            exit 1
+          fi
+          number='(0|[1-9][0-9]*)'
+          identifier="($number|[0-9]*[a-zA-Z-][a-zA-Z0-9-]*)"
+          version="^v${number}[.]${number}[.]${number}(-$identifier([.]$identifier)*)?$"
+          if [[ ! $TAG =~ $version ]] || ! git check-ref-format "refs/tags/$TAG"; then
+            echo '::error::Enter a version such as v1.2.3 or v1.2.3-rc.1'
+            exit 1
+          fi
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
+      - name: Check release tag
+        run: bash .github/scripts/check-tag.sh
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -23,28 +53,30 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: node scripts/consumer.mjs
-      - id: changesets
-        uses: changesets/action@v2
-        with:
-          publish-script: pnpm release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: pnpm build
-        if: steps.changesets.outputs.published == 'true'
+      - run: pnpm e2e
       - uses: actions/upload-artifact@v7
-        if: steps.changesets.outputs.published == 'true'
+        if: failure()
+        with:
+          name: test-results
+          path: test-results
+      - uses: actions/upload-artifact@v7
         with:
           name: design-system-site
           path: apps/docs/out
           if-no-files-found: error
   deploy-production:
-    if: github.ref == 'refs/heads/main' && needs.release.outputs.published == 'true'
-    needs: release
+    needs: verify
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
-    environment: production
+    environment:
+      name: production
+      url: https://design.websoft9.com
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -55,8 +87,75 @@ jobs:
         with:
           name: design-system-site
           path: apps/docs/out
+      - name: Check release and prepare notes
+        id: prepare
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -s --arg tag "$TAG" '[.[][] | select(.tag_name == $tag)]')
+          if ! jq -e 'length <= 1 and all(.draft)' <<< "$releases" >/dev/null; then
+            echo '::error::Version already published or multiple drafts found. Check GitHub Releases.'
+            exit 1
+          fi
+          echo "draft_id=$(jq -r '.[0].id // empty' <<< "$releases")" >> "$GITHUB_OUTPUT"
+          {
+            if [[ -n "$NOTES" ]]; then printf '%s\n\n' "$NOTES"; fi
+            gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+              -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" --jq '.body'
+          } > "$RUNNER_TEMP/release-notes.md"
+          bash .github/scripts/check-tag.sh
       - name: Deploy Worker static assets (production)
-        run: pnpm deploy
+        run: pnpm run deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Create release tag if missing
+        run: |
+          bash .github/scripts/check-tag.sh --create
+      - name: Update and publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ steps.prepare.outputs.draft_id }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          method=POST
+          endpoint="repos/$GITHUB_REPOSITORY/releases"
+          if [[ -n "$DRAFT_ID" ]]; then
+            method=PATCH
+            endpoint="$endpoint/$DRAFT_ID"
+          fi
+          url=$(gh api --method "$method" "$endpoint" -f tag_name="$TAG" \
+            -f target_commitish="$GITHUB_SHA" -f name="$TAG" -F draft=false \
+            -F prerelease="$PRERELEASE" -F body=@"$RUNNER_TEMP/release-notes.md" --jq '.html_url')
+          echo "[$TAG]($url) · [Production](https://design.websoft9.com) · $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+  publish-npm:
+    needs: deploy-production
+    if: inputs.publish_npm
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action@v2
+        with:
+          publish-script: pnpm release
+          create-github-releases: false
+          push-git-tags: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

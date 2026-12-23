@@ -1,6 +1,19 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import guidance from '../specs/design-rules.json' with { type: 'json' }
+async function revealNavLink(page: Page, href: string) {
+  const link = page.locator(`aside a[href="${href}"]`)
+  if ((await link.count()) === 0) {
+    const buttons = page.locator('aside nav section > button')
+    for (let i = 0; i < (await buttons.count()); i++) {
+      const button = buttons.nth(i)
+      if ((await button.getAttribute('aria-expanded')) === 'true') continue
+      await button.click()
+      if ((await link.count()) > 0) break
+    }
+  }
+  return link
+}
 test('component guidance matches the agent download in both languages', async ({ page }) => {
   await page.goto('/#skills')
   const link = page.locator('main a[href="/design-rules.json"]')
@@ -10,7 +23,7 @@ test('component guidance matches the agent download in both languages', async ({
     if (locale === 'zh') await page.getByRole('button', { name: 'Language' }).click()
     for (const rule of [...guidance.rules, ...guidance.guides]) {
       const key = 'component' in rule ? rule.component : rule.page
-      await page.locator(`aside a[href="#${key}"]`).click()
+      await (await revealNavLink(page, `#${key}`)).click()
       for (const field of [rule.when, rule.action, rule.check])
         await expect(page.locator('main')).toContainText(field[locale])
     }
@@ -19,6 +32,10 @@ test('component guidance matches the agent download in both languages', async ({
 test('Brand navigation, assets and interaction examples', async ({ page }) => {
   await page.goto('/#brand-introduction')
   const group = page.getByRole('button', { name: 'Brand', exact: true })
+  await expect(group).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('aside a[href="#brand"]')).toHaveCount(0)
+  await group.click()
+  await expect(group).toHaveAttribute('aria-expanded', 'true')
   await group.click()
   await expect(page.locator('aside a[href="#brand"]')).toHaveCount(0)
   await group.click()
@@ -35,7 +52,7 @@ test('Brand navigation, assets and interaction examples', async ({ page }) => {
         .evaluate((img: HTMLImageElement) => img.naturalWidth),
     ).toBeGreaterThan(0)
   }
-  await page.locator('aside a[href="#interaction"]').click()
+  await (await revealNavLink(page, '#interaction')).click()
   await expect(page.getByRole('button', { name: 'Deploy app' })).toBeDisabled()
   await page.getByRole('tab', { name: 'Settings' }).press('ArrowRight')
   await expect(page.getByRole('tab', { name: 'History' })).toHaveAttribute('aria-selected', 'true')
@@ -49,7 +66,7 @@ test('content.terms keeps app identity across views, languages, themes and width
       for (const label of ['Running', '运行中']) {
         for (const view of ['marketplace', 'dashboard']) {
           await page.goto('/#' + view)
-          await expect(page.locator(`aside a[href="#${view}"]`)).toHaveAttribute('aria-current', 'page')
+          await expect(await revealNavLink(page, `#${view}`)).toHaveAttribute('aria-current', 'page')
           const card = view === 'marketplace' || width === 375
           const item = page.locator(card ? 'main .demo article' : 'main .demo tbody tr').first()
           await expect(item).toBeVisible()
@@ -205,6 +222,7 @@ test('responsive themes', async ({ page }) => {
   await expect(page).toHaveScreenshot('mobile.png')
   await page.getByRole('button', { name: 'Language' }).click()
   await page.getByRole('button', { name: 'Menu' }).click()
+  await page.getByRole('button', { name: '共享设计基础', exact: true }).click()
   await page.getByRole('link', { name: '色彩', exact: true }).click()
   await expect(page.getByRole('heading', { name: '色彩' })).toBeVisible()
   await page.reload()
@@ -222,7 +240,7 @@ test('keyboard navigation, modal focus and switch', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(button).toBeFocused()
-  await page.getByRole('link', { name: 'Switch' }).click()
+  await (await revealNavLink(page, '#switch')).click()
   const toggle = page.getByRole('switch')
   await toggle.click()
   await expect(toggle).not.toBeChecked()
@@ -231,6 +249,11 @@ test('all pages render and examples work', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
+  const groupButtons = page.locator('aside nav section > button')
+  for (let i = 0; i < (await groupButtons.count()); i++) {
+    const button = groupButtons.nth(i)
+    if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+  }
   const links = await page.locator('aside a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
   expect(links.length).toBeGreaterThan(25)
   for (const href of links.slice(1)) {
@@ -262,7 +285,7 @@ test('automated accessibility checks', async ({ page }) => {
     'confirm-dialog',
     ...guidance.guides.map((entry) => entry.page),
   ]) {
-    await page.locator(`aside a[href="#${hash}"]`).click()
+    await (await revealNavLink(page, `#${hash}`)).click()
     await expect(page.locator(`aside a[href="#${hash}"]`)).toHaveAttribute('aria-current', 'page')
     if (hash === 'dialog') await page.getByRole('button', { name: 'View server' }).click()
     const { violations } = await new AxeBuilder({ page })

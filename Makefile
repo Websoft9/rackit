@@ -47,7 +47,7 @@ build: ## Build static documentation site and Storybook
 deploy: ## Build and deploy static assets to Cloudflare Worker (rackit)
 	$(CLOUDFLARE_REQUIRED)
 	$(PNPM) build
-	$(CLOUDFLARE_ENV) && $(PNPM) deploy
+	$(CLOUDFLARE_ENV) && $(PNPM) run deploy
 
 serve: ## Preview the exported documentation site (http://localhost:4173)
 	$(PNPM) exec serve apps/docs/out -l 4173

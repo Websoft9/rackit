@@ -1,16 +1,9 @@
 name: Verify design system
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      environment:
-        description: Deployment target
-        type: choice
-        options:
-          - preview
-          - production
-        default: preview
 permissions:
   contents: read
 jobs:
@@ -34,17 +27,13 @@ jobs:
           name: test-results
           path: test-results
       - uses: actions/upload-artifact@v7
-        if: |
-          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-          (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           name: design-system-site
           path: apps/docs/out
           if-no-files-found: error
   deploy-preview:
-    if: |
-      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.environment == 'preview')
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: verify
     runs-on: ubuntu-latest
     environment:
@@ -73,18 +62,23 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      - name: Deploy Worker static assets (preview)
-        run: pnpm deploy:preview
+      - name: Deploy Worker preview
+        run: |
+          set -o pipefail
+          pnpm --silent exec wrangler preview --name preview --json | tee "$RUNNER_TEMP/preview-output.json"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.jsonl
       - name: Publish preview URL
         id: preview-url
-        env:
-          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.jsonl
         run: |
-          url=$(jq -r 'select(.type == "version-upload") | .preview_alias_url // .preview_url' "$WRANGLER_OUTPUT_FILE_PATH" | tail -n 1)
+          sed -n '/^{/,$p' "$RUNNER_TEMP/preview-output.json" > "$RUNNER_TEMP/preview.json"
+          url=$(jq -r '
+            ([.preview.urls[]? | select(test("\\.design\\.websoft9\\.com$"))] +
+             [.deployment.urls[]? | select(test("\\.design\\.websoft9\\.com$"))])[0]
+            // .preview.urls[0]
+            // .deployment.urls[0]
+          ' "$RUNNER_TEMP/preview.json")
           if [ -z "$url" ] || [ "$url" = "null" ]; then
             echo "::error::Could not read the preview URL from Wrangler output"
             exit 1
@@ -96,28 +90,3 @@ jobs:
             echo
             echo "[$url]($url)"
           } >> "$GITHUB_STEP_SUMMARY"
-  deploy-production:
-    if: |
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/main' &&
-      inputs.environment == 'production'
-    needs: verify
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v8
-        with:
-          name: design-system-site
-          path: apps/docs/out
-      - name: Deploy Worker static assets (production)
-        run: pnpm deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

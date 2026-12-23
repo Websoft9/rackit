@@ -9,9 +9,24 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  "routes": [
+    {
+      "pattern": "design.websoft9.com",
+      "custom_domain": true,
+      "previews_enabled": true
+    }
+  ],
+  "previews": {},
   "env": {
     "production": {
-      "name": "rackit"
+      "name": "rackit",
+      "routes": [
+        {
+          "pattern": "design.websoft9.com",
+          "custom_domain": true,
+          "previews_enabled": true
+        }
+      ]
     }
   }
 }

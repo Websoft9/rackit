@@ -33,7 +33,7 @@ export default function Page() {
     [menu, toggle] = useState(false),
     [search, show] = useState(false),
     [query, type] = useState(''),
-    [collapsed, fold] = useState<string[]>([])
+    [collapsed, fold] = useState<string[]>(() => groups.map(([key]) => key))
   const main = useRef<HTMLElement>(null)
   const current = pages.find((p) => p.key === id),
     group = groups.find((g) => g[0] === id)
