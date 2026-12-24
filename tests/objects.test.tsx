@@ -4,10 +4,9 @@ import { readFileSync } from 'node:fs'
 import model from '../specs/object-catalog.json'
 import guidance from '../specs/design-rules.json'
 import components from '../specs/component-catalog.json'
-import translations from '../apps/docs/app/rules.zh.json'
 import chinese from '../apps/docs/app/objects.zh.json'
 
-test('object reference edition covers all fields, actions, relationships and candidates', () => {
+test('localized object examples cover all fields, actions, relationships and candidates', () => {
   assert.deepEqual(new Set(Object.keys(chinese.fields)), new Set(model.objects.map((o) => o.id)))
   for (const pair of Object.values(chinese.fields))
     assert.ok(pair.length === 2 && pair.every((text) => text.trim()))
@@ -47,7 +46,6 @@ test('object catalog: source, public copy, domains, evidence and rule IDs agree'
       .filter((id) => id.startsWith('object.'))
       .sort(),
   )
-  for (const id of model.rules) assert.ok(Object.hasOwn(translations, id), id)
   for (const item of model.objects) {
     assert.match(item.id, /^[a-z]+(-[a-z]+)*$/)
     assert.ok(item.en && item.zh && item.identity && item.summary && item.actions.length, item.id)

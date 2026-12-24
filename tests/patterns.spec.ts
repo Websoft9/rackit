@@ -4,7 +4,7 @@ import catalog from '../specs/pattern-catalog.json' with { type: 'json' }
 import controls from '../specs/component-catalog.json' with { type: 'json' }
 
 test('pattern.collection: sort, select across pages, filter, reload and retry', async ({ page }) => {
-  await page.goto('/#resource-collection')
+  await page.goto('/product/patterns/resource-collection/')
   await page.getByRole('button', { name: /^CPU/ }).click()
   await expect(page.locator('tbody tr').first()).toContainText('worker-03')
   await page.getByLabel('Select worker-03').check()
@@ -27,7 +27,7 @@ test('pattern.collection: sort, select across pages, filter, reload and retry', 
 })
 
 test('pattern.detail: disclose history, cancel a sheet, save and restore focus', async ({ page }) => {
-  await page.goto('/#resource-detail')
+  await page.goto('/product/patterns/resource-detail/')
   await page.getByRole('button', { name: 'Activity history' }).click()
   await expect(page.getByRole('region', { name: 'Recent checks' })).toBeVisible()
   const open = page.getByRole('button', { name: 'Edit label' })
@@ -46,7 +46,8 @@ test('pattern.detail: disclose history, cancel a sheet, save and restore focus',
 test('pattern.creation and pattern.reference: validate, select, create inline and switch hosting', async ({
   page,
 }) => {
-  await page.goto('/#resource-creation')
+  await page.goto('/product/patterns/resource-creation/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   const region = page.getByRole('combobox', { name: 'Region' })
   await region.fill('us-east')
   await page.getByRole('option', { name: 'us-east-1' }).click()
@@ -59,7 +60,7 @@ test('pattern.creation and pattern.reference: validate, select, create inline an
   await page.getByLabel('Server name', { exact: false }).fill('alpha')
   await page.getByText('Create server', { exact: true }).click()
   await expect(page.locator('main .w9-alert')).toContainText('alpha · us-east-1 · 2026-05-14')
-  await page.goto('/#reference-selection')
+  await page.goto('/product/patterns/reference-selection/')
   await page.getByText('Add server', { exact: true }).click()
   await page.getByLabel('New server name').fill('gamma')
   await page.keyboard.press('Escape')
@@ -78,7 +79,7 @@ test('pattern.creation and pattern.reference: validate, select, create inline an
 test('pattern.connection, pattern.recovery and pattern.destructive use independent local states', async ({
   page,
 }) => {
-  await page.goto('/#connection-testing')
+  await page.goto('/product/patterns/connection-testing/')
   const run = page.getByRole('button', { name: 'Test connection' })
   await run.click()
   await expect(run).toBeDisabled()
@@ -87,13 +88,13 @@ test('pattern.connection, pattern.recovery and pattern.destructive use independe
   await page.getByLabel('Sample endpoint').selectOption('online')
   await run.click()
   await expect(page.getByText('Connected', { exact: true })).toBeVisible()
-  await page.goto('/#failure-recovery')
+  await page.goto('/product/patterns/failure-recovery/')
   await page.getByLabel('Port', { exact: true }).fill('8443')
   await page.getByText('Retry deployment', { exact: true }).click()
   await expect(page.locator('.w9-attempts li')).toHaveCount(2)
   await expect(page.locator('.w9-attempts')).toContainText('Succeeded')
   await expect(page.locator('.w9-attempts')).toContainText('Failed')
-  await page.goto('/#destructive-actions')
+  await page.goto('/product/patterns/destructive-actions/')
   const remove = page.getByRole('button', { name: 'Delete orders' })
   await remove.click()
   await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused()
@@ -107,7 +108,7 @@ test('pattern.connection, pattern.recovery and pattern.destructive use independe
 test('pattern.deployment: JSON diagnostics, correction, review and explicit confirmation', async ({
   page,
 }) => {
-  await page.goto('/#deployment')
+  await page.goto('/product/patterns/deployment/')
   const editor = page.locator('.cm-content')
   await expect(editor).toBeVisible()
   await editor.fill('{')
@@ -125,7 +126,7 @@ test('pattern.deployment: JSON diagnostics, correction, review and explicit conf
 })
 
 test('pattern.monitoring: chart, range, virtualized rows and local ANSI replay', async ({ page }) => {
-  await page.goto('/#operation-monitoring')
+  await page.goto('/product/patterns/operation-monitoring/')
   await expect(page.locator('.xterm-screen')).toBeVisible()
   await expect(page.locator('.w9-chart canvas')).toHaveAttribute('style', /display: block/)
   await page.getByText('View data', { exact: true }).click()
@@ -145,7 +146,7 @@ test('pattern.monitoring: chart, range, virtualized rows and local ANSI replay',
   await expect(page.locator('.w9-log')).toContainText('503')
 })
 
-test('pattern catalog, Storybook, translations and responsive examples', async ({ page }) => {
+test('pattern catalog, Storybook and responsive examples', async ({ page }) => {
   test.setTimeout(120000)
   expect(await (await page.request.get('/pattern-catalog.json')).json()).toEqual(catalog)
   const entries = Object.keys((await (await page.request.get('/storybook/index.json')).json()).entries)
@@ -158,11 +159,11 @@ test('pattern catalog, Storybook, translations and responsive examples', async (
   )
   await expect(page.locator('tbody tr')).toHaveCount(3, { timeout: 15000 })
   await page.setViewportSize({ width: 375, height: 880 })
-  await page.goto('/?translation=zh#resource-collection')
+  await page.goto('/product/patterns/resource-collection/')
   await page.getByRole('button', { name: 'Theme' }).click()
   for (const pattern of catalog.patterns) {
-    await page.goto('/?translation=zh#' + pattern.id)
-    await expect(page.locator('main h1')).toHaveText(pattern.zh)
+    await page.goto(`/product/patterns/${pattern.id}/`)
+    await expect(page.locator('main h1')).toHaveText(pattern.en)
     await expect(page.locator('.w9-flow').first()).toBeVisible()
     expect
       .soft(
@@ -174,8 +175,8 @@ test('pattern catalog, Storybook, translations and responsive examples', async (
       )
       .toBeLessThanOrEqual(1)
   }
-  await page.goto('/?translation=zh#resource-detail')
-  await page.getByText('编辑标签', { exact: true }).click()
+  await page.goto('/product/patterns/resource-detail/')
+  await page.getByText('Edit label', { exact: true }).click()
   const { violations } = await new AxeBuilder({ page })
     .include('.w9-sheet')
     .withTags(['wcag2a', 'wcag2aa'])

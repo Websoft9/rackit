@@ -1,46 +1,84 @@
 import { expect, test } from '@playwright/test'
 import pages from '../apps/docs/.content/pages.json' with { type: 'json' }
+import legacy from '../apps/docs/legacy.json' with { type: 'json' }
 
-test('ui.context: shared topics keep their area across reload, history and static links', async ({
-  page,
-}) => {
+test('ui.context: domain-specific foundations survive reload and history', async ({ page }) => {
   await page.goto('/')
   const areas = page.locator('header .domains')
   await expect(areas.getByRole('link')).toHaveText(['Brand', 'Marketing UI', 'Product UI'])
   await areas.getByText('Marketing UI').press('Enter')
   await page.locator('.topic-list').getByText('Colors', { exact: true }).click()
+  await expect(page).toHaveURL(/\/marketing\/foundations\/colors\/$/)
   await page.reload()
   await expect(areas.locator('[aria-current]')).toHaveText('Marketing UI')
   await expect(page.locator('aside [aria-current="page"]')).toHaveText('Colors')
   await areas.getByText('Product UI').click()
   await page.goBack()
   await expect(areas.locator('[aria-current]')).toHaveText('Marketing UI')
-  await page.goto('/docs/brand-ui/marketing/?translation=zh')
-  await page.locator('aside').getByRole('button', { name: '设计基础' }).click()
-  await page.locator('aside').getByText('色彩', { exact: true }).click()
-  await expect(areas.locator('[aria-current]')).toHaveText('营销界面')
-  await expect(page.locator('.doc-meta a')).toHaveAttribute('href', /colors.zh.mdx$/)
+  await page.goto('/product/')
+  await page.locator('aside').getByRole('button', { name: 'Foundations' }).click()
+  await page.locator('aside').getByText('Colors', { exact: true }).click()
+  await expect(page).toHaveURL(/\/product\/foundations\/colors\/$/)
+  await expect(areas.locator('[aria-current]')).toHaveText('Product UI')
+  await expect(page.locator('.doc-meta a')).toHaveAttribute(
+    'href',
+    /\/product\/foundations\/colors\.mdx$/,
+  )
+})
+
+test('old article paths and home hashes redirect to canonical pages', async ({ page, request }) => {
+  for (const [section, keys] of Object.entries(legacy)) {
+    for (const key of keys) {
+      const url = pages.find((p) => p.key === key)!.url
+      const response = await request.get(`/docs/${section}/${key}/`)
+      expect(response.ok(), key).toBe(true)
+      expect(await response.text(), key).toContain(`href="${url}"`)
+    }
+  }
+  for (const [old, target] of [
+    ['/#brand-system', '/brand/'],
+    ['/#brand', '/brand/logo/'],
+    ['/#brand-ui', '/marketing/'],
+    ['/#components', '/product/'],
+    ['/#brand-ui/colors', '/marketing/foundations/colors/'],
+    ['/docs/foundations/colors/?area=brand-ui', '/marketing/foundations/colors/'],
+    ['/docs/components/button/#usage', '/product/components/button/#usage'],
+    ['/#button', '/product/components/button/'],
+  ]) {
+    await page.goto(old)
+    await expect(page).toHaveURL(target)
+  }
 })
 
 test('Each article has an independent HTML export and title', async ({ request }) => {
+  const urls = new Set(pages.map((page) => page.url))
+  expect(urls.size).toBe(pages.length)
   for (const page of pages) {
+    expect(page.url).toBe('/' + page.path.replace(/\.mdx?$/, '').replace(/\/index$/, '') + '/')
     const response = await request.get(page.url)
     expect(response.ok(), page.url).toBe(true)
     const html = await response.text()
     expect(html, page.url).toContain(`<title>${page.title.replaceAll('&', '&amp;')} · Rackit</title>`)
     expect(html, page.url).toContain('<article class="doc">')
+    expect(html).toContain(`href="https://design.websoft9.com${page.url}"`)
+    expect(html).toContain(`href="https://github.com/Websoft9/rackit/edit/main/docs/${page.path}"`)
+    for (const [, href] of html.matchAll(/<a\b[^>]* href="([^"]+)"/g)) {
+      expect(href, page.url).not.toMatch(/^\/(?:#|docs\/)|[?&]area=/)
+      if (/^\/(brand|marketing|product|resources)\//.test(href))
+        expect(urls.has(href.split('#')[0]), `${page.url} → ${href}`).toBe(true)
+    }
   }
 })
 
 test('interaction.feedback: Markdown search, sticky headings and legacy links', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 800 })
-  await page.goto('/docs/start/installation/')
+  await page.goto('/product/installation/')
   const menu = page.getByRole('navigation', { name: 'On this page' })
-  const buttons = menu.getByRole('button')
+  const buttons = menu.getByRole('link')
   await expect(buttons.first()).toHaveAttribute('aria-current', 'location')
   const top = await menu.evaluate((el) => el.getBoundingClientRect().top)
   await buttons.nth(1).press('Enter')
-  await expect(buttons.nth(1)).toBeFocused()
+  await expect(page).toHaveURL(/\/product\/installation\/#2-load-styles$/)
   await expect(buttons.nth(1)).toHaveAttribute('aria-current', 'location')
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
   await expect(buttons.last()).toHaveAttribute('aria-current', 'location')
@@ -48,31 +86,28 @@ test('interaction.feedback: Markdown search, sticky headings and legacy links', 
   await page.keyboard.press('Control+k')
   await page.getByRole('textbox').fill('Picture a server rack')
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/docs\/start\/introduction\/$/)
+  await expect(page).toHaveURL(/\/brand\/philosophy\/$/)
   await expect(page.locator('.doc')).toContainText('Picture a server rack')
   await page.goto('/?translation=zh#introduction')
-  await expect(page.locator('.doc')).toContainText('想象一台服务器机架')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('.doc')).toContainText('Picture a server rack')
 })
 
 test('Markdown pages show the last updated date and source edit link', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 800 })
-  await page.goto('/docs/start/installation/')
+  await page.goto('/docs/start/installation/?translation=zh')
+  await expect(page).toHaveURL('/product/installation/')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   const article = page.locator('article.doc')
   const meta = article.locator('.doc-meta')
   await expect(meta).toContainText('Last updated at')
   await expect(meta.locator('time')).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/)
   await expect(meta.getByRole('link', { name: 'Edit on GitHub' })).toHaveAttribute(
     'href',
-    'https://github.com/Websoft9/rackit/edit/main/docs/start/installation.mdx',
+    'https://github.com/Websoft9/rackit/edit/main/docs/product/installation.mdx',
   )
   const tocWidth = await page
     .getByRole('navigation', { name: 'On this page' })
     .evaluate((el) => el.getBoundingClientRect().width)
   expect(tocWidth).toBeGreaterThanOrEqual(240)
-  await page.goto('/docs/start/installation/?translation=zh')
-  await expect(meta).toContainText('最后更新于')
-  await expect(article.getByRole('link', { name: '在 GitHub 上编辑' })).toHaveAttribute(
-    'href',
-    'https://github.com/Websoft9/rackit/edit/main/docs/start/installation.zh.mdx',
-  )
 })

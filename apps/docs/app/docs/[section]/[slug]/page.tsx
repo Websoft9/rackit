@@ -1,20 +1,17 @@
-import Docs from '../../../Docs'
-import pages from '../../../../.content/pages.json'
+import legacy from '../../../../legacy.json'
+import { docUrl } from '../../../navigation'
+import LegacyPage from './LegacyPage'
 
 export const dynamicParams = false
-
 export function generateStaticParams() {
-  return pages.map(({ section, key }) => ({ section, slug: key }))
+  return Object.entries(legacy).flatMap(([section, keys]) => keys.map((slug) => ({ section, slug })))
 }
 
 type Props = { params: Promise<{ section: string; slug: string }> }
-
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params
-  const entry = pages.find((page) => page.key === slug)!
-  return { title: `${entry.title} · Rackit`, alternates: { canonical: entry.url } }
+  return { robots: { index: false }, alternates: { canonical: docUrl((await params).slug) } }
 }
 
 export default async function Page({ params }: Props) {
-  return <Docs initial={(await params).slug} />
+  return <LegacyPage slug={(await params).slug} />
 }

@@ -10,7 +10,7 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
     return (
       <>
         <p>
-          <a href="#brand-introduction">{t('Current product positioning', '当前产品定位')}</a> ·{' '}
+          <a href="/brand/introduction/">{t('Current product positioning', '当前产品定位')}</a> ·{' '}
           {guidance.positioning.statement[locale]}
         </p>
         <div className="mission">
@@ -67,7 +67,7 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
             )}
           </span>
           <Button asChild>
-            <a href="#marketplace">{t('Browse apps', '浏览应用')}</a>
+            <a href="/product/templates/marketplace/">{t('Browse apps', '浏览应用')}</a>
           </Button>
         </div>
         <h2>{t('Compose a landing page', '组合落地页')}</h2>
@@ -105,7 +105,7 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
           <span>Marketing UI</span>
           <strong>{t('Explore PostgreSQL', '了解 PostgreSQL')}</strong>
           <Button asChild>
-            <a href="#brand-ui">{t('Explore marketing blocks', '查看营销区块')}</a>
+            <a href="/marketing/">{t('Explore marketing blocks', '查看营销区块')}</a>
           </Button>
         </div>
         <div data-w9="product" className="product-example w9-panel">
@@ -115,7 +115,7 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
             <DeploymentStatus status="Running" label={zh ? '运行中' : 'Running'} />
           </div>
           <code>web-01 · CPU 32%</code>
-          <a href="#components">{t('Browse product controls', '查看产品控件')} →</a>
+          <a href="/product/">{t('Browse product controls', '查看产品控件')} →</a>
         </div>
       </div>
       <h2>{t('A shared foundation, two tasks', '共享基础，两类任务')}</h2>

@@ -9,7 +9,6 @@ import uiPackage from '../../../packages/ui/package.json'
 import guidance from '../../../specs/design-rules.json'
 import { Stack } from './Art'
 import { BrandGuide } from './BrandGuide'
-import { ruleText } from './ruleText'
 import { LocaleExamples } from './LocaleExamples'
 import { ObjectGuide } from './ObjectGuide'
 import { Pattern } from './Patterns'
@@ -91,7 +90,7 @@ export function ContextComparison({ zh }: { zh: boolean }) {
           <DeploymentStatus status="Running" label={zh ? guidance.terms.Running : 'Running'} />
           <ResourceUsage label="CPU" value={32} />
           <Button asChild>
-            <a href="#dashboard">{t('View dashboard', '查看控制台')}</a>
+            <a href="/product/templates/dashboard/">{t('View dashboard', '查看控制台')}</a>
           </Button>
         </section>
         <section data-w9="marketing" className="w9-panel">
@@ -106,7 +105,7 @@ export function ContextComparison({ zh }: { zh: boolean }) {
             )}
           </p>
           <Button asChild>
-            <a href="#marketplace">{t('Explore apps', '浏览应用')}</a>
+            <a href="/product/templates/marketplace/">{t('Explore apps', '浏览应用')}</a>
           </Button>
         </section>
       </div>
@@ -198,12 +197,12 @@ function guideBlocks(page: string, zh: boolean) {
         </a>
         <h2>{t('Brand resources', '品牌资源')}</h2>
         <div className="listing">
-          <a href="#brand-culture">{t('Understand our values', '了解理念与价值观')}</a>
-          <a href="#brand-style">{t('Check spelling and style', '核对写法与格式')}</a>
-          <a href="#brand-voice">{t('Write a headline', '撰写标题')}</a>
-          <a href="#brand">{t('Download the logo', '下载标志')}</a>
-          <a href="#brand-visual">{t('Choose colors and type', '选择色彩与字体')}</a>
-          <a href="#brand-imagery">{t('Prepare imagery', '准备图像')}</a>
+          <a href="/brand/culture/">{t('Understand our values', '了解理念与价值观')}</a>
+          <a href="/brand/messaging/style/">{t('Check spelling and style', '核对写法与格式')}</a>
+          <a href="/brand/messaging/voice/">{t('Write a headline', '撰写标题')}</a>
+          <a href="/brand/logo/">{t('Download the logo', '下载标志')}</a>
+          <a href="/brand/visual-language/">{t('Choose colors and type', '选择色彩与字体')}</a>
+          <a href="/brand/imagery/">{t('Prepare imagery', '准备图像')}</a>
         </div>
       </>
     ),
@@ -324,7 +323,7 @@ function guideBlocks(page: string, zh: boolean) {
                 asChild
                 style={{ background: palette[theme].primary, color: palette[theme]['on-primary'] }}
               >
-                <a href="#marketplace">{t('Browse apps', '浏览应用')}</a>
+                <a href="/product/templates/marketplace/">{t('Browse apps', '浏览应用')}</a>
               </Button>
               <p>
                 <code>primary · {palette[theme].primary}</code>
@@ -367,7 +366,7 @@ function guideBlocks(page: string, zh: boolean) {
             }}
           />
           <Button asChild variant="outline">
-            <a href="#button">{t('Explore button states', '查看按钮状态')}</a>
+            <a href="/product/components/button/">{t('Explore button states', '查看按钮状态')}</a>
           </Button>
           <p>
             {t(
@@ -470,19 +469,18 @@ export function Article({
   zh: boolean
   components?: MDXComponents
 }) {
-  const Body = (zh && documents[page + '.zh']) || documents[page]
+  const Body = documents[page]
   return <Body components={{ ...guideBlocks(page, zh), ...components }} />
 }
 export function Guide({ guide, zh }: { guide: Entry; zh: boolean }) {
-  const text = ruleText(guide, zh)
   return (
     <div className="guide">
       <Article page={guide.page} zh={zh} />
-      <h2 lang={text.lang}>{text.when}</h2>
-      <p lang={text.lang}>{text.action}</p>
-      <div className="guide-check" lang={text.lang}>
-        <strong>{text.lang === 'en' ? 'Check: ' : '验证：'}</strong>
-        {text.check}
+      <h2>{guide.when}</h2>
+      <p>{guide.action}</p>
+      <div className="guide-check">
+        <strong>Check: </strong>
+        {guide.check}
       </div>
     </div>
   )

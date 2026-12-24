@@ -45,7 +45,7 @@ test('reference stories serve both pages and preserve the small-screen handoff',
 test('brand.composition, ui.context and field.validation carry a template into a local deployment', async ({
   page,
 }) => {
-  await page.goto('/#reference-pages')
+  await page.goto('/resources/reference-pages/')
   await page.getByRole('link', { name: /Explore apps/ }).click()
   await expect(page.locator('h1')).toHaveCount(1)
   await page.locator('summary').first().click()

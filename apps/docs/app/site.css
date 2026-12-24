@@ -347,10 +347,10 @@ main {
   background-image: radial-gradient(#d5e1f9 0.85px, transparent 1px);
   background-size: 15px 15px;
 }
-.art.components {
+.art.product {
   background-color: #f8f8ff;
 }
-.art.brand-ui {
+.art.marketing {
   background-color: #f4f9ff;
 }
 [data-theme='dark'] .art {
@@ -547,7 +547,7 @@ main {
   padding: 0;
   border-left: 1px solid var(--line);
 }
-.page-toc button {
+.page-toc a {
   display: block;
   width: 100%;
   text-align: left;
@@ -559,15 +559,15 @@ main {
   line-height: 1.45;
   letter-spacing: 0;
 }
-.page-toc button:hover {
+.page-toc a:hover {
   color: var(--blue);
 }
-.page-toc button[aria-current] {
+.page-toc a[aria-current] {
   color: var(--blue);
   border-left-color: var(--blue);
   font-weight: 590;
 }
-.page-toc button.depth-3 {
+.page-toc a.depth-3 {
   padding-left: 26px;
   font-size: 12px;
 }

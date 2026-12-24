@@ -123,7 +123,7 @@ export function Stack() {
 export function Illustration({ id }: { id: string }) {
   return (
     <div className={'art ' + id} aria-hidden="true">
-      {id === 'brand-system' ? (
+      {id === 'brand' ? (
         <div className="fan">
           {['#a18aff', '#4cbbd9', '#3363f6'].map((c, i) => (
             <div key={c} style={{ transform: `rotate(${i * 31 - 39}deg)` }}>
@@ -134,7 +134,7 @@ export function Illustration({ id }: { id: string }) {
             </div>
           ))}
         </div>
-      ) : id === 'components' ? (
+      ) : id === 'product' ? (
         <div className="kit">
           <b>
             <Plus size={16} />

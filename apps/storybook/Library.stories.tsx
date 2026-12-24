@@ -73,20 +73,20 @@ export const FieldsAndValidation = () => <ServerForm />
 export const Alerts = () => <Feedback />
 export const RowConfirmation = () => <AppActions />
 export const IndustrialMinimalism = {
-  args: { page: 'introduction', zh: false, density: 'documentation' },
+  args: { page: 'introduction', density: 'documentation' },
   argTypes: {
     page: { control: 'select', options: ['introduction', 'design-principles', 'visual-directions'] },
   },
-  render: ({ page, zh }: { page: string; zh: boolean }) => (
-    <Guide guide={guidance.guides.find((entry) => entry.page === page)!} zh={zh} />
+  render: ({ page }: { page: string }) => (
+    <Guide guide={guidance.guides.find((entry) => entry.page === page)!} zh={false} />
   ),
 }
 export const BackupConfirmation = () => <BackupAction />
 export const DesignGuides = {
-  args: { page: 'brand-introduction', zh: false },
+  args: { page: 'brand-introduction' },
   argTypes: { page: { control: 'select', options: guidance.guides.map((entry) => entry.page) } },
-  render: ({ page, zh }: { page: string; zh: boolean }) => (
-    <Guide guide={guidance.guides.find((entry) => entry.page === page)!} zh={zh} />
+  render: ({ page }: { page: string }) => (
+    <Guide guide={guidance.guides.find((entry) => entry.page === page)!} zh={false} />
   ),
 }
 export const AppAcrossViews = () => (

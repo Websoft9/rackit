@@ -1,6 +1,6 @@
 # Business patterns
 
-Open **Business patterns** (`#workflows`) in the documentation or Storybook. Each example owns local state. The [pattern catalog](pattern-catalog.json) records steps, recovery and JSX examples. Join `patterns[].id` to `guides[].page` in [design rules](design-rules.json). Resolve `objects` against [object IDs](object-catalog.json) and `controls` against [available exports](component-catalog.json). Version 1 uses English source text.
+Open **Business patterns** (`/product/patterns/`) in the documentation or Storybook. Each example owns local state. The [pattern catalog](pattern-catalog.json) records steps, recovery and JSX examples. Join `patterns[].id` to `guides[].page` in [design rules](design-rules.json). Resolve `objects` against [object IDs](object-catalog.json) and `controls` against [available exports](component-catalog.json). Version 1 uses English source text.
 
 ## Task contracts
 
@@ -26,4 +26,4 @@ These are design use cases. See [AppOS research](product-research/appos.md) for 
 - Chart.js draws one series with a table equivalent. Points contain a `label` and finite `value` or `null`. CodeMirror provides JSON editing, undo and syntax diagnostics. Consumers validate domain rules. xterm.js provides read-only ANSI playback and a transcript. Pass only bounded, trusted, redacted output. No network or shell connection is included.
 - These three engines load on mount. Support dynamic imports including the xterm stylesheet in the consumer bundler. Dependencies install with the package. Review bundle size and licenses before adoption. Chart.js was selected for the single-series adapter and CodeMirror for JSON diagnostics. The table, textarea and transcript provide fallback access.
 
-Upgrade styles, UI and product packages together. Existing Table, Select, DeploymentTimeline, DeploymentStatus and Terminal calls remain supported. Use OperationTimeline for separate attempts and StatusIndicator for independent axes. Each addition has a live task example, import snippet and registry source at `/#<component-slug>`.
+Upgrade styles, UI and product packages together. Existing Table, Select, DeploymentTimeline, DeploymentStatus and Terminal calls remain supported. Use OperationTimeline for separate attempts and StatusIndicator for independent axes. Find live examples, import snippets and registry links under `/product/components/`, `/product/cloud-components/` and `/product/data-visualization/`.

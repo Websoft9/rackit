@@ -1,4 +1,5 @@
 'use client'
+import { docUrl } from './navigation'
 import { useEffect, useRef, useState } from 'react'
 import { Activity, Ellipsis, Server } from 'lucide-react'
 import {
@@ -210,7 +211,7 @@ function Detail({ t, focus, zh }: Props) {
         items={[
           {
             label: t('Servers', '服务器'),
-            href: zh ? '/?translation=zh#resource-collection' : '/#resource-collection',
+            href: '/product/patterns/resource-collection/',
           },
           { label: 'db-02' },
         ]}
@@ -822,7 +823,6 @@ export function Pattern({ id, zh = false }: { id: string; zh?: boolean }) {
   const control = additions.find((c) => slug(c.name) === id)
   const pattern = patterns.find((p) => p.id === id || (control && p.controls.includes(control.name)))!
   const Example = examples[pattern.id]
-  const prefix = zh ? '/?translation=zh#' : '/#'
   return (
     <>
       {control && (
@@ -838,7 +838,7 @@ export function Pattern({ id, zh = false }: { id: string; zh?: boolean }) {
           >{`import { ${control.name} } from '${control.package}'\n\n${usage[control.name as keyof typeof usage]}`}</pre>
           <p>
             {control.provider} · <a href={`/r/${id}.json`}>Registry JSON</a> ·{' '}
-            <a href={`${prefix}${pattern.id}`}>{t(pattern.en, pattern.zh)}</a>
+            <a href={docUrl(pattern.id)}>{t(pattern.en, pattern.zh)}</a>
           </p>
         </>
       )}
@@ -855,7 +855,7 @@ export function Pattern({ id, zh = false }: { id: string; zh?: boolean }) {
         {pattern.controls
           .filter((name) => name !== control?.name)
           .map((name) => (
-            <a key={name} href={`${prefix}${slug(name)}`}>
+            <a key={name} href={docUrl(slug(name))}>
               {name}
             </a>
           ))}

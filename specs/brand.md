@@ -1,6 +1,6 @@
 # Brand and visual assets
 
-The [Pajamas brand introduction](https://design.gitlab.com/brand-introduction) informed the separation of voice, assets and visual guidance. Websoft9 uses its own artwork, typography and terminology. The `brand.*` entries in [design-rules.json](design-rules.json) supply the identity toolkit (`#brand-system`) and marketing guidance (`#brand-ui`). Apply [brand localization](internationalization.md) to campaign copy, imagery and destinations. Keep `#brand` as the permanent logo download page.
+The [Pajamas brand introduction](https://design.gitlab.com/brand-introduction) informed the separation of voice, assets and visual guidance. Websoft9 uses its own artwork, typography and terminology. The `brand.*` entries in [design-rules.json](design-rules.json) supply the identity toolkit (`/brand/`) and marketing guidance (`/marketing/`). Apply [brand localization](internationalization.md) to campaign copy, imagery and destinations. Keep `/brand/logo/` as the permanent logo download page.
 
 ## Product positioning
 
@@ -50,7 +50,7 @@ Check every claim against the product, CMS or approved offer. Follow [content gu
 
 ## Style and formatting
 
-Use sentence case for English headings, navigation and actions. Keep Websoft9, PostgreSQL, API and CPU in their established forms. Preserve identifiers such as `DB_HOST` verbatim. Use full sentences for instructions and parallel verbs for steps. Choose localized punctuation and keep units precise. See `#brand-style` for bilingual examples and [Pajamas capitalization](https://design.gitlab.com/brand-messaging/style-formatting#capitalization) for the reference.
+Use sentence case for English headings, navigation and actions. Keep Websoft9, PostgreSQL, API and CPU in their established forms. Preserve identifiers such as `DB_HOST` verbatim. Use full sentences for instructions and parallel verbs for steps. Choose localized punctuation and keep units precise. See `/brand/messaging/style/` for bilingual examples and [Pajamas capitalization](https://design.gitlab.com/brand-messaging/style-formatting#capitalization) for the reference.
 
 ## Logo
 

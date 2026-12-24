@@ -24,7 +24,7 @@ export function Reference({ product }: { product: boolean }) {
   return (
     <div className="reference" data-w9={product ? 'product' : 'marketing'}>
       <div className="ref-tools" data-w9="product">
-        <a href="/#reference-pages">← {t('Design system', '设计系统')}</a>
+        <a href="/resources/reference-pages/">← {t('Design system', '设计系统')}</a>
         <span>{t('Interactive demo · sample data', '交互演示 · 示例数据')}</span>
         <Button
           variant="ghost"

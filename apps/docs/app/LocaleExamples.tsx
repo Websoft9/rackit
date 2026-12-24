@@ -48,7 +48,8 @@ function ProductMessages() {
         together.
       </p>
       <p>
-        <a href="#terminology">Cloud terminology</a> · <a href="#formats">Dates &amp; prices</a> ·{' '}
+        <a href="/product/content/terminology/">Cloud terminology</a> ·{' '}
+        <a href="/product/content/formats/">Dates &amp; prices</a> ·{' '}
         <a href="/applications/">Try the console</a>
       </p>
     </>
@@ -95,12 +96,6 @@ export function LocaleExamples({ page }: { page: string }) {
         English is the source for design decisions. Applications own their translations and locale
         settings.
       </p>
-      <nav aria-label="Documentation language" className="w9-row">
-        <a href="/#internationalization">English original</a>
-        <a href="/?translation=zh#internationalization" lang="zh-CN" hrefLang="zh-CN">
-          中文参考译文
-        </a>
-      </nav>
       <h2>One action, six labels</h2>
       <div className="w9-row" data-w9="product">
         {labels.map(([lang, label]) => (
@@ -119,8 +114,8 @@ export function LocaleExamples({ page }: { page: string }) {
       </p>
       <p>Read the message from the right. The server ID and port keep their original order.</p>
       <p>
-        <a href="#brand-localization">Brand localization</a> ·{' '}
-        <a href="#product-localization">Product localization</a>
+        <a href="/marketing/patterns/localization/">Brand localization</a> ·{' '}
+        <a href="/product/content/localization/">Product localization</a>
       </p>
     </div>
   )

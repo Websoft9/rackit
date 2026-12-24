@@ -12,7 +12,7 @@ For maintenance and contribution work, use `specs/governance.md`. Record review 
 
 Use the local `websoft9-design` skill for UI changes. Add `websoft9-marketing`, `websoft9-dashboard` or `websoft9-accessibility` according to the task. Read `specs/` first.
 
-- Use English by default for documentation, interface copy, examples and contributor guidance. Keep Chinese translations available through the language selector and respect explicit language preferences.
+- Write documentation, its navigation and contributor guidance in English only. Keep localized UI examples, original-language quotations and consumer language selectors where relevant.
 - Keep brand and semantic values in `packages/tokens/base.json` and `palette.json`. Run `pnpm prepare:site`. Commit generated `design.json`, `tokens.css`, `tailwind.css` and `mark.svg` with their inputs. Never edit generated files directly.
 - Reuse `packages/ui` controls and `packages/styles/theme.css`. Preserve keyboard interaction and focus. Keep cloud credentials, API calls, mutations and authentication outside this repository.
 - Add an example to `apps/docs/app/catalog.tsx` and a Storybook story for new views. Registry entries come from named exports. Keep one declaration per top-level statement and use named imports. Validate every entry with `pnpm test`.

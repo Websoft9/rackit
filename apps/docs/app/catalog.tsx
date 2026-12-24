@@ -64,11 +64,9 @@ import palette from '@websoft9/tokens/palette.json'
 import base from '@websoft9/tokens/base.json'
 import registryNames from '../public/items.json'
 import guidance from '../../../specs/design-rules.json'
-import { ruleText } from './ruleText'
 import { CpuReadings } from './CpuReadings'
 import { Article, Guide, AppIdentity } from './Guide'
 import { AppActions, BackupAction, Feedback, ServerForm } from './ProductExamples'
-import sections from '../../../docs/sections.json'
 import entries from '../.content/pages.json'
 import type { LucideIcon } from 'lucide-react'
 const icons: Record<string, LucideIcon> = {
@@ -117,17 +115,7 @@ const icons: Record<string, LucideIcon> = {
   UserRound,
   Workflow,
 }
-type Link = [string, string, string, LucideIcon]
-export const groups = sections.map(({ id, en, zh }) => {
-  const links: Link[] = entries
-    .filter((p) => p.section === id)
-    .map((p) => [p.key, p.title, p.titleZh ?? p.title, icons[p.icon] ?? BookOpen])
-  if (id === 'start') links.unshift(['overview', 'Overview', '概览', House])
-  return [id, en, zh, links] as const
-})
-export const pages = groups.flatMap(([id, en, zh, entries]) =>
-  entries.map(([key, title, name, icon]) => ({ key, title, name, icon, id, en, zh })),
-)
+export const pages = entries.map((p) => ({ ...p, icon: icons[p.icon] ?? BookOpen }))
 function Chat() {
   const [messages, set] = useState([{ role: 'Assistant', text: 'Ask about the demo server.' }])
   return (
@@ -296,7 +284,7 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
     (zh) => (
       <div data-w9="marketing" className="marketing-example">
         <Header brand="Websoft9">
-          <a href="#marketplace">{zh ? '应用' : 'Apps'}</a>
+          <a href="/product/templates/marketplace/">{zh ? '应用' : 'Apps'}</a>
         </Header>
         <Hero
           title={guidance.positioning.headline[zh ? 'zh' : 'en']}
@@ -307,7 +295,7 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
           }
         >
           <Button asChild>
-            <a href="#marketplace">{zh ? '浏览应用' : 'Browse apps'}</a>
+            <a href="/product/templates/marketplace/">{zh ? '浏览应用' : 'Browse apps'}</a>
           </Button>
         </Hero>
         <h2 className="w9-title">{zh ? '工作流程' : 'How it works'}</h2>
@@ -326,7 +314,9 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
             {
               name: zh ? '社区版' : 'Community',
               price: zh ? '免费' : 'Free',
-              action: <a href="#formats">{zh ? '查看价格格式' : 'View price formats'}</a>,
+              action: (
+                <a href="/product/content/formats/">{zh ? '查看价格格式' : 'View price formats'}</a>
+              ),
             },
           ]}
         />
@@ -339,7 +329,9 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
           ]}
         />
         <CTA title={zh ? '想了解部署步骤？' : 'Curious about deployment?'}>
-          <a href="#deployment-status">{zh ? '查看部署状态示例' : 'Explore deployment states'}</a>
+          <a href="/product/cloud-components/deployment-status/">
+            {zh ? '查看部署状态示例' : 'Explore deployment states'}
+          </a>
         </CTA>
         <Footer>© Websoft9</Footer>
       </div>
@@ -381,10 +373,9 @@ function RegistryCommand() {
   useEffect(() => setOrigin(location.origin), [])
   return <Code>{`npx shadcn@latest add ${origin}/r/app-card.json`}</Code>
 }
-export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boolean }) {
-  const t = (a: string, b: string) => (zh ? b : a)
+export function Content({ id, dark }: { id: string; dark: boolean }) {
   const guide = guidance.guides.find((item) => item.page === id)
-  if (guide) return <Guide guide={guide} zh={zh} />
+  if (guide) return <Guide guide={guide} zh={false} />
   const packageName = [
     'button',
     'input',
@@ -418,11 +409,11 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
           {(id === 'dashboard' || id === 'marketing' || id === 'marketplace') && (
             <Button asChild variant="outline">
               <a href={id === 'dashboard' ? '/applications/' : '/landing/'}>
-                {t('Open full reference page', '打开完整参考页')} ↗
+                Open full reference page ↗
               </a>
             </Button>
           )}
-          <h2>{t('Live preview', '实时预览')}</h2>
+          <h2 id="live-preview">Live preview</h2>
           <div
             className="demo"
             data-w9={
@@ -433,7 +424,7 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
                   : 'product'
             }
           >
-            {typeof preview === 'function' ? preview(zh) : preview}
+            {typeof preview === 'function' ? preview(false) : preview}
           </div>
         </>
       )
@@ -443,9 +434,8 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
         {' '}
         {guidance.rules
           .filter((rule) => rule.component === id)
-          .map((rule) => ({ ...rule, ...ruleText(rule, zh) }))
           .map((rule) => (
-            <section key={rule.id} lang={rule.lang}>
+            <section key={rule.id}>
               <h2>{rule.when}</h2>
               <p>{rule.action}</p>
               {'api' in rule && (
@@ -455,7 +445,7 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
                 </p>
               )}
               <p>
-                <strong>{rule.lang === 'en' ? 'Check: ' : '验证：'}</strong>
+                <strong>Check: </strong>
                 {rule.check}
               </p>
             </section>
@@ -468,16 +458,16 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
       return (
         <>
           {' '}
-          <h2>
-            {id === 'dashboard' ? t('Compact server card', '紧凑型服务器卡片') : t('Usage', '用法')}
+          <h2 id={id === 'dashboard' ? 'compact-server-card' : 'usage'}>
+            {id === 'dashboard' ? 'Compact server card' : 'Usage'}
           </h2>
           <Code>
             {(names.length ? `import { ${names.join(', ')} } from '@websoft9/${packageName}'\n\n` : '') +
               code}
           </Code>
           <p>
-            <a href="#installation">{t('Install packages', '安装依赖')}</a> ·{' '}
-            <a href="#registry">Registry</a>
+            <a href="/product/installation/">Install packages</a> ·{' '}
+            <a href="/resources/registry/">Registry</a>
           </p>
         </>
       )
@@ -487,18 +477,18 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
         <div className="w9-grid">
           <section className="w9-panel" data-w9="marketing">
             <code>Marketing UI</code>
-            <h2 className="w9-title">{t('Product landing page', '产品介绍页')}</h2>
-            <p>{t('Compare apps and sample plans.', '比较应用和示例方案。')}</p>
+            <h2 className="w9-title">Product landing page</h2>
+            <p>Compare apps and sample plans.</p>
             <Button asChild>
-              <a href="/landing/">{t('Explore apps', '浏览应用')} →</a>
+              <a href="/landing/">Explore apps →</a>
             </Button>
           </section>
           <section className="w9-panel" data-w9="product">
             <code>Product UI</code>
-            <h2 className="w9-title">{t('Application management', '应用管理')}</h2>
-            <p>{t('Filter by Failed and retry Nextcloud.', '筛选失败的应用并重试 Nextcloud。')}</p>
+            <h2 className="w9-title">Application management</h2>
+            <p>Filter by Failed and retry Nextcloud.</p>
             <Button asChild>
-              <a href="/applications/">{t('Open console', '打开控制台')} →</a>
+              <a href="/applications/">Open console →</a>
             </Button>
           </section>
         </div>
@@ -589,5 +579,5 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
       </>
     ),
   }
-  return <Article page={id} zh={zh} components={components} />
+  return <Article page={id} zh={false} components={components} />
 }

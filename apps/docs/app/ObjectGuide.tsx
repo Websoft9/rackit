@@ -1,4 +1,5 @@
 'use client'
+import { docUrl } from './navigation'
 
 import { useRef, useState } from 'react'
 import { Activity, Box, Files, Link2, Server, Users, Workflow } from 'lucide-react'
@@ -191,7 +192,7 @@ function Catalog({ zh }: Props) {
         <a href="/object-catalog.json" download>
           {zh ? '下载对象目录' : 'Download object catalog'} (JSON)
         </a>
-        <a href="#object-views">{zh ? '比较对象视图' : 'Compare views'} →</a>
+        <a href="/product/objects/views/">{zh ? '比较对象视图' : 'Compare views'} →</a>
       </div>
     </>
   )
@@ -249,7 +250,7 @@ function Views({ zh }: Props) {
           </section>
         </div>
       </div>
-      <a href="#object-relations">{zh ? '查看对象关系' : 'Explore relationships'} →</a>
+      <a href="/product/objects/relations/">{zh ? '查看对象关系' : 'Explore relationships'} →</a>
     </>
   )
 }
@@ -314,7 +315,7 @@ function Relations({ zh }: Props) {
               : 'Review dependent apps before maintaining this host.'}
         </p>
       </section>
-      <a href="#object-states">{zh ? '查看独立状态' : 'Explore independent states'} →</a>
+      <a href="/product/objects/states/">{zh ? '查看独立状态' : 'Explore independent states'} →</a>
     </>
   )
 }
@@ -445,7 +446,9 @@ function Gaps({ zh }: Props) {
               .map((c) => (
                 <div key={c.name}>
                   <dt>
-                    <a href={'#' + c.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}>{c.name}</a>
+                    <a href={docUrl(c.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase())}>
+                      {c.name}
+                    </a>
                   </dt>
                   <dd>{zh ? candidates[c.name] : c.when}</dd>
                 </div>

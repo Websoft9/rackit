@@ -1,0 +1,29 @@
+---
+title: Installation
+order: 0
+icon: Rocket
+---
+
+## Install the blocks
+
+Use React 19 with `@websoft9/blocks`, `@websoft9/ui` and `@websoft9/styles`. Before the first npm release, run `pnpm consumer` in this repository to test the packages locally in `dist/consumer`.
+
+## Compose a landing page
+
+Load the theme once. Set the marketing context on the section containing the blocks.
+
+```tsx
+import '@websoft9/styles/theme.css'
+import { Hero } from '@websoft9/blocks'
+import { Button } from '@websoft9/ui'
+
+export default function Landing() {
+  return <main data-w9="marketing">
+    <Hero title="Explore apps" description="Compare templates before deploying.">
+      <Button asChild><a href="/landing/#catalog">Browse apps</a></Button>
+    </Hero>
+  </main>
+}
+```
+
+[Explore the blocks](/marketing/blocks/)

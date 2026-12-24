@@ -30,4 +30,4 @@ flowchart LR
 
 Show the source, direction, target type and qualifier. On reverse lookup name the affected sources. Handle unavailable, restricted and stale references explicitly. Do not traverse cycles indefinitely; render one hop and let the user navigate further. Keep the current selection while refreshing options. When an eligible option is created inline, return focus to the picker and retain the parent form. Validate membership and permissions again on submit. For destructive changes distinguish detach, delete and cascade; disclose the verified scope before confirmation.
 
-Verify `object.relationship` at `#object-relations`: change hosting while keeping the AI application fixed. Confirm that account selection replaces the server requirement and that the sample connection leaves the host unchanged.
+Verify `object.relationship` at `/product/objects/relations/`: change hosting while keeping the AI application fixed. Confirm that account selection replaces the server requirement and that the sample connection leaves the host unchanged.

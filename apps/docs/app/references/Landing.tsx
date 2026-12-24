@@ -206,7 +206,7 @@ export function Landing({ t }: PageProps) {
       </main>
       <Footer>
         <Wordmark />
-        <a href="/#reference-pages">{t('Design system', '设计系统')}</a>
+        <a href="/resources/reference-pages/">{t('Design system', '设计系统')}</a>
       </Footer>
     </div>
   )

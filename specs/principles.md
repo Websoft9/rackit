@@ -2,7 +2,7 @@
 
 ## Industrial minimalism
 
-**Industrial precision, digital simplicity.** Rackit puts a simple interface over a complex, precisely engineered system. The rack is a design analogy: rails align modules, a faceplate summarizes what matters and each reading leads back to evidence. See `#introduction` and `#design-principles`. The [Arco introduction](https://arco.design/docs/spec/introduce) informed the choice to explain the philosophy with a single illustration. The assembly drawing in `Industrial.tsx` is original Rackit artwork and illustrates a concept, not a deployment topology.
+**Industrial precision, digital simplicity.** Rackit puts a simple interface over a complex, precisely engineered system. The rack is a design analogy: rails align modules, a faceplate summarizes what matters and each reading leads back to evidence. See `/brand/philosophy/` and `/brand/principles/`. The [Arco introduction](https://arco.design/docs/spec/introduce) informed the choice to explain the philosophy with a single illustration. The assembly drawing in `Industrial.tsx` is original Rackit artwork and illustrates a concept, not a deployment topology.
 
 Apply `design.philosophy` and `design.principles` with `object.state` and `ui.context`. For the [AppOS update example](product-research/appos.md), verify:
 
@@ -16,7 +16,7 @@ Apply `design.philosophy` and `design.principles` with `object.state` and `ui.co
 
 ## Visual studies under review
 
-Use `design.directions` at `#visual-directions`. Both studies use the existing palette, outlined icons with explicit labels and the same original exploded view. Reserve blue for emphasis and scales for actual readings. Compare without a logo, in both locales and themes. Record which version is running, which update failed and which visual cue people remember. Keep both treatments local pending a decision; no package migration is required.
+Use `design.directions` at `/brand/visual-directions/`. Both studies use the existing palette, outlined icons with explicit labels and the same original exploded view. Reserve blue for emphasis and scales for actual readings. Compare without a logo, in both locales and themes. Record which version is running, which update failed and which visual cue people remember. Keep both treatments local pending a decision; no package migration is required.
 
 | Element | A · Light industrial | B · Strong industrial |
 |---|---|---|

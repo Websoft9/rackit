@@ -1,9 +1,10 @@
+import { docUrl } from '../apps/docs/app/navigation'
 import { test, expect } from '@playwright/test'
 import model from '../specs/object-catalog.json' with { type: 'json' }
 import rules from '../specs/design-rules.json' with { type: 'json' }
 
 test('object.identity: filter, recover, follow a reverse edge and verify download', async ({ page }) => {
-  await page.goto('/#object-catalog')
+  await page.goto('/product/objects/catalog/')
   const picker = page.getByRole('listbox', { name: 'Object type' })
   await expect(picker.locator('option')).toHaveCount(model.objects.length)
   await page.getByLabel('Group', { exact: true }).selectOption('connections')
@@ -31,7 +32,7 @@ test('object.identity: filter, recover, follow a reverse edge and verify downloa
 test('object.representation and object.relationship keep identity independent of hosting', async ({
   page,
 }) => {
-  await page.goto('/#object-views')
+  await page.goto('/product/objects/views/')
   await page.getByLabel('Select server').selectOption('srv-24')
   for (const target of ['tbody', 'article', 'section']) {
     const view = page.locator(`.obj-guide ${target}`)
@@ -51,7 +52,7 @@ test('object.representation and object.relationship keep identity independent of
 })
 
 test('object.state: loss of connectivity, retry history and keyboard focus', async ({ page }) => {
-  await page.goto('/#object-states')
+  await page.goto('/product/objects/states/')
   const facts = page.locator('.obj-guide [role=status]')
   const retry = page.getByRole('button', { name: 'Simulate retry' })
   await page.getByText('Disconnect observer', { exact: true }).click()
@@ -84,7 +85,7 @@ test('object.state: the console retains the unsuccessful update when runtime cha
   await expect(detail.getByRole('log')).toContainText('09:41 UTC')
 })
 
-test('object.reuse: stories and responsive bilingual examples', async ({ page }) => {
+test('object.reuse: stories and responsive examples', async ({ page }) => {
   await page.goto('/storybook/iframe.html?id=websoft9-library--product-objects&viewMode=story')
   await expect(page.locator('.obj-browser')).toBeVisible({ timeout: 15000 })
   const pages = rules.guides.filter((g) => model.rules.includes(g.id))
@@ -98,24 +99,22 @@ test('object.reuse: stories and responsive bilingual examples', async ({ page })
   for (const width of [1440, 375, 320]) {
     await page.setViewportSize({ width, height: 900 })
     for (const theme of ['light', 'dark']) {
-      for (const locale of ['en', 'zh']) {
-        for (const { page: slug } of pages) {
-          await page.goto(`/?translation=${locale}#${slug}`)
-          await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
-          await expect(page.locator('html')).toHaveAttribute('lang', locale === 'en' ? 'en' : 'zh-CN')
-          await expect(page.locator('.obj-guide').locator(markers[slug]).first()).toBeVisible()
-          if (slug === 'object-catalog') {
-            const picker = page.locator('.obj-browser select')
-            const ink = await picker.evaluate((node) => getComputedStyle(node).color)
-            await expect(picker.locator('option:checked')).toHaveCSS('color', ink)
-          }
-          if (slug === 'object-gaps')
-            await expect(page.locator('.obj-guide details[open]')).toContainText('DropdownMenu')
-          const overflow = await page
-            .locator('.obj-guide')
-            .evaluate((el) => el.scrollWidth - el.clientWidth)
-          expect(overflow, `${width} ${theme} ${locale} ${slug}`).toBeLessThanOrEqual(1)
+      for (const { page: slug } of pages) {
+        await page.goto(docUrl(slug))
+        await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+        await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+        await expect(page.locator('.obj-guide').locator(markers[slug]).first()).toBeVisible()
+        if (slug === 'object-catalog') {
+          const picker = page.locator('.obj-browser select')
+          const ink = await picker.evaluate((node) => getComputedStyle(node).color)
+          await expect(picker.locator('option:checked')).toHaveCSS('color', ink)
         }
+        if (slug === 'object-gaps')
+          await expect(page.locator('.obj-guide details[open]')).toContainText('DropdownMenu')
+        const overflow = await page
+          .locator('.obj-guide')
+          .evaluate((el) => el.scrollWidth - el.clientWidth)
+        expect(overflow, `${width} ${theme} ${slug}`).toBeLessThanOrEqual(1)
       }
       await page.getByRole('button', { name: 'Theme' }).click()
     }

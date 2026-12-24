@@ -2,9 +2,9 @@
 
 Websoft9 shares design tokens, components and page layouts across its website, cloud console, marketplace, customer portal and documentation. Use the CSS variables in any framework, or add React 19 components for interactive controls, cloud management and marketing pages.
 
-English is the source of truth for design decisions. See [Internationalization](specs/internationalization.md) for multilingual UI examples and the rules v2 migration. A Chinese reference translation is available under Product UI → Foundations → Internationalization.
+Documentation is English-only. See [Internationalization](specs/internationalization.md) for multilingual UI examples and the rules v2 migration.
 
-The three navigation areas are Brand (`#brand-system`), Marketing UI (`#brand-ui`) and Product UI (`#components`). [Navigation](apps/docs/app/navigation.ts) groups topics independently of source folders so existing links keep working. To share a guide, list its slug in both areas and maintain one document per language.
+The three navigation areas are Brand (`/brand/`), Marketing UI (`/marketing/`) and Product UI (`/product/`). Shared tools and release notes live at `/resources/`. The [navigation](apps/docs/app/navigation.ts) follows the content folders. Link to the canonical component API when another area uses the same control.
 
 ![Design system overview](tests/docs.spec.ts-snapshots/overview-linux.png)
 
@@ -24,12 +24,11 @@ External apps use local connector files. Run `make connectors` to check their st
 
 ## Write documentation
 
-Edit [docs/](docs/) at the repository root. For a new article, add a file such as `docs/foundations/reading-order.md`:
+Edit [docs/](docs/) at the repository root. For a new article, add a file such as `docs/product/foundations/reading-order.md`:
 
 ```md
 ---
 title: Reading order
-titleZh: 阅读顺序
 order: 35
 ---
 
@@ -40,11 +39,13 @@ Start with the name of the resource.
 Check that Tab follows the reading order.
 ```
 
-Only `title` is required. The folder selects an existing section from [sections.json](docs/sections.json). The filename must be a globally unique lowercase slug with digits or hyphens. The site supplies the H1, so start sections with `##`. Add `reading-order.zh.md` alongside the English file for a Chinese body without repeating frontmatter. A missing translation falls back to the English body. Use `?translation=zh` to preview it.
+Only `title` is required. Use lowercase letters, digits and hyphens for path segments. The site supplies the H1, so start sections with `##`. Use one English source per page. Put localization samples inside the relevant example.
 
-`pnpm dev` watches the content directory. Fumadocs Core and MDX compile articles, extract headings and searchable text, and supply paths for the Next.js static export. This example appears at `/docs/foundations/reading-order/` and `/#reading-order`. Use the full path for sharing or linking to a heading. Navigation order defaults to 1000; an optional `icon` selects an existing icon from `apps/docs/app/catalog.tsx`.
+`pnpm dev` watches the content directory. Fumadocs Core and MDX compile articles and extract headings and searchable text. The path below `docs/` gives the public URL: `/product/foundations/reading-order/`. Link to a heading with `/product/foundations/reading-order/#keyboard-navigation`. An `index.mdx` supplies its folder's page, so moving `button.mdx` to `button/index.mdx` preserves its URL. Repeated filenames in different folders are fine. Duplicate URLs fail the build.
 
-Use `.mdx` for trusted React examples. See [Colors](docs/foundations/colors.mdx) for token data and [Button](docs/components/button.mdx) for preview, rules and usage. Keep interactive code in `apps/docs/app/` and shared decisions in `specs/design-rules.json`. Guide rules are appended by page slug. `pnpm prepare:site` regenerates the ignored `apps/docs/.content/` modules shared by the site and Storybook. Never edit the generated modules.
+The first subfolder groups related topics. An index sets the group title and `order`. Set `group` on a page to override the default grouping. Navigation order defaults to 1000. Optional `description` and `icon` fields provide page metadata and a sidebar icon. Preserve any `id` when moving a file: it connects rules, demos and legacy links independently of the URL. [Legacy paths](apps/docs/legacy.json) cover the old `/docs/` structure. Old home hashes such as `/#button` still open the canonical article in a browser.
+
+Use `.mdx` for trusted React examples. See [Colors](docs/product/foundations/colors.mdx) for token data and [Button](docs/product/components/button.mdx) for preview, rules and usage. Keep interactive code in `apps/docs/app/` and shared decisions in `specs/design-rules.json`. `pnpm prepare:site` regenerates the ignored `apps/docs/.content/` modules shared by the site and Storybook. Never edit the generated modules.
 
 ## Build and test
 
@@ -58,9 +59,9 @@ pnpm deploy:preview              # Upload a preview of rackit at preview.design.
 pnpm exec serve apps/docs/out -l 4173
 ```
 
-Open [the overview](http://localhost:4173/), [installation guide](http://localhost:4173/#installation), [dashboard](http://localhost:4173/#dashboard), [registry](http://localhost:4173/#registry) or [Storybook](http://localhost:4173/storybook/). Press `Ctrl+K` or `⌘K` to search. Use the header to change theme. Examples use sample data and local interactions. They do not access live cloud services, billing systems or AI models.
+Open [the overview](http://localhost:4173/), [installation guide](http://localhost:4173/product/installation/), [dashboard](http://localhost:4173/product/templates/dashboard/), [registry](http://localhost:4173/resources/registry/) or [Storybook](http://localhost:4173/storybook/). Press `Ctrl+K` or `⌘K` to search. Use the header to change theme. Examples use sample data and local interactions. They do not access live cloud services, billing systems or AI models.
 
-Under [Templates → Reference pages](http://localhost:4173/#reference-pages), choose an app on the [landing page](http://localhost:4173/landing/) and configure it in the [console](http://localhost:4173/applications/). Try **Failed → Manage → Retry deployment** for Nextcloud. Reload to restore the sample data. The Storybook reference stories embed these pages; run `pnpm dev` on port 3000 alongside `pnpm storybook` for local development.
+Under [Templates → Reference pages](http://localhost:4173/resources/reference-pages/), choose an app on the [landing page](http://localhost:4173/landing/) and configure it in the [console](http://localhost:4173/applications/). Try **Failed → Manage → Retry deployment** for Nextcloud. Reload to restore the sample data. The Storybook reference stories embed these pages; run `pnpm dev` on port 3000 alongside `pnpm storybook` for local development.
 
 Run `pnpm bundle` (or `make bundle`) to build two archives in `dist/`: the static site and a local installation kit with package tarballs and agent skills.
 
@@ -91,9 +92,9 @@ make deploy
 
 ## Packages
 
-Explore [Business patterns](http://localhost:4173/#workflows) for interactive examples, including resource creation, reference selection, deployment, monitoring and recovery. Read [usage and migration](specs/business-patterns.md) and the [pattern catalog](specs/pattern-catalog.json), also served at `/pattern-catalog.json`.
+Explore [Business patterns](http://localhost:4173/product/patterns/) for interactive examples, including resource creation, reference selection, deployment, monitoring and recovery. Read [usage and migration](specs/business-patterns.md) and the [pattern catalog](specs/pattern-catalog.json), also served at `/pattern-catalog.json`.
 
-Start with the [object model](specs/object-model.md) when designing a product view. The [object catalog](specs/object-catalog.json) is included in the installation kit and available at `/object-catalog.json`. See [Objects](http://localhost:4173/#objects) for the searchable catalog, cross-view examples, hosting relationships, independent states and component gaps. In Storybook, open **Websoft9 → Library → Product Objects** and switch the page control.
+Start with the [object model](specs/object-model.md) when designing a product view. The [object catalog](specs/object-catalog.json) is included in the installation kit and available at `/object-catalog.json`. See [Objects](http://localhost:4173/product/objects/) for the searchable catalog, cross-view examples, hosting relationships, independent states and component gaps. In Storybook, open **Websoft9 → Library → Product Objects** and switch the page control.
 
 | Package | Purpose | Entry points |
 |---|---|---|
@@ -125,9 +126,9 @@ For plain CSS, import `@websoft9/tokens/tokens.css` directly or download `theme.
 
 ## Maintenance
 
-- [Continuous governance](specs/governance.md) covers contribution review, compatibility, deprecation and consumer feedback. Use [Changelog](http://localhost:4173/#changelog) and `release-manifest.json` in the site or installation kit to identify the build and match it to your package versions.
+- [Continuous governance](specs/governance.md) covers contribution review, compatibility, deprecation and consumer feedback. Use [Changelog](http://localhost:4173/resources/changelog/) and `release-manifest.json` in the site or installation kit to identify the build and match it to your package versions.
 - [Design system plan](specs/master-plan.md) · [Design references](specs/references.md) · [Shared rules for people and agents](specs/design-rules.json). The documentation site serves the same rules at `/design-rules.json`.
-- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `#internationalization`, `#brand-localization`, `#product-localization` and `#terminology`.
+- [Foundations](specs/foundations.md) · [Product content](specs/content.md). Explore `/product/foundations/internationalization/`, `/marketing/patterns/localization/`, `/product/content/localization/` and `/product/content/terminology/`.
 - [Architecture and releases](specs/architecture.md) · [Brand](specs/brand.md) · [Design principles](specs/principles.md) · [Accessibility](specs/accessibility.md)
 - [Agent instructions](AGENTS.md). Copy the four skill directories under `.agents/skills/` or reference a verified Git tag in the consuming project's manifest.
 - Code is licensed under [Apache-2.0](LICENSE). See the [brand guidelines](packages/brand/README.md) for trademark terms.

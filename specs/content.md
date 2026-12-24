@@ -2,7 +2,7 @@
 
 Use the [approved definition](brand.md#product-positioning) to introduce Websoft9. Use **Deploy** for creating a workload, **Connect** for linking an existing account or endpoint, and **Manage** for inspecting or changing an existing object. Distinguish an application instance from a service instance that the application depends on. Identify the object before describing a service, connection or operation.
 
-See [Internationalization](internationalization.md) and `#product-localization` for plural forms, accessible labels and preserving state across locale changes.
+See [Internationalization](internationalization.md) and `/product/content/localization/` for plural forms, accessible labels and preserving state across locale changes.
 
 Use English by default and honor an explicit locale. Maintain the bilingual cloud glossary in `terms` in [design-rules.json](design-rules.json). Keep product names, versions, hostnames and API values unchanged. Translate visible labels only. Show unknown state as text when no supported provider state matches.
 
@@ -15,4 +15,4 @@ Use English by default and honor an explicit locale. Maintain the bilingual clou
 
 Use sentence case and omit punctuation on buttons. Keep whole sentences together for translation. Explain the outcome, verified cause and available recovery. Preserve entered values. Avoid exposing raw logs or sensitive identifiers in errors.
 
-Format timestamps with `Intl.DateTimeFormat` and an explicit time zone. Preserve the instant in `<time dateTime>`. Format supplied charges with `Intl.NumberFormat`, an explicit currency and a localized billing period. Switching languages preserves the currency, amount and instant. Check `#formats` in both languages.
+Format timestamps with `Intl.DateTimeFormat` and an explicit time zone. Preserve the instant in `<time dateTime>`. Format supplied charges with `Intl.NumberFormat`, an explicit currency and a localized billing period. Switching languages preserves the currency, amount and instant. Check `/product/content/formats/` in both languages.
