@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process'
 import { registryItems } from './registry.mjs'
 import palette from '../packages/tokens/palette.json' with { type: 'json' }
 import base from '../packages/tokens/base.json' with { type: 'json' }
+import { buildContent } from '../apps/docs/content.mjs'
+await buildContent()
 const write = (file, text) => writeFileSync(file, text + '\n')
 const json = (file, obj) => write(file, JSON.stringify(obj, null, 2))
 const read = (p) => readFileSync(p, 'utf8')

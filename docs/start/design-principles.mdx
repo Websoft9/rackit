@@ -1,0 +1,50 @@
+---
+title: "Design principles"
+titleZh: "设计原则"
+order: 20
+icon: ListChecks
+---
+
+An update failed while the previous version kept running. Use this case to see how five principles shape one interface.
+
+<section className="industrial-principle">
+
+## 01 / Precision
+
+Separate the app from the operation. “v2.3 running” and “Update to v2.4 failed” prevent a single failure label from suggesting an outage.
+
+</section>
+
+<section className="industrial-principle">
+
+## 02 / Order
+
+Follow the reader’s questions: Which app? Is it running? What happened on the last change? Put the timeline and logs after these answers.
+
+</section>
+
+<section className="industrial-principle">
+
+## 03 / Modularity
+
+Group the app, host and update history separately. Carry the app identifier from list to detail. Keep the server name with hosting information when the layout changes.
+
+</section>
+
+<section className="industrial-principle">
+
+## 04 / Control
+
+Show the failed step and affected resources before a retry. On return, preserve filters and restore focus to the inspected app.
+
+</section>
+
+<section className="industrial-principle">
+
+## 05 / Simplicity
+
+Let people expand diagnostic evidence. When collapsed, keep the running version, failed target and link to the cause in view.
+
+</section>
+
+[Compare the two studies](#visual-directions) · [Explore the state model](#object-states)

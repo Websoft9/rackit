@@ -3,6 +3,7 @@
 **/out
 **/.next
 apps/docs/public
+apps/docs/.content
 pnpm-lock.yaml
 packages/tokens/tokens.css
 packages/tokens/design.json

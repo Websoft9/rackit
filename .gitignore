@@ -3,6 +3,7 @@ node_modules
 out/
 dist/
 apps/docs/public/
+apps/docs/.content/
 *.tsbuildinfo
 next-env.d.ts
 test-results/

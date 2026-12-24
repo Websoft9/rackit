@@ -2,14 +2,20 @@
   "name": "@websoft9/docs",
   "private": true,
   "dependencies": {
-    "@websoft9/brand": "workspace:^",
-    "@websoft9/tokens": "workspace:^",
-    "@websoft9/styles": "workspace:^",
-    "@websoft9/ui": "workspace:^",
-    "@websoft9/components": "workspace:^",
+    "@types/mdast": "^4.0.4",
+    "@types/mdx": "^2.0.14",
     "@websoft9/blocks": "workspace:^",
+    "@websoft9/brand": "workspace:^",
+    "@websoft9/components": "workspace:^",
+    "@websoft9/styles": "workspace:^",
+    "@websoft9/tokens": "workspace:^",
+    "@websoft9/ui": "workspace:^",
+    "fumadocs-core": "17.0.5",
+    "@mdx-js/mdx": "^3.1.1",
+    "yaml": "^2.8.1",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
   }
 }

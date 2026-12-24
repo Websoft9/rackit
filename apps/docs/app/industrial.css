@@ -1,0 +1,103 @@
+.industrial-hero,
+.industrial-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  align-items: center;
+  gap: var(--w9-space-lg);
+  margin: var(--w9-space-lg) 0;
+}
+.industrial-hero {
+  background: var(--w9-color-wash);
+  padding: clamp(16px, 3vw, 36px);
+  border-block: 1px solid var(--w9-color-line);
+}
+.industrial-label {
+  color: var(--w9-color-primary);
+  font: 600 0.875rem var(--w9-font-mono);
+  letter-spacing: 0.08em;
+}
+.guide .industrial-hero h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.15;
+  margin: 16px 0;
+}
+.industrial-hero svg,
+.industrial-board svg {
+  display: block;
+  width: min(100%, 400px);
+  margin: auto;
+}
+.industrial-principle {
+  border-bottom: 1px solid var(--w9-color-line);
+  padding-bottom: var(--w9-space-sm);
+}
+.industrial-pair {
+  align-items: start;
+}
+.guide .industrial-pair h2 {
+  font-size: 1.25rem;
+  margin: 0 0 16px;
+}
+.industrial-study {
+  background: var(--w9-color-surface);
+  border: 1px solid var(--w9-color-line);
+  overflow: hidden;
+}
+.industrial-board {
+  padding: var(--w9-space-md);
+}
+.lightweight {
+  border-radius: var(--w9-radius-lg);
+}
+.lightweight .industrial-board {
+  background: radial-gradient(ellipse, var(--w9-color-accent) 36%, var(--w9-color-surface));
+}
+.industrial-readings {
+  padding: 0 var(--w9-space-lg) var(--w9-space-md);
+}
+.industrial-readings strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 2;
+}
+.industrial-readings span {
+  display: flex;
+  align-items: center;
+  gap: var(--w9-space-row);
+  font-size: var(--w9-text-sm);
+  min-height: 40px;
+}
+.industrial-readings svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.technical {
+  border-color: var(--w9-color-ink);
+  font-family: var(--w9-font-mono);
+}
+.technical .industrial-board {
+  background-color: var(--w9-color-wash);
+  background-image:
+    linear-gradient(var(--w9-color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--w9-color-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.technical .industrial-readings {
+  padding: 0;
+  border-inline: 8px double var(--w9-color-ink);
+}
+.technical strong {
+  padding: 0 var(--w9-space-md);
+  background: var(--w9-color-ink);
+  color: var(--w9-color-surface);
+}
+.technical span {
+  padding: 0 var(--w9-space-md);
+  border-bottom: 1px solid var(--w9-color-line);
+}
+.technical span svg {
+  border-right: 1px solid var(--w9-color-line);
+  padding-right: var(--w9-space-row);
+  box-sizing: content-box;
+}

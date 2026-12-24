@@ -1,5 +1,7 @@
 # Websoft9 design system plan
 
+Read [Rackit’s design philosophy](principles.md#industrial-minimalism) at `#introduction`. Apply `design.philosophy` and `design.principles` before styling a view. Compare the two unapproved studies at `#visual-directions` using `design.directions`.
+
 Start with [Websoft9 product positioning](brand.md#product-positioning). Applications and infrastructure are the two management domains. Use `positioning.statement` in [design-rules.json](design-rules.json) for introductions. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
 
 People and agents should reach the same decision from the same evidence. The current self-hosted example follows one task: deploy an app from the marketplace, inspect its status in the console and recover from failure. For future objects, distinguish hosting arrangements from app capabilities: an AI application can be self-hosted or delivered as SaaS. Model a connection or dependency without assuming a deployment. Use sample data. The consuming product owns permissions, requests and retries.
@@ -25,20 +27,22 @@ Use [Continuous governance](governance.md) to review contributions, record consu
 
 ## Choose by task
 
-Start at `#ui-contexts`. [Primer](https://primer.style/) informed this division. The same team can build both experiences with the existing packages.
+The site has three primary areas: Brand (`#brand-system`), Marketing UI (`#brand-ui`) and Product UI (`#components`). Brand covers identity, messaging and visual assets. The two UI areas each link to installation, foundations and relevant controls. Shared articles retain one source per language. [Navigation](../apps/docs/app/navigation.ts) defines the menus separately from the URL sections. Keep existing article URLs and hash links stable when changing a menu.
 
-| | Brand UI · `#brand-ui` | Product UI · `#components` |
+Start at `#ui-contexts` to choose a UI. [Primer](https://primer.style/) informed this division. The same team can build both experiences with the existing packages.
+
+| | Marketing UI · `#brand-ui` | Product UI · `#components` |
 |---|---|---|
 | Outcome | Recognize, compare and choose | Complete work safely and recover from failure |
 | Composition | `marketing` · `@websoft9/blocks` with shared controls | `product` · `@websoft9/ui` and `@websoft9/components` |
 | Density and expression | Spacious sections, one primary destination, editorial imagery | Compact readings, predictable landmarks, precise units and states |
 | Change policy | Campaign composition may vary. Review claims, destinations, artwork rights and translation. | Keep control placement, keyboard paths and APIs stable. Test workflows and supply migration steps for breaking changes. |
 
-`#brand-system` is the identity and writing toolkit for both. `#foundations` supplies shared tokens, interaction conventions and accessibility. `documentation` remains the reading context. In the marketplace, use Brand UI to compare apps and Product UI for installed instances, billing and deployment. Place the boundary at the task transition. Preserve existing hash routes, including `#brand`, `#marketing` and `#patterns` (templates).
+`#brand-system` is the identity and writing toolkit for both. `#foundations` supplies shared tokens, interaction conventions and accessibility. `documentation` remains the reading context. In the marketplace, use Marketing UI to compare apps and Product UI for installed instances, billing and deployment. Place the boundary at the task transition. Preserve existing hash routes, including `#brand`, `#marketing` and `#patterns` (templates).
 
 ## Reference pages
 
-Open `#reference-pages` for two full-page examples. `/landing/` uses Brand UI for discovery, with a Product UI preview inside the hero. Template links carry only an allowlisted app name to `/applications/?app=Redis`. The Product UI page owns local configuration, sample progress, server filtering, activity history and recovery. Both read the same template list and status glossary. Versions, prices, logs and state changes are illustrative. Reloading restores the sample data.
+Open `#reference-pages` for two full-page examples. `/landing/` uses Marketing UI for discovery, with a Product UI preview inside the hero. Template links carry only an allowlisted app name to `/applications/?app=Redis`. The Product UI page owns local configuration, sample progress, server filtering, activity history and recovery. Both read the same template list and status glossary. Versions, prices, logs and state changes are illustrative. Reloading restores the sample data.
 
 Check `tests/references.spec.ts` when changing the handoff. Verify `brand.composition`, `ui.context`, `layout.density`, `content.terms`, `field.validation`, `resource.missing-reading`, `deployment.failed`, `confirm.destructive` and `table.row-action`. Keep the six-row list searchable with direct actions. Reconsider pagination and a menu only when actual consumer data warrants them.
 

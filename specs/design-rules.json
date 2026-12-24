@@ -6,6 +6,7 @@
       "group": "components",
       "packages": ["@websoft9/ui", "@websoft9/components"],
       "review": [
+        "design.principles",
         "object.identity",
         "object.state",
         "ui.context",
@@ -23,6 +24,7 @@
       "group": "brand-ui",
       "packages": ["@websoft9/blocks", "@websoft9/ui"],
       "review": [
+        "design.philosophy",
         "ui.context",
         "layout.density",
         "type.hierarchy",
@@ -38,7 +40,7 @@
     "documentation": {
       "group": "foundations",
       "packages": ["@websoft9/styles"],
-      "review": ["type.hierarchy", "layout.density"]
+      "review": ["design.philosophy", "type.hierarchy", "layout.density"]
     }
   },
   "positioning": {
@@ -136,6 +138,27 @@
     "Unknown": "未知"
   },
   "guides": [
+    {
+      "id": "design.philosophy",
+      "page": "introduction",
+      "when": "Applying industrial minimalism",
+      "action": "Show the decision first. Use alignment and modular grouping to explain the system behind it. Keep dependencies and diagnostic evidence within reach.",
+      "check": "Can a first-time reader tell what needs attention and where to find the underlying evidence?"
+    },
+    {
+      "id": "design.principles",
+      "page": "design-principles",
+      "when": "Reviewing a task",
+      "action": "Check precision, order, modularity, control and simplicity. Keep the object, current state and next safe action visible when details collapse.",
+      "check": "After a failed update, can someone identify the running release, inspect the failure and return without losing context?"
+    },
+    {
+      "id": "design.directions",
+      "page": "visual-directions",
+      "when": "Comparing visual proposals",
+      "action": "Keep data, wording and task identical. Vary geometry, typography and illustration. Both directions are proposals; keep shared tokens and controls unchanged.",
+      "check": "Hide the logo and compare recognition, reading order and time to identify the failed operation in both themes."
+    },
     {
       "id": "governance.release",
       "page": "changelog",
@@ -266,7 +289,7 @@
       "id": "ui.context",
       "page": "ui-contexts",
       "when": "Choosing a UI for a task",
-      "action": "Use Brand UI (marketing) to explain and compare. Use Product UI (product) when people change a resource, manage costs or recover from failure. Give each section its own data-w9 context. Share tokens, accessibility and terminology.",
+      "action": "Use Marketing UI (marketing) to explain and compare. Use Product UI (product) when people change a resource, manage costs or recover from failure. Give each section its own data-w9 context. Share tokens, accessibility and terminology.",
       "check": "Can the visitor tell when browsing ends and an action will change a resource? Test keyboard navigation across the transition."
     },
     {

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { isValidElement, useEffect, useState } from 'react'
 import {
   Button,
   Input,
@@ -66,164 +66,68 @@ import registryNames from '../public/items.json'
 import guidance from '../../../specs/design-rules.json'
 import { ruleText } from './ruleText'
 import { CpuReadings } from './CpuReadings'
-import { Guide, AppIdentity } from './Guide'
+import { Article, Guide, AppIdentity } from './Guide'
 import { AppActions, BackupAction, Feedback, ServerForm } from './ProductExamples'
-import { Pattern, additions, slug } from './Patterns'
-import { patterns } from '../../../specs/pattern-catalog.json'
-export const groups = [
-  [
-    'start',
-    'Getting started',
-    '开始使用',
-    [
-      ['overview', 'Overview', '概览', House],
-      ['ui-contexts', 'Product UI or Brand UI?', '如何选择界面类型', Compass],
-      ['installation', 'Installation', '安装', Rocket],
-      ['changelog', 'Changelog', '更新日志', History],
-    ],
-  ],
-  [
-    'brand-system',
-    'Brand',
-    '品牌',
-    [
-      ['brand-introduction', 'Brand introduction', '品牌介绍', BookOpen],
-      ['brand-culture', 'Mission & values', '理念、愿景与价值观', Compass],
-      ['brand-voice', 'Brand voice', '品牌语气', Feather],
-      ['brand-style', 'Style & formatting', '风格与格式', CaseSensitive],
-      ['brand', 'Logo & downloads', '标志与下载', Package],
-      ['brand-visual', 'Visual language', '视觉语言', Palette],
-      ['brand-imagery', 'Imagery & motion', '图像与动效', Image],
-    ],
-  ],
-  [
-    'brand-ui',
-    'Brand UI',
-    '品牌界面',
-    [
-      ['brand-blocks', 'Marketing blocks', '营销区块', Blocks],
-      ['brand-localization', 'Brand localization', '品牌本地化', Languages],
-      ['marketing', 'Marketing page', '营销页', PanelsTopLeft],
-    ],
-  ],
-  [
-    'foundations',
-    'Shared foundations',
-    '共享设计基础',
-    [
-      ['colors', 'Colors', '色彩', Palette],
-      ['typography', 'Typography', '字体', Type],
-      ['spacing', 'Spacing', '间距', MoveHorizontal],
-      ['layout', 'Layout & density', '布局与密度', LayoutGrid],
-      ['interaction', 'Interaction states', '交互状态', MousePointerClick],
-      ['radius', 'Radius & shadows', '圆角与阴影', Blend],
-      ['icons', 'Icons', '图标', Shapes],
-      ['accessibility', 'Accessibility', '无障碍', Accessibility],
-      ['internationalization', 'Internationalization', '国际化', Languages],
-    ],
-  ],
-  [
-    'components',
-    'Product UI',
-    '产品界面',
-    [
-      ['button', 'Button', '按钮', MousePointer2],
-      ['input', 'Input & select', '输入与选择', TextCursorInput],
-      ['field', 'Field', '表单字段', ListChecks],
-      ['textarea', 'Textarea', '多行输入', AlignLeft],
-      ['checkbox', 'Checkbox', '复选框', SquareCheck],
-      ['alert', 'Alert', '提示信息', Bell],
-      ['switch', 'Switch', '开关', ToggleRight],
-      ['badge', 'Badge', '徽章', Tag],
-      ['dialog', 'Dialog', '对话框', PanelTop],
-      ['confirm-dialog', 'Confirm dialog', '确认对话框', ShieldAlert],
-      ['tabs', 'Tabs', '标签页', PanelsTopLeft],
-      ['table', 'Table', '表格', Table2],
-      ['app-card', 'App card', '应用卡片', Box],
-      ['deployment-status', 'Deployment status', '部署状态', CloudIcon],
-      ['resource-usage', 'Resource usage', '资源使用', Server],
-      ['operations', 'Operations', '运维工具', TerminalSquare],
-      ['product-localization', 'Product localization', '产品本地化', Languages],
-      ...additions.map((c) => [slug(c.name), c.name, c.name, Blocks] as const),
-    ],
-  ],
-  [
-    'objects',
-    'Objects',
-    '业务对象',
-    [
-      ['object-catalog', 'Object catalog', '对象目录', Box],
-      ['object-views', 'Object representations', '对象展示', LayoutGrid],
-      ['object-relations', 'Relationships', '对象关系', Workflow],
-      ['object-states', 'State dimensions', '状态维度', Activity],
-      ['object-gaps', 'Component gaps', '组件缺口', ListChecks],
-    ],
-  ],
-  [
-    'workflows',
-    'Business patterns',
-    '业务模式',
-    patterns.map((p) => [p.id, p.en, p.zh, Workflow] as const),
-  ],
-  [
-    'patterns',
-    'Templates',
-    '页面模板',
-    [
-      ['reference-pages', 'Reference pages', '完整参考页', PanelsTopLeft],
-      ['dashboard', 'Dashboard', '控制台', LayoutDashboard],
-      ['marketplace', 'Marketplace', '应用市场', ShoppingBag],
-      ['customer-portal', 'Customer portal', '客户中心', UserRound],
-      ['ai-chat', 'AI chat', 'AI 对话', MessagesSquare],
-      ['documentation', 'Documentation', '文档', BookOpen],
-    ],
-  ],
-  [
-    'content',
-    'Content',
-    '内容规范',
-    [
-      ['ui-writing', 'UI writing', '界面文案', PenLine],
-      ['terminology', 'Cloud terminology', '云产品术语', Languages],
-      ['formats', 'Dates & prices', '日期与价格', CalendarClock],
-    ],
-  ],
-  [
-    'resources',
-    'Resources',
-    '资源',
-    [
-      ['registry', 'Registry', '组件分发', Blocks],
-      ['skills', 'Agent skills', '智能体技能', CodeXml],
-    ],
-  ],
-] as const
+import sections from '../../../docs/sections.json'
+import entries from '../.content/pages.json'
+import type { LucideIcon } from 'lucide-react'
+const icons: Record<string, LucideIcon> = {
+  Accessibility,
+  Activity,
+  AlignLeft,
+  Bell,
+  Blend,
+  Blocks,
+  BookOpen,
+  Box,
+  CalendarClock,
+  CaseSensitive,
+  CloudIcon,
+  CodeXml,
+  Compass,
+  Feather,
+  History,
+  House,
+  Image,
+  Languages,
+  LayoutDashboard,
+  LayoutGrid,
+  ListChecks,
+  MessagesSquare,
+  MousePointer2,
+  MousePointerClick,
+  MoveHorizontal,
+  Package,
+  Palette,
+  PanelTop,
+  PanelsTopLeft,
+  PenLine,
+  Rocket,
+  Server,
+  Shapes,
+  ShieldAlert,
+  ShoppingBag,
+  SquareCheck,
+  Table2,
+  Tag,
+  TerminalSquare,
+  TextCursorInput,
+  ToggleRight,
+  Type,
+  UserRound,
+  Workflow,
+}
+type Link = [string, string, string, LucideIcon]
+export const groups = sections.map(({ id, en, zh }) => {
+  const links: Link[] = entries
+    .filter((p) => p.section === id)
+    .map((p) => [p.key, p.title, p.titleZh ?? p.title, icons[p.icon] ?? BookOpen])
+  if (id === 'start') links.unshift(['overview', 'Overview', '概览', House])
+  return [id, en, zh, links] as const
+})
 export const pages = groups.flatMap(([id, en, zh, entries]) =>
   entries.map(([key, title, name, icon]) => ({ key, title, name, icon, id, en, zh })),
 )
-export const cards = [
-  [
-    'foundations',
-    'Shared foundations',
-    '共享设计基础',
-    'Colors, typography, spacing, and the core principles of our design language.',
-    '色彩、字体、间距和设计语言的基本原则。',
-  ],
-  [
-    'components',
-    'Product UI',
-    '产品界面',
-    'Help people configure, deploy and manage applications safely.',
-    '帮助用户安全地配置、部署和管理应用。',
-  ],
-  [
-    'brand-ui',
-    'Brand UI',
-    '品牌界面',
-    'Introduce Websoft9, explain its value and help visitors choose.',
-    '介绍 Websoft9 的价值，帮助访客做出选择。',
-  ],
-] as const
 function Chat() {
   const [messages, set] = useState([{ role: 'Assistant', text: 'Ask about the demo server.' }])
   return (
@@ -472,38 +376,15 @@ export function Code({ children }: { children: string }) {
     </div>
   )
 }
+function RegistryCommand() {
+  const [origin, setOrigin] = useState('https://design.websoft9.com')
+  useEffect(() => setOrigin(location.origin), [])
+  return <Code>{`npx shadcn@latest add ${origin}/r/app-card.json`}</Code>
+}
 export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boolean }) {
-  if (additions.some((c) => slug(c.name) === id)) return <Pattern id={id} zh={zh} />
   const t = (a: string, b: string) => (zh ? b : a)
-  if (id === 'reference-pages')
-    return (
-      <>
-        <p>
-          {t(
-            'Choose a template on the landing page, then configure it in the console. The demo runs locally with sample data. Reload to reset it.',
-            '在产品介绍页选择模板，进入控制台配置部署。演示使用本地示例数据，刷新即可重置。',
-          )}
-        </p>
-        <div className="w9-grid">
-          <section className="w9-panel" data-w9="marketing">
-            <code>Brand UI</code>
-            <h2 className="w9-title">{t('Product landing page', '产品介绍页')}</h2>
-            <p>{t('Compare apps and sample plans.', '比较应用和示例方案。')}</p>
-            <Button asChild>
-              <a href="/landing/">{t('Explore apps', '浏览应用')} →</a>
-            </Button>
-          </section>
-          <section className="w9-panel" data-w9="product">
-            <code>Product UI</code>
-            <h2 className="w9-title">{t('Application management', '应用管理')}</h2>
-            <p>{t('Filter by Failed and retry Nextcloud.', '筛选失败的应用并重试 Nextcloud。')}</p>
-            <Button asChild>
-              <a href="/applications/">{t('Open console', '打开控制台')} →</a>
-            </Button>
-          </section>
-        </div>
-      </>
-    )
+  const guide = guidance.guides.find((item) => item.page === id)
+  if (guide) return <Guide guide={guide} zh={zh} />
   const packageName = [
     'button',
     'input',
@@ -522,31 +403,44 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
     : id === 'marketing'
       ? 'blocks'
       : 'components'
-  if (examples[id]) {
-    const [preview, code] = examples[id]
-    const names = [...new Set([...code.matchAll(/<([A-Z]\w+)/g)].map((m) => m[1]))]
-    return (
+  const components = {
+    pre: ({ children }: { children?: ReactNode }) =>
+      isValidElement<{ children: string }>(children) ? (
+        <Code>{children.props.children.trimEnd()}</Code>
+      ) : (
+        <pre>{children}</pre>
+      ),
+    LivePreview: () => {
+      const [preview] = examples[id]
+      return (
+        <>
+          {' '}
+          {(id === 'dashboard' || id === 'marketing' || id === 'marketplace') && (
+            <Button asChild variant="outline">
+              <a href={id === 'dashboard' ? '/applications/' : '/landing/'}>
+                {t('Open full reference page', '打开完整参考页')} ↗
+              </a>
+            </Button>
+          )}
+          <h2>{t('Live preview', '实时预览')}</h2>
+          <div
+            className="demo"
+            data-w9={
+              id === 'marketing' || id === 'marketplace'
+                ? 'marketing'
+                : id === 'documentation'
+                  ? 'documentation'
+                  : 'product'
+            }
+          >
+            {typeof preview === 'function' ? preview(zh) : preview}
+          </div>
+        </>
+      )
+    },
+    ComponentRules: () => (
       <>
-        {(id === 'dashboard' || id === 'marketing' || id === 'marketplace') && (
-          <Button asChild variant="outline">
-            <a href={id === 'dashboard' ? '/applications/' : '/landing/'}>
-              {t('Open full reference page', '打开完整参考页')} ↗
-            </a>
-          </Button>
-        )}
-        <h2>{t('Live preview', '实时预览')}</h2>
-        <div
-          className="demo"
-          data-w9={
-            id === 'marketing' || id === 'marketplace'
-              ? 'marketing'
-              : id === 'documentation'
-                ? 'documentation'
-                : 'product'
-          }
-        >
-          {typeof preview === 'function' ? preview(zh) : preview}
-        </div>
+        {' '}
         {guidance.rules
           .filter((rule) => rule.component === id)
           .map((rule) => ({ ...rule, ...ruleText(rule, zh) }))
@@ -566,101 +460,89 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
               </p>
             </section>
           ))}
-        <h2>{id === 'dashboard' ? t('Compact server card', '紧凑型服务器卡片') : t('Usage', '用法')}</h2>
-        <Code>
-          {(names.length ? `import { ${names.join(', ')} } from '@websoft9/${packageName}'\n\n` : '') +
-            code}
-        </Code>
-        <p>
-          <a href="#installation">{t('Install packages', '安装依赖')}</a> ·{' '}
-          <a href="#registry">Registry</a>
-        </p>
       </>
-    )
-  }
-  const guide = guidance.guides.find((item) => item.page === id)
-  if (guide) return <Guide guide={guide} zh={zh} />
-  switch (id) {
-    case 'installation':
+    ),
+    Usage: () => {
+      const [, code] = examples[id]
+      const names = [...new Set([...code.matchAll(/<([A-Z]\w+)/g)].map((m) => m[1]))]
       return (
         <>
+          {' '}
+          <h2>
+            {id === 'dashboard' ? t('Compact server card', '紧凑型服务器卡片') : t('Usage', '用法')}
+          </h2>
+          <Code>
+            {(names.length ? `import { ${names.join(', ')} } from '@websoft9/${packageName}'\n\n` : '') +
+              code}
+          </Code>
           <p>
-            {t(
-              'Use React 19 for interactive components. Plain CSS works in any framework.',
-              '交互组件使用 React 19，纯 CSS 可用于任意框架。',
-            )}
+            <a href="#installation">{t('Install packages', '安装依赖')}</a> ·{' '}
+            <a href="#registry">Registry</a>
           </p>
-          <h2>1. {t('Install', '安装')}</h2>
-          <p>
-            {t(
-              'Before the first npm release, run pnpm consumer in the repository for a local installation in dist/consumer. The following command uses the published packages.',
-              '首次发布前，可在仓库运行 pnpm consumer，在 dist/consumer 中安装本地包。以下命令用于正式发布后。',
-            )}
-          </p>
-          <Code>pnpm add @websoft9/styles @websoft9/ui @websoft9/components @websoft9/blocks</Code>
-          <h2>2. {t('Load styles', '加载样式')}</h2>
-          <Code>{`import '@websoft9/styles/theme.css'\nimport { Button } from '@websoft9/ui'\n\nexport default function App() {\n  return <main data-w9="product"><Button>Deploy</Button></main>\n}`}</Code>
-          <h2>3. Tailwind CSS v4</h2>
-          <Code>{`@import "tailwindcss";\n@import "@websoft9/styles/theme.css";\n@import "@websoft9/styles/tailwind.css";`}</Code>
-          <a href="/tokens.css" download>
-            CSS variables ↓
-          </a>
         </>
       )
-    case 'colors':
-      return (
-        <>
-          <p>
-            {t(
-              'Use semantic colors for interfaces. Switch theme to inspect dark values.',
-              '界面优先使用语义色，切换主题查看暗色值。',
-            )}
+    },
+    ReferencePages: () => (
+      <>
+        <div className="w9-grid">
+          <section className="w9-panel" data-w9="marketing">
+            <code>Marketing UI</code>
+            <h2 className="w9-title">{t('Product landing page', '产品介绍页')}</h2>
+            <p>{t('Compare apps and sample plans.', '比较应用和示例方案。')}</p>
+            <Button asChild>
+              <a href="/landing/">{t('Explore apps', '浏览应用')} →</a>
+            </Button>
+          </section>
+          <section className="w9-panel" data-w9="product">
+            <code>Product UI</code>
+            <h2 className="w9-title">{t('Application management', '应用管理')}</h2>
+            <p>{t('Filter by Failed and retry Nextcloud.', '筛选失败的应用并重试 Nextcloud。')}</p>
+            <Button asChild>
+              <a href="/applications/">{t('Open console', '打开控制台')} →</a>
+            </Button>
+          </section>
+        </div>
+      </>
+    ),
+    Palette: () => (
+      <>
+        {Object.entries({ semantic: palette[dark ? 'dark' : 'light'], blue: palette.blue }).map(
+          ([k, colors]) => (
+            <section key={k}>
+              <h2>{k}</h2>
+              <div className="swatches">
+                {Object.entries(colors).map(([key, value]) => (
+                  <div key={key}>
+                    <i style={{ background: value }} />
+                    {key}
+                    <small>{value}</small>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ),
+        )}
+      </>
+    ),
+    Spacing: () => (
+      <>
+        {(['xs', 'sm', 'md', 'lg', 'xl', 'row', 'section', 'control-y'] as const).map((k) => (
+          <p key={k}>
+            --w9-space-{k} · {base.space[k].$value.value}px{' '}
+            <span
+              style={{
+                display: 'inline-block',
+                width: `var(--w9-space-${k})`,
+                height: 12,
+                background: 'var(--w9-color-primary)',
+              }}
+            />
           </p>
-          {Object.entries({ semantic: palette[dark ? 'dark' : 'light'], blue: palette.blue }).map(
-            ([k, colors]) => (
-              <section key={k}>
-                <h2>{k}</h2>
-                <div className="swatches">
-                  {Object.entries(colors).map(([key, value]) => (
-                    <div key={key}>
-                      <i style={{ background: value }} />
-                      {key}
-                      <small>{value}</small>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ),
-          )}
-          <Code>color: var(--w9-color-primary);</Code>
-          <a href="/design.json" download>
-            DTCG JSON ↓
-          </a>
-        </>
-      )
-    case 'spacing':
-      return (
-        <>
-          <a href="#layout">
-            {t('Compare Product UI and Brand UI spacing', '比较产品与品牌界面的间距')}
-          </a>
-          {(['xs', 'sm', 'md', 'lg', 'xl', 'row', 'section', 'control-y'] as const).map((k) => (
-            <p key={k}>
-              --w9-space-{k} · {base.space[k].$value.value}px{' '}
-              <span
-                style={{
-                  display: 'inline-block',
-                  width: `var(--w9-space-${k})`,
-                  height: 12,
-                  background: 'var(--w9-color-primary)',
-                }}
-              />
-            </p>
-          ))}
-        </>
-      )
-    case 'radius':
-      return (
+        ))}
+      </>
+    ),
+    Radius: () => (
+      <>
         <div className="w9-grid">
           {['sm', 'md', 'lg', 'pill'].map((k) => (
             <div
@@ -672,67 +554,40 @@ export function Content({ id, zh, dark }: { id: string; zh: boolean; dark: boole
             </div>
           ))}
         </div>
-      )
-    case 'icons':
-      return (
-        <>
-          <p>Lucide · 16 / 20 / 24 px</p>
-          <div className="w9-row">
-            {pages.map(({ key, icon: Icon }) => (
-              <Icon key={key} />
-            ))}
-          </div>
-          <Code>{`import { Server } from 'lucide-react'\n<Server size={20} aria-hidden />`}</Code>
-        </>
-      )
-    case 'accessibility':
-      return (
-        <>
-          <p>
-            {t(
-              'Target WCAG 2.2 AA. Keep focus visible, name every control and pair status colors with text. Test keyboard traversal, 200% zoom and reduced motion.',
-              '以 WCAG 2.2 AA 为目标。保留焦点轮廓，提供控件名称，用文字补充状态色。测试键盘操作、200% 缩放与减少动态效果。',
-            )}
-          </p>
-          <a href="#dialog">Dialog →</a>
-        </>
-      )
-    case 'registry':
-      return (
-        <>
-          <a href="/registry.json">registry.json</a>
-          <Code>{`npx shadcn@latest add ${typeof window !== 'undefined' ? window.location.origin : ''}/r/app-card.json`}</Code>
-          <p>
-            {t(
-              'Each item installs its own source file. Install the package dependencies and import @websoft9/styles/theme.css once.',
-              '每个条目安装独立源码文件。请安装相关依赖并全局引入一次 @websoft9/styles/theme.css。',
-            )}
-          </p>
-          <div className="listing">
-            {registryNames.map((name) => (
-              <a key={name} href={`/r/${name}.json`}>
-                {name}
-              </a>
-            ))}
-          </div>
-        </>
-      )
-    case 'skills':
-      return (
-        <>
-          <p>
-            <a href="/design-rules.json" download>
-              {t('Design rules for agents', '智能体设计规则')} (JSON)
+      </>
+    ),
+    Icons: () => (
+      <>
+        <div className="w9-row">
+          {pages.map(({ key, icon: Icon }) => (
+            <Icon key={key} />
+          ))}
+        </div>
+      </>
+    ),
+    RegistryCommand,
+    RegistryItems: () => (
+      <>
+        <div className="listing">
+          {registryNames.map((name) => (
+            <a key={name} href={`/r/${name}.json`}>
+              {name}
+            </a>
+          ))}
+        </div>
+      </>
+    ),
+    Skills: () => (
+      <>
+        {['design', 'marketing', 'dashboard', 'accessibility'].map((s) => (
+          <p key={s}>
+            <a href={`/websoft9-${s}.md`} download="SKILL.md">
+              websoft9-{s} ↓
             </a>
           </p>
-          {['design', 'marketing', 'dashboard', 'accessibility'].map((s) => (
-            <p key={s}>
-              <a href={`/websoft9-${s}.md`} download="SKILL.md">
-                websoft9-{s} ↓
-              </a>
-            </p>
-          ))}
-        </>
-      )
+        ))}
+      </>
+    ),
   }
+  return <Article page={id} zh={zh} components={components} />
 }

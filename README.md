@@ -2,7 +2,9 @@
 
 Websoft9 shares design tokens, components and page layouts across its website, cloud console, marketplace, customer portal and documentation. Use the CSS variables in any framework, or add React 19 components for interactive controls, cloud management and marketing pages.
 
-English is the source of truth for design decisions. See [Internationalization](specs/internationalization.md) for multilingual UI examples and the rules v2 migration. A Chinese reference translation is available under Shared foundations → Internationalization.
+English is the source of truth for design decisions. See [Internationalization](specs/internationalization.md) for multilingual UI examples and the rules v2 migration. A Chinese reference translation is available under Product UI → Foundations → Internationalization.
+
+The three navigation areas are Brand (`#brand-system`), Marketing UI (`#brand-ui`) and Product UI (`#components`). [Navigation](apps/docs/app/navigation.ts) groups topics independently of source folders so existing links keep working. To share a guide, list its slug in both areas and maintain one document per language.
 
 ![Design system overview](tests/docs.spec.ts-snapshots/overview-linux.png)
 
@@ -19,6 +21,30 @@ pnpm dev                         # http://localhost:3000
 Or use the grouped shortcuts: run `make help` to list them, `make dev` for the documentation site and `make storybook` for the component explorer on port 6006. After editing package sources, run `make prepare` (or `pnpm prepare:site`) to rebuild packages and registry entries.
 
 External apps use local connector files. Run `make connectors` to check their status, and `make connector NAME=cloudflare` (or `npm`, `github`, `all`) to create `.secrets/.env.<name>` from the tracked templates in `config/connectors/`. Fill in credentials locally; `.secrets/` is ignored by Git.
+
+## Write documentation
+
+Edit [docs/](docs/) at the repository root. For a new article, add a file such as `docs/foundations/reading-order.md`:
+
+```md
+---
+title: Reading order
+titleZh: 阅读顺序
+order: 35
+---
+
+Start with the name of the resource.
+
+## Keyboard navigation
+
+Check that Tab follows the reading order.
+```
+
+Only `title` is required. The folder selects an existing section from [sections.json](docs/sections.json). The filename must be a globally unique lowercase slug with digits or hyphens. The site supplies the H1, so start sections with `##`. Add `reading-order.zh.md` alongside the English file for a Chinese body without repeating frontmatter. A missing translation falls back to the English body. Use `?translation=zh` to preview it.
+
+`pnpm dev` watches the content directory. Fumadocs Core and MDX compile articles, extract headings and searchable text, and supply paths for the Next.js static export. This example appears at `/docs/foundations/reading-order/` and `/#reading-order`. Use the full path for sharing or linking to a heading. Navigation order defaults to 1000; an optional `icon` selects an existing icon from `apps/docs/app/catalog.tsx`.
+
+Use `.mdx` for trusted React examples. See [Colors](docs/foundations/colors.mdx) for token data and [Button](docs/components/button.mdx) for preview, rules and usage. Keep interactive code in `apps/docs/app/` and shared decisions in `specs/design-rules.json`. Guide rules are appended by page slug. `pnpm prepare:site` regenerates the ignored `apps/docs/.content/` modules shared by the site and Storybook. Never edit the generated modules.
 
 ## Build and test
 

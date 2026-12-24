@@ -4,10 +4,10 @@ Use [Internationalization](internationalization.md) (`#internationalization`) fo
 
 ## Shared foundations and context
 
-Choose the task with `data-w9` on each feature wrapper (`ui.context`). Set `data-theme="light|dark"` independently on the document root, including for portaled dialogs. Product UI and Brand UI share the same identity, fonts, icons, color roles, control semantics, focus, motion and language conventions. A change of task can change density without changing the theme or the meaning of an action.
+Choose the task with `data-w9` on each feature wrapper (`ui.context`). Set `data-theme="light|dark"` independently on the document root, including for portaled dialogs. Product UI and Marketing UI share the same identity, fonts, icons, color roles, control semantics, focus, motion and language conventions. A change of task can change density without changing the theme or the meaning of an action.
 
 - **Product UI** (`product`): inspect and operate resources. Use compact controls, tabular readings and stable action placement. Keep status, error recovery and consequences visible.
-- **Brand UI** (`marketing`): discover and compare. Use larger headings and section gaps, space for artwork and one primary destination. Switch to Product UI before configuration, payment or confirmation (`brand.composition`).
+- **Marketing UI** (`marketing`): discover and compare. Use larger headings and section gaps, space for artwork and one primary destination. Switch to Product UI before configuration, payment or confirmation (`brand.composition`).
 - **Documentation** (`documentation`): explain a task with longer line spacing. Wrap each live example in its own task context.
 
 ```html
@@ -29,7 +29,7 @@ Each boundary resets the full set of context-sensitive variables. An element ren
 2. [Base tokens](../packages/tokens/base.json) define shared dimensions, type, leading, opacity, duration and shadow. `context` only records differences from those defaults. Add a shared default before overriding a token.
 3. `pnpm prepare:site` resolves each context into `design.json` for design tools and `tokens.css` for any framework. Import `context.product`, `context.marketing` and `context.documentation` as density modes separate from the color modes. [Theme CSS](../packages/styles/theme.css) applies these variables to components. Tailwind v4 consumers can use `text-w9-title`, `leading-w9-body`, `min-h-w9-control` and `gap-w9-md` inside any wrapper.
 
-| Token (CSS prefix `--w9-`) | Product UI | Brand UI | Documentation |
+| Token (CSS prefix `--w9-`) | Product UI | Marketing UI | Documentation |
 |---|---:|---:|---:|
 | `text-body` / `text-action` | 14 / 14 | 16 / 16 | 16 / 14 |
 | `text-title` / `text-display` | 20 / 32 | 32 / 64 | 24 / 56 |

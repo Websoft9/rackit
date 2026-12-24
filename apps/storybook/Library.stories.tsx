@@ -72,6 +72,15 @@ export const SharedFoundations = {
 export const FieldsAndValidation = () => <ServerForm />
 export const Alerts = () => <Feedback />
 export const RowConfirmation = () => <AppActions />
+export const IndustrialMinimalism = {
+  args: { page: 'introduction', zh: false, density: 'documentation' },
+  argTypes: {
+    page: { control: 'select', options: ['introduction', 'design-principles', 'visual-directions'] },
+  },
+  render: ({ page, zh }: { page: string; zh: boolean }) => (
+    <Guide guide={guidance.guides.find((entry) => entry.page === page)!} zh={zh} />
+  ),
+}
 export const BackupConfirmation = () => <BackupAction />
 export const DesignGuides = {
   args: { page: 'brand-introduction', zh: false },

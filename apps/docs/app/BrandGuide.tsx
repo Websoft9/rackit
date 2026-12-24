@@ -35,35 +35,12 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
             </div>
           ))}
         </dl>
-        <h2>{t('Our design interpretation', '设计解读')}</h2>
-        <ul>
-          <li>
-            {t(
-              'Explain the prerequisites for the task. State whether the user needs a connected account or a server they manage.',
-              '说明任务的前提条件，明确用户需要连接账号，还是需要自己管理的服务器。',
-            )}
-          </li>
-          <li>
-            {t(
-              'Make relationships visible. Keep the publisher, hosting provider and platform distinct on app pages.',
-              '说明各方关系。应用页明确区分软件发布者、云服务商和平台。',
-            )}
-          </li>
-          <li>
-            {t(
-              'Design for long-term use. Preserve familiar actions through upgrades and explain how to recover from errors.',
-              '为长期使用而设计。升级时保留熟悉的操作路径，出错时提供恢复方法。',
-            )}
-          </li>
-        </ul>
-        <a href="#brand-voice">{t('Brand voice', '品牌语气')} →</a>
       </>
     )
   }
   if (page === 'brand-style')
     return (
       <>
-        <h2>{t('Capitalization', '大小写')}</h2>
         <Table
           label={t('Capitalization examples', '大小写示例')}
           columns={zh ? ['类型', '避免', '建议'] : ['Type', 'Avoid', 'Use']}
@@ -75,30 +52,6 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
             [t('Identifiers', '标识符'), 'Web-01, Db_Host', <code>web-01, DB_HOST</code>],
           ]}
         />
-        <p>
-          {t(
-            'Capitalize the first word and proper nouns. Keep official feature names as published. Lowercase generic terms such as server or dashboard in running text. Reproduce code exactly.',
-            '英文仅将首词和专名首字母大写，正式功能名沿用发布时的写法。正文中的 server、dashboard 等通用词小写。代码保持原样。',
-          )}
-        </p>
-        <h2>{t('Punctuation and spacing', '标点与空格')}</h2>
-        <p>
-          {t(
-            'Use periods for complete sentences and omit them from headings and buttons. Spell out “and” in prose. Use an ellipsis for work in progress: “Deploying…”',
-            '完整句子用中文全角标点，标题和按钮末尾不加句号。中英文或数字之间留空格，例如“在 web-01 上部署 PostgreSQL 17”。持续状态用“部署中……”。',
-          )}
-        </p>
-        <h2>{t('Numbers, abbreviations and lists', '数字、缩写与列表')}</h2>
-        <p>
-          {t(
-            'Pair values with precise units: 10 GB, 32%, 150 ms. Expand unfamiliar abbreviations on first use. Start steps with parallel verbs: Choose a server, review settings, deploy the app.',
-            '数值注明单位：10 GB、32%、150 ms。不常见缩写首次出现时写出全称。步骤使用平行动词结构：选择服务器、检查设置、部署应用。',
-          )}
-        </p>
-        <div className="w9-row">
-          <a href="#formats">{t('Dates & prices', '日期与价格')} →</a>
-          <a href="#terminology">{t('Cloud terminology', '云产品术语')} →</a>
-        </div>
       </>
     )
   if (page === 'brand-blocks')
@@ -143,17 +96,13 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
                 ]
           }
         />
-        <p>
-          <code>@websoft9/blocks</code> ·{' '}
-          <a href="#marketing">{t('Marketing page example', '查看营销页示例')} →</a>
-        </p>
       </>
     )
   return (
     <>
       <div className="w9-grid">
         <div className="mission" data-w9="marketing">
-          <span>Brand UI</span>
+          <span>Marketing UI</span>
           <strong>{t('Explore PostgreSQL', '了解 PostgreSQL')}</strong>
           <Button asChild>
             <a href="#brand-ui">{t('Explore marketing blocks', '查看营销区块')}</a>
@@ -172,7 +121,7 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
       <h2>{t('A shared foundation, two tasks', '共享基础，两类任务')}</h2>
       <Table
         label={t('Choosing a UI', '界面类型对比')}
-        columns={zh ? ['维度', '品牌界面', '产品界面'] : ['Decision', 'Brand UI', 'Product UI']}
+        columns={zh ? ['维度', '营销界面', '产品界面'] : ['Decision', 'Marketing UI', 'Product UI']}
         rows={
           zh
             ? [
@@ -203,13 +152,6 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
               ]
         }
       />
-      <p>
-        {t(
-          'A public app listing uses Brand UI. Its installed instances, billing and deletion controls use Product UI. Documentation keeps its reading layout. All three share typography, tokens and keyboard access.',
-          '公开应用介绍使用品牌界面。已安装的实例、计费和删除操作使用产品界面。文档保留阅读布局。三者共享字体、设计变量和键盘访问要求。',
-        )}
-      </p>
-      <a href="#foundations">{t('Shared foundations', '共享设计基础')} →</a>
     </>
   )
 }

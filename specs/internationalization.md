@@ -13,7 +13,7 @@ Check `version` before reading `/design-rules.json`. For both `rules` and `guide
 - Use logical margins and padding. Set `dir` at the appropriate boundary, isolate mixed-direction names with `bdi`, and keep keyboard order consistent with reading order. Mirror navigation arrows; preserve logos, code and media controls.
 - Let labels wrap before hiding an action. Test German expansion, CJK font fallback and line breaks, and Arabic shaping. Review at 320, 375 and 1440 CSS pixels, both themes and 200% zoom. Check keyboard access and spoken labels with native readers.
 
-## Brand UI · `brand.localization`
+## Marketing UI · `brand.localization`
 
 Use `#brand-localization` to compare headlines and destinations. Adapt the headline, CTA, image and alternative text together. Preserve the offer and verified limits. Check the target locale through the next step. For indexed pages, publish translated titles, descriptions, locale-specific canonical URLs and reciprocal `hreflang` links. Record asset rights per market. See [Brand](brand.md).
 

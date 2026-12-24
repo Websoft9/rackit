@@ -4,7 +4,7 @@
 
 Websoft9 owns the experience across products. Choose how much code to maintain by identifying the decision each layer needs to enforce.
 
-1. **Own the Design.** Define brand assets, tokens, typography, density, motion and visual states in WDS. Give Product UI and Brand UI room to use those foundations differently.
+1. **Own the Design.** Define brand assets, tokens, typography, density, motion and visual states in WDS. Give Product UI and Marketing UI room to use those foundations differently.
 2. **Reuse the Behavior.** Start with native HTML and existing controls. Use accessible headless primitives for complex interactions. Evaluate specialist libraries when a task requires them. Verify keyboard and assistive technology behavior after composition.
 3. **Build the Domain.** Invest in Websoft9 objects and workflows: application identity, deployment progress, resource readings and failure recovery. Keep requests, permissions and retries in the consuming product.
 4. **Standardize the Experience.** Define consistent labels, states, consequences and recovery actions across surfaces. For example, a missing CPU reading must remain distinguishable from a measured zero in both a dashboard and a server detail view.
@@ -42,7 +42,7 @@ flowchart TD
     Native[Native HTML and Radix UI] --> UI
     Foundations --> UI
     Foundations --> Product[Product UI: cloud components and workflows]
-    Foundations --> Brand[Brand UI: marketing blocks and pages]
+    Foundations --> Brand[Marketing UI: marketing blocks and pages]
     UI --> Product
     UI --> Brand
     Engines[Specialist libraries as needed] -.-> Product
@@ -50,7 +50,7 @@ flowchart TD
     Brand --> Website[Website and marketplace discovery]
 ```
 
-Product UI composes `@websoft9/components` with shared controls. Brand UI pages can compose `@websoft9/blocks` alongside those controls. The marketplace uses both: comparing apps is a Brand UI task; deploying one is a Product UI task. Documentation is a reading context for both.
+Product UI composes `@websoft9/components` with shared controls. Marketing UI pages can compose `@websoft9/blocks` alongside those controls. The marketplace uses both: comparing apps is a Marketing UI task; deploying one is a Product UI task. Documentation is a reading context for both.
 
 ### When to add a shared control
 

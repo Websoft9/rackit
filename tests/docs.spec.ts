@@ -2,6 +2,8 @@ import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import guidance from '../specs/design-rules.json' with { type: 'json' }
 import translations from '../apps/docs/app/rules.zh.json' with { type: 'json' }
+import { domains, domainFor } from '../apps/docs/app/navigation'
+import entries from '../apps/docs/.content/pages.json' with { type: 'json' }
 async function toggleTranslation(page: Page) {
   const url = new URL(page.url())
   url.search = url.search ? '' : '?translation=zh'
@@ -9,18 +11,44 @@ async function toggleTranslation(page: Page) {
   await expect(page.locator('html')).toHaveAttribute('lang', url.search ? 'zh-CN' : 'en')
 }
 async function revealNavLink(page: Page, href: string) {
+  const key = href.slice(1)
+  const domain = domainFor(key)!
+  const area = page.locator(`header .domains a[href="#${domain.id}"]`)
+  if (!(await area.getAttribute('aria-current'))) await area.click()
   const link = page.locator(`aside a[href="${href}"]`)
-  if ((await link.count()) === 0) {
-    const buttons = page.locator('aside nav section > button')
-    for (let i = 0; i < (await buttons.count()); i++) {
-      const button = buttons.nth(i)
-      if ((await button.getAttribute('aria-expanded')) === 'true') continue
-      await button.click()
-      if ((await link.count()) > 0) break
-    }
-  }
+  await expect(area).toHaveAttribute('aria-current', 'true')
+  const group = domain.groups.find((g) => g.links.includes(key))!
+  const button = page.locator('aside nav section > button').nth(domain.groups.indexOf(group))
+  if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
   return link
 }
+test('design.philosophy, design.principles and design.directions: compare identical readings', async ({
+  page,
+}) => {
+  for (const zh of [false, true]) {
+    await page.goto(zh ? '/?translation=zh#introduction' : '/#introduction')
+    await expect(page.locator('.industrial-hero')).toContainText(
+      zh ? '工业极简主义' : 'Industrial minimalism',
+    )
+    const next = page.locator('.guide a[href="#design-principles"]')
+    await next.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.industrial-principle')).toHaveCount(5)
+    await page.locator('.guide a[href="#visual-directions"]').click()
+    const samples = page.locator('.industrial-readings')
+    await expect(samples).toHaveCount(2)
+    await expect(samples.first()).toContainText(zh ? '更新至 v2.4 失败' : 'Update to v2.4 failed')
+    expect(await samples.first().innerText()).toEqual(await samples.last().innerText())
+    for (const width of [1440, 375]) {
+      await page.setViewportSize({ width, height: 900 })
+      const [a, b] = await page
+        .locator('.industrial-study')
+        .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().top))
+      if (width === 1440) expect(a).toEqual(b)
+      else expect(b).toBeGreaterThan(a)
+    }
+  }
+})
 test('guidance matches the English agent download and optional translations', async ({ page }) => {
   await page.goto('/#skills')
   const link = page.locator('main a[href="/design-rules.json"]')
@@ -89,7 +117,7 @@ test('brand.identity keeps the approved definition and the two domains across lo
 })
 test('Brand navigation, assets and interaction examples', async ({ page }) => {
   await page.goto('/#brand-introduction')
-  const group = page.getByRole('button', { name: 'Brand', exact: true })
+  const group = page.getByRole('button', { name: 'Visual identity', exact: true })
   await expect(group).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('aside a[href="#brand"]')).toHaveCount(0)
   await group.click()
@@ -327,7 +355,7 @@ test('brand.culture, brand.style and ui.context work in both languages', async (
     await expect(page.locator('main')).toContainText('Websoft9, PostgreSQL')
     await page.goto(new URL('#ui-contexts', page.url()).href)
     for (const [context, config] of Object.entries(guidance.contexts)) {
-      await expect(page.locator(`main a[href="#${config.group}"]`)).toBeVisible()
+      await expect(page.locator(`.guide a[href="#${config.group}"]`)).toBeVisible()
       if (context !== 'documentation')
         await expect(page.locator(`main [data-w9="${context}"]`)).toBeVisible()
     }
@@ -394,8 +422,11 @@ test('responsive themes', async ({ page }) => {
   await expect(page).toHaveScreenshot('mobile.png')
   await toggleTranslation(page)
   await page.getByRole('button', { name: 'Menu' }).click()
-  await page.getByRole('button', { name: '共享设计基础', exact: true }).click()
-  await page.getByRole('link', { name: '色彩', exact: true }).click()
+  await page.locator('aside .domains').getByRole('link', { name: '产品界面' }).click()
+  await expect(page.locator('h1')).toHaveText('产品界面')
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await page.getByRole('button', { name: '设计基础', exact: true }).click()
+  await page.locator('aside').getByRole('link', { name: '色彩', exact: true }).click()
   await expect(page.getByRole('heading', { name: '色彩' })).toBeVisible()
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
@@ -421,21 +452,25 @@ test('all pages render and examples work', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
-  const groupButtons = page.locator('aside nav section > button')
-  for (let i = 0; i < (await groupButtons.count()); i++) {
-    const button = groupButtons.nth(i)
-    if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+  const visited = new Set<string>()
+  for (const domain of domains) {
+    await page.locator(`header .domains a[href="#${domain.id}"]`).click()
+    await expect(page.locator('.doc > h1')).toHaveText(domain.en)
+    for (const group of domain.groups) {
+      const button = page.locator('aside').getByRole('button', { name: group.en, exact: true })
+      if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+      for (const key of group.links) {
+        const link = page.locator(`aside section a:is([href="#${key}"],[href="#${domain.id}/${key}"])`)
+        await link.click()
+        await expect(link).toHaveAttribute('aria-current', 'page')
+        await expect(page.locator('.doc > h1')).toHaveText(entries.find((p) => p.key === key)!.title)
+        await expect(page.locator('main .doc > :nth-child(3)')).toBeVisible()
+        visited.add(key)
+      }
+    }
   }
-  const links = await page
-    .locator('aside a[href^="#"]')
-    .evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))])
-  expect(links.length).toBeGreaterThan(25)
-  for (const href of links.slice(1)) {
-    await page.locator(`aside a[href="${href}"]`).first().click()
-    await expect(page.locator('main h1').first()).not.toHaveText('404')
-    await expect(page.locator('main .doc > :nth-child(3)')).toBeVisible()
-  }
-  await page.locator('aside a[href="#ai-chat"]').click()
+  expect(visited).toEqual(new Set(entries.map((p) => p.key)))
+  await (await revealNavLink(page, '#ai-chat')).click()
   await page.getByLabel('Message', { exact: true }).fill('CPU?')
   await page.getByLabel('Send', { exact: true }).click()
   await expect(page.getByRole('log')).toContainText('32%')
@@ -459,8 +494,10 @@ test('automated accessibility checks', async ({ page }) => {
     'confirm-dialog',
     ...guidance.guides.map((entry) => entry.page),
   ]) {
-    await (await revealNavLink(page, `#${hash}`)).click()
-    await expect(page.locator(`aside a[href="#${hash}"]`)).toHaveAttribute('aria-current', 'page')
+    if (hash !== 'overview') {
+      await (await revealNavLink(page, `#${hash}`)).click()
+      await expect(page.locator(`aside a[href="#${hash}"]`)).toHaveAttribute('aria-current', 'page')
+    }
     if (hash === 'dialog') await page.getByRole('button', { name: 'View server' }).click()
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
