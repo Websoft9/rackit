@@ -32,7 +32,7 @@ Reviewed [AppOS at d25dbbd](https://github.com/Websoft9/AppOS/tree/d25dbbdef7f96
 Use [About Websoft9](https://www.websoft9.com/about-us) and `culture.statements` for corporate context only. The earlier ecosystem description is preserved as a historical quotation. The Chinese original combines mission and vision. Keep that grouping and label English translations of corporate quotations as working copy. Check the source before publishing corporate copy. The following are design interpretations:
 
 - Accessibility of cloud technology: show prerequisites and costs before commitment.
-- Connection and integration: distinguish publisher, platform and infrastructure responsibilities.
+- Connection and integration: distinguish the panel, application publisher and infrastructure operator responsibilities.
 - Long-term commitment: preserve workflows during upgrades and provide recovery paths.
 
 ## Identity and voice
@@ -43,14 +43,15 @@ Write **Websoft9** in both languages. Distinguish the panel, application publish
 |---|---|---|
 | Website | Product category and scope | One control panel for applications and infrastructure |
 | Marketplace | Destination or next decision | Choose a version |
-| Console | Affected resource and safe action | Port 443 is in use. Choose another port. |
+| Console | Affected resource and safe action | Changes to web-01 were not saved. Port 443 is in use. Choose another port. |
 | Documentation | Reproducible step and expected result | Open Logs. The latest deployment appears first. |
+| Support | Confirmed status and recovery | The app is still running on web-01 with v2.3. Reconnect the account to retry the update. |
 
 Check every claim against the product, CMS or approved offer. Follow [content guidance](content.md) for error messages and localization.
 
 ## Style and formatting
 
-Use sentence case for English headings, navigation and actions. Keep Websoft9, PostgreSQL, API and CPU in their established forms. Preserve identifiers such as `DB_HOST` verbatim. Use full sentences for instructions and parallel verbs for steps. Choose localized punctuation and keep units precise. See `/brand/messaging/style/` for bilingual examples and [Pajamas capitalization](https://design.gitlab.com/brand-messaging/style-formatting#capitalization) for the reference.
+Use sentence case for English headings, navigation and actions. Keep Websoft9, PostgreSQL, API, CPU and HTTPS in their established forms. Preserve identifiers such as `DB_HOST` verbatim. Use full sentences for instructions and parallel verbs for steps. Choose localized punctuation and keep units precise. See `/brand/messaging/style/` for bilingual examples and [Pajamas capitalization](https://design.gitlab.com/brand-messaging/style-formatting#capitalization) for the reference.
 
 ## Logo
 

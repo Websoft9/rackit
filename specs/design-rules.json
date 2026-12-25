@@ -323,9 +323,9 @@
     {
       "id": "brand.voice",
       "page": "brand-voice",
-      "when": "Writing a headline or call to action",
-      "action": "Lead with a task. Use sentence case in English and natural word order in Chinese. Describe the next step. Only promise a deployment time, price or level of availability when a verified source supports it.",
-      "check": "Follow the call to action. Does its label describe the destination or immediate result?"
+      "when": "Writing or reviewing Websoft9 copy in any channel",
+      "action": "Sound like a technically informed colleague. Be precise about object, state, scope, units and terms; be practical by starting with the task and ending with the next step; be approachable to small and micro businesses. Use sentence case in English and natural word order in Chinese. Use “you” for reader choices, name the service for automated steps and use “we” only for commitments the team can fulfill. Name the failed step and affected resource, keep the running state visible and give the next safe action. Only promise a deployment time, price or level of availability when a verified source supports it.",
+      "check": "Can a reader name the task, affected resource, what changed, what still works and the next step? Does the action label describe the destination or immediate result? Verify claims, names and links against the target release."
     },
     {
       "id": "brand.logo",

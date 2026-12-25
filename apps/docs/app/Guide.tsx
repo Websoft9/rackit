@@ -10,6 +10,7 @@ import guidance from '../../../specs/design-rules.json'
 import { Stack } from './Art'
 import { BrandGuide } from './BrandGuide'
 import { LocaleExamples } from './LocaleExamples'
+import { MarkdownHeaderCell, MarkdownTable } from './MarkdownTable'
 import { ObjectGuide } from './ObjectGuide'
 import { Pattern } from './Patterns'
 
@@ -142,6 +143,8 @@ function guideBlocks(page: string, zh: boolean) {
   const { statement, domains, scopeNote } = guidance.positioning
   const instant = '2026-05-14T08:30:00Z'
   return {
+    table: MarkdownTable,
+    th: MarkdownHeaderCell,
     IndustrialHero: () => <Introduction zh={zh} />,
     Studies: () => <Directions zh={zh} />,
     ContextComparison: () => <ContextComparison zh={zh} />,
@@ -378,8 +381,8 @@ function guideBlocks(page: string, zh: boolean) {
           <strong>{t('Changes to web-01 were not saved.', 'web-01 的更改未保存。')}</strong>
           <p>
             {t(
-              'Port 443 is in use. Choose another port and save again.',
-              '端口 443 已被占用。请选择其他端口并重新保存。',
+              'Port 443 is in use. Choose another port.',
+              '端口 443 已被占用。请选择其他端口。',
             )}
           </p>
           <code>{t('Action: Change port', '操作：更改端口')}</code>

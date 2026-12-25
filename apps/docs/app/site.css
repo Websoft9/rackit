@@ -670,12 +670,19 @@ main {
   text-align: left;
   font-size: var(--w9-text-sm);
   margin: 16px 0;
-  overflow-wrap: anywhere;
+}
+.doc-table-scroll {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+.doc-table-scroll table {
+  margin: 0;
 }
 .doc :is(th, td) {
   padding: var(--w9-space-md);
   border-bottom: 1px solid var(--w9-color-line);
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 .doc th {
   background: var(--w9-color-wash);

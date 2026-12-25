@@ -12,7 +12,7 @@
     "bundle": "pnpm consumer && pnpm build && node scripts/bundle.mjs",
     "prepare:site": "node scripts/build.mjs",
     "check:content": "node scripts/content.mjs",
-    "dev": "pnpm prepare:site && next dev apps/docs --webpack",
+    "dev": "pnpm prepare:site && next dev apps/docs --turbopack",
     "build": "pnpm prepare:site && next build apps/docs --webpack && pnpm build:storybook",
     "storybook": "pnpm prepare:site && storybook dev -p 6006 -c apps/storybook",
     "build:storybook": "storybook build -c apps/storybook -o apps/docs/out/storybook",

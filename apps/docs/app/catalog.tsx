@@ -66,6 +66,7 @@ import registryNames from '../public/items.json'
 import guidance from '../../../specs/design-rules.json'
 import { CpuReadings } from './CpuReadings'
 import { Article, Guide, AppIdentity } from './Guide'
+import { MarkdownHeaderCell, MarkdownTable } from './MarkdownTable'
 import { AppActions, BackupAction, Feedback, ServerForm } from './ProductExamples'
 import entries from '../.content/pages.json'
 import type { LucideIcon } from 'lucide-react'
@@ -395,6 +396,8 @@ export function Content({ id, dark }: { id: string; dark: boolean }) {
       ? 'blocks'
       : 'components'
   const components = {
+    table: MarkdownTable,
+    th: MarkdownHeaderCell,
     pre: ({ children }: { children?: ReactNode }) =>
       isValidElement<{ children: string }>(children) ? (
         <Code>{children.props.children.trimEnd()}</Code>
