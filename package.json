@@ -11,6 +11,7 @@
     "consumer": "pnpm prepare:site && node scripts/consumer.mjs",
     "bundle": "pnpm consumer && pnpm build && node scripts/bundle.mjs",
     "prepare:site": "node scripts/build.mjs",
+    "check:content": "node scripts/content.mjs",
     "dev": "pnpm prepare:site && next dev apps/docs --webpack",
     "build": "pnpm prepare:site && next build apps/docs --webpack && pnpm build:storybook",
     "storybook": "pnpm prepare:site && storybook dev -p 6006 -c apps/storybook",

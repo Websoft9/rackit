@@ -654,11 +654,31 @@ main {
 .doc h2:where(:not(.w9-title)) {
   margin: 30px 0 16px;
 }
+.doc h3 {
+  margin: 22px 0 8px;
+}
 .doc :is(h2, h3)[id] {
   scroll-margin-top: calc(var(--bar) + 24px);
 }
 .doc p {
   margin: 14px 0;
+}
+.doc table {
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: var(--w9-text-sm);
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.doc :is(th, td) {
+  padding: var(--w9-space-md);
+  border-bottom: 1px solid var(--w9-color-line);
+  vertical-align: top;
+}
+.doc th {
+  background: var(--w9-color-wash);
 }
 .doc a:not(.w9-btn) {
   color: var(--blue);

@@ -285,31 +285,6 @@ function guideBlocks(page: string, zh: boolean) {
         />
       </>
     ),
-    VoiceTable: () => (
-      <>
-        <Table
-          label={t('Voice by context', '不同场景的语气')}
-          columns={zh ? ['场景', '避免', '建议'] : ['Context', 'Avoid', 'Use']}
-          rows={
-            zh
-              ? [
-                  ['官网 · 具体', '一键搞定一切', guidance.positioning.headline.zh],
-                  ['市场 · 直接', '立即体验', '浏览应用'],
-                  ['控制台 · 冷静', '糟糕！出错了！', '端口 443 已被占用。请选择其他端口。'],
-                ]
-              : [
-                  ['Website · specific', 'Do everything in one click', guidance.positioning.headline.en],
-                  ['Marketplace · direct', 'Get started now', 'Browse apps'],
-                  [
-                    'Console · calm',
-                    'Oops! Something went wrong!',
-                    'Port 443 is in use. Choose another port.',
-                  ],
-                ]
-          }
-        />
-      </>
-    ),
     ThemeComparison: () => (
       <>
         <div className="w9-grid">
