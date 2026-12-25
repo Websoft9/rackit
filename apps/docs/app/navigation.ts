@@ -38,7 +38,7 @@ function area(id: string) {
       order = index?.order ?? 1000
     }
     const group = groups.get(en) ?? { en, order, links: [] as string[] }
-    if (page === index && nested) group.links.unshift(page.key)
+    if (page === index && nested && (!page.group || page.title === en)) group.links.unshift(page.key)
     else group.links.push(page.key)
     groups.set(en, group)
   }

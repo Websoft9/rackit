@@ -10,8 +10,8 @@ export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
     return (
       <>
         <p>
-          <a href="/brand/introduction/">{t('Current product positioning', '当前产品定位')}</a> ·{' '}
-          {guidance.positioning.statement[locale]}
+          <a href="/brand/identity/introduction/">{t('Current product positioning', '当前产品定位')}</a>{' '}
+          · {guidance.positioning.statement[locale]}
         </p>
         <div className="mission">
           <span>{mission.label[locale]}</span>

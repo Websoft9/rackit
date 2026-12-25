@@ -12,21 +12,23 @@ async function revealNavLink(page: Page, key: string) {
     if (!(await area.getAttribute('aria-current'))) await area.click()
     await expect(area).toHaveAttribute('aria-current', 'true')
   }
-  const group = domain.groups.find((g) => g.links.includes(key))!
-  const button = page.locator('aside nav section > button').nth(domain.groups.indexOf(group))
-  if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+  if (domain !== resources) {
+    const group = domain.groups.find((g) => g.links.includes(key))!
+    const button = page.locator('aside nav section > button').nth(domain.groups.indexOf(group))
+    if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+  }
   return page.locator(`aside section a[href="${docUrl(key)}"]`)
 }
 test('design.philosophy, design.principles and design.directions: compare identical readings', async ({
   page,
 }) => {
-  await page.goto('/brand/philosophy/')
+  await page.goto('/brand/identity/philosophy/')
   await expect(page.locator('.industrial-hero')).toContainText('Industrial minimalism')
-  const next = page.locator('.guide a[href="/brand/principles/"]')
+  const next = page.locator('.guide a[href="/brand/identity/principles/"]')
   await next.focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('.industrial-principle')).toHaveCount(5)
-  await page.locator('.guide a[href="/brand/visual-directions/"]').click()
+  await page.locator('.guide a[href="/brand/identity/visual-directions/"]').click()
   const samples = page.locator('.industrial-readings')
   await expect(samples).toHaveCount(2)
   await expect(samples.first()).toContainText('Update to v2.4 failed')
@@ -78,7 +80,7 @@ test('brand.identity keeps the approved definition and the two domains', async (
   const expected = 'Websoft9 is a unified control panel for applications and infrastructure.'
   const { domains, headline } = guidance.positioning
   expect(Object.keys(domains).sort()).toEqual(['applications', 'infrastructure'])
-  await page.goto('/brand/introduction/')
+  await page.goto('/brand/identity/introduction/')
   await expect(page.locator('main .brand-stage strong')).toHaveText(expected)
   for (const domain of Object.values(domains))
     await expect(page.locator('main')).toContainText(domain.en)
@@ -87,7 +89,7 @@ test('brand.identity keeps the approved definition and the two domains', async (
   await expect(page.locator('main .w9-hero h1')).toHaveText(headline.en)
 })
 test('Brand navigation, assets and interaction examples', async ({ page }) => {
-  await page.goto('/brand/introduction/')
+  await page.goto('/brand/identity/introduction/')
   const group = page.getByRole('button', { name: 'Visual identity', exact: true })
   await expect(group).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('aside a[href="/brand/logo/"]')).toHaveCount(0)
@@ -304,7 +306,7 @@ test('alert.priority, confirm.destructive and table.row-action preserve focus', 
   await expect(trigger).toBeFocused()
 })
 test('brand.culture, brand.style and ui.context use the English guidance', async ({ page }) => {
-  await page.goto('/brand/culture/')
+  await page.goto('/brand/identity/culture/')
   for (const statement of guidance.culture.statements)
     await expect(page.locator('main')).toContainText(statement.en)
   await expect(page.locator('main a[href="' + guidance.culture.source + '"]')).toBeVisible()
@@ -414,8 +416,10 @@ test('all pages render and examples work', async ({ page }) => {
     visited.add(domain.url)
     await expect(page.locator('.doc > h1')).toHaveText(domain.en)
     for (const group of domain.groups) {
-      const button = page.locator('aside').getByRole('button', { name: group.en, exact: true })
-      if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+      if (domain !== resources) {
+        const button = page.locator('aside').getByRole('button', { name: group.en, exact: true })
+        if ((await button.getAttribute('aria-expanded')) === 'false') await button.click()
+      }
       for (const key of group.links) {
         const link = page.locator(`aside section a[href="${docUrl(key)}"]`)
         await link.click()

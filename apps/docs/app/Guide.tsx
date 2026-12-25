@@ -197,12 +197,14 @@ function guideBlocks(page: string, zh: boolean) {
         </a>
         <h2>{t('Brand resources', '品牌资源')}</h2>
         <div className="listing">
-          <a href="/brand/culture/">{t('Understand our values', '了解理念与价值观')}</a>
+          <a href="/brand/identity/culture/">{t('Understand our values', '了解理念与价值观')}</a>
           <a href="/brand/messaging/style/">{t('Check spelling and style', '核对写法与格式')}</a>
           <a href="/brand/messaging/voice/">{t('Write a headline', '撰写标题')}</a>
           <a href="/brand/logo/">{t('Download the logo', '下载标志')}</a>
-          <a href="/brand/visual-language/">{t('Choose colors and type', '选择色彩与字体')}</a>
-          <a href="/brand/imagery/">{t('Prepare imagery', '准备图像')}</a>
+          <a href="/brand/visual-identity/visual-language/">
+            {t('Choose colors and type', '选择色彩与字体')}
+          </a>
+          <a href="/brand/visual-identity/imagery/">{t('Prepare imagery', '准备图像')}</a>
         </div>
       </>
     ),

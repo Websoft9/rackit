@@ -26,6 +26,46 @@ test('ui.context: domain-specific foundations survive reload and history', async
   )
 })
 
+test('header Resources menu and single-row footer expose contribute links', async ({ page }) => {
+  await page.goto('/')
+  const areas = page.locator('header .domains')
+  const trigger = areas.getByRole('button', { name: 'Resources' })
+  await trigger.click()
+  const menu = page.getByRole('menu', { name: 'Resources' })
+  await expect(menu.getByRole('menuitem')).toHaveText([
+    'Reference pages',
+    'Registry',
+    'Agent skills',
+    'Product UI or Marketing UI?',
+    'Changelog',
+    'Storybook',
+  ])
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  await menu.getByRole('menuitem', { name: 'Registry' }).click()
+  await expect(page).toHaveURL(/\/resources\/registry\/$/)
+  await expect(trigger).toHaveAttribute('aria-current', 'true')
+  const sidebar = page.locator('aside')
+  await expect(sidebar.getByRole('button', { name: 'Overview' })).toHaveCount(0)
+  await expect(sidebar.locator('section a')).toHaveText([
+    'Reference pages',
+    'Registry',
+    'Agent skills',
+    'Product UI or Marketing UI?',
+    'Changelog',
+    'Storybook',
+  ])
+  const footer = page.locator('.site-footer')
+  await expect(footer.locator('.footer-nav')).toHaveCount(0)
+  await expect(footer.locator('.footer-contribute a')).toHaveText([
+    'Contributing',
+    'Report an issue',
+    'Consumer feedback',
+    'License',
+  ])
+})
+
 test('old article paths and home hashes redirect to canonical pages', async ({ page, request }) => {
   for (const [section, keys] of Object.entries(legacy)) {
     for (const key of keys) {
@@ -86,7 +126,7 @@ test('interaction.feedback: Markdown search, sticky headings and legacy links', 
   await page.keyboard.press('Control+k')
   await page.getByRole('textbox').fill('Picture a server rack')
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/brand\/philosophy\/$/)
+  await expect(page).toHaveURL(/\/brand\/identity\/philosophy\/$/)
   await expect(page.locator('.doc')).toContainText('Picture a server rack')
   await page.goto('/?translation=zh#introduction')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')

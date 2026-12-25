@@ -43,7 +43,7 @@ Only `title` is required. Use lowercase letters, digits and hyphens for path seg
 
 `pnpm dev` watches the content directory. Fumadocs Core and MDX compile articles and extract headings and searchable text. The path below `docs/` gives the public URL: `/product/foundations/reading-order/`. Link to a heading with `/product/foundations/reading-order/#keyboard-navigation`. An `index.mdx` supplies its folder's page, so moving `button.mdx` to `button/index.mdx` preserves its URL. Repeated filenames in different folders are fine. Duplicate URLs fail the build.
 
-The first subfolder groups related topics. An index sets the group title and `order`. Set `group` on a page to override the default grouping. Navigation order defaults to 1000. Optional `description` and `icon` fields provide page metadata and a sidebar icon. Preserve any `id` when moving a file: it connects rules, demos and legacy links independently of the URL. [Legacy paths](apps/docs/legacy.json) cover the old `/docs/` structure. Old home hashes such as `/#button` still open the canonical article in a browser.
+The first subfolder groups related topics. Put each page in the folder for its section and URL, and give every section an `index.mdx` whose `title` and `order` label the group. Use `group` only when a page must stay at another path, such as the permanent `/brand/logo/` download page that belongs to Visual identity in the sidebar. Navigation order defaults to 1000. Optional `description` and `icon` fields provide page metadata and a sidebar icon. Preserve any `id` when moving a file: it connects rules, demos and legacy links independently of the URL. [Legacy paths](apps/docs/legacy.json) cover the old `/docs/` structure. Old home hashes such as `/#button` still open the canonical article in a browser.
 
 Use `.mdx` for trusted React examples. See [Colors](docs/product/foundations/colors.mdx) for token data and [Button](docs/product/components/button.mdx) for preview, rules and usage. Keep interactive code in `apps/docs/app/` and shared decisions in `specs/design-rules.json`. `pnpm prepare:site` regenerates the ignored `apps/docs/.content/` modules shared by the site and Storybook. Never edit the generated modules.
 
@@ -96,14 +96,14 @@ Explore [Business patterns](http://localhost:4173/product/patterns/) for interac
 
 Start with the [object model](specs/object-model.md) when designing a product view. The [object catalog](specs/object-catalog.json) is included in the installation kit and available at `/object-catalog.json`. See [Objects](http://localhost:4173/product/objects/) for the searchable catalog, cross-view examples, hosting relationships, independent states and component gaps. In Storybook, open **Websoft9 → Library → Product Objects** and switch the page control.
 
-| Package | Purpose | Entry points |
-|---|---|---|
-| `@websoft9/brand` | Logos and symbols | `mark.svg`, `websoft9.svg` |
-| `@websoft9/tokens` | Framework-independent design tokens | `tokens.css`, `design.json` |
-| `@websoft9/styles` | Scoped component styles and Tailwind CSS v4 mappings | `theme.css`, `tailwind.css` |
-| `@websoft9/ui` | Button, Input, Select, Field, Textarea, Checkbox, Switch, Badge, Alert, Dialog, ConfirmDialog, Tabs and Table | React ESM and types |
-| `@websoft9/components` | Apps, deployments, resource usage, logs, networking, billing and chat | React ESM and types |
-| `@websoft9/blocks` | Header, Hero, FeatureGrid, Pricing, FAQ, CTA and Footer | React ESM and types |
+| Package                | Purpose                                                                                                       | Entry points                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `@websoft9/brand`      | Logos and symbols                                                                                             | `mark.svg`, `websoft9.svg`  |
+| `@websoft9/tokens`     | Framework-independent design tokens                                                                           | `tokens.css`, `design.json` |
+| `@websoft9/styles`     | Scoped component styles and Tailwind CSS v4 mappings                                                          | `theme.css`, `tailwind.css` |
+| `@websoft9/ui`         | Button, Input, Select, Field, Textarea, Checkbox, Switch, Badge, Alert, Dialog, ConfirmDialog, Tabs and Table | React ESM and types         |
+| `@websoft9/components` | Apps, deployments, resource usage, logs, networking, billing and chat                                         | React ESM and types         |
+| `@websoft9/blocks`     | Header, Hero, FeatureGrid, Pricing, FAQ, CTA and Footer                                                       | React ESM and types         |
 
 For local development, see the tarball references and overrides in `dist/consumer/package.json` or the `workspace:^` dependencies in `apps/docs/package.json`. After the npm release, install the basic controls with `pnpm add @websoft9/styles @websoft9/ui`.
 
@@ -112,7 +112,11 @@ import '@websoft9/styles/theme.css'
 import { Button } from '@websoft9/ui'
 
 export default function Home() {
-  return <main data-w9="product"><Button>Deploy app</Button></main>
+  return (
+    <main data-w9="product">
+      <Button>Deploy app</Button>
+    </main>
+  )
 }
 ```
 

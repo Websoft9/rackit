@@ -1,6 +1,6 @@
 # Websoft9 design system plan
 
-Read [Rackit’s design philosophy](principles.md#industrial-minimalism) at `/brand/philosophy/`. Apply `design.philosophy` and `design.principles` before styling a view. Compare the two unapproved studies at `/brand/visual-directions/` using `design.directions`.
+Read [Rackit’s design philosophy](principles.md#industrial-minimalism) at `/brand/identity/philosophy/`. Apply `design.philosophy` and `design.principles` before styling a view. Compare the two unapproved studies at `/brand/identity/visual-directions/` using `design.directions`.
 
 Start with [Websoft9 product positioning](brand.md#product-positioning). Applications and infrastructure are the two management domains. Use `positioning.statement` in [design-rules.json](design-rules.json) for introductions. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
 
@@ -27,16 +27,16 @@ Use [Continuous governance](governance.md) to review contributions, record consu
 
 ## Choose by task
 
-The site has three primary areas: Brand (`/brand/`), Marketing UI (`/marketing/`) and Product UI (`/product/`). Brand covers identity, messaging and visual assets. Each UI area explains its own installation and foundations. Link to shared controls at their canonical URL. [Navigation](../apps/docs/app/navigation.ts) follows the English documents under `docs/`. An `index.mdx` represents its directory. Keep page IDs stable for examples, rules and compatibility redirects.
+The documentation site shell is described in [site](site.md). The site has three primary areas: Brand (`/brand/`), Marketing UI (`/marketing/`) and Product UI (`/product/`). Brand covers identity, messaging and visual assets. Each UI area explains its own installation and foundations. Link to shared controls at their canonical URL. [Navigation](../apps/docs/app/navigation.ts) follows the English documents under `docs/`. An `index.mdx` represents its directory, and the first folder under each area forms its sidebar group. Use the frontmatter `group` field only when a page must keep a different URL, such as the permanent `/brand/logo/` page. Keep page IDs stable for examples, rules and compatibility redirects.
 
 Start at `/resources/ui-contexts/` to choose a UI. [Primer](https://primer.style/) informed this division. The same team can build both experiences with the existing packages.
 
-| | Marketing UI · `/marketing/` | Product UI · `/product/` |
-|---|---|---|
-| Outcome | Recognize, compare and choose | Complete work safely and recover from failure |
-| Composition | `marketing` · `@websoft9/blocks` with shared controls | `product` · `@websoft9/ui` and `@websoft9/components` |
-| Density and expression | Spacious sections, one primary destination, editorial imagery | Compact readings, predictable landmarks, precise units and states |
-| Change policy | Campaign composition may vary. Review claims, destinations, artwork rights and translation. | Keep control placement, keyboard paths and APIs stable. Test workflows and supply migration steps for breaking changes. |
+|                        | Marketing UI · `/marketing/`                                                                | Product UI · `/product/`                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Outcome                | Recognize, compare and choose                                                               | Complete work safely and recover from failure                                                                           |
+| Composition            | `marketing` · `@websoft9/blocks` with shared controls                                       | `product` · `@websoft9/ui` and `@websoft9/components`                                                                   |
+| Density and expression | Spacious sections, one primary destination, editorial imagery                               | Compact readings, predictable landmarks, precise units and states                                                       |
+| Change policy          | Campaign composition may vary. Review claims, destinations, artwork rights and translation. | Keep control placement, keyboard paths and APIs stable. Test workflows and supply migration steps for breaking changes. |
 
 `/brand/` is the identity and writing toolkit for both. `/product/foundations/` supplies shared tokens, interaction conventions and accessibility. `documentation` remains the reading context. In the marketplace, use Marketing UI to compare apps and Product UI for installed instances, billing and deployment. Place the boundary at the task transition. Use full paths for articles and reserve fragments for headings. Preserve legacy home hashes through browser redirects.
 
@@ -50,20 +50,20 @@ Check `tests/references.spec.ts` when changing the handoff. Verify `brand.compos
 
 These are documentation destinations. Add navigation when there is useful content. Keep existing URLs working as pages move.
 
-| Area | First question to answer |
-|---|---|
-| Overview | Where should a designer, developer or agent start? |
-| Brand | How do logos, imagery and voice identify Websoft9? |
-| Foundations | Which token, layout, density and motion apply here? |
-| Components | Which control, props and keyboard behavior fit this action? |
-| Patterns | How do validation, waiting, confirmation and recovery work across pages? |
-| Objects | Which identity, status and actions follow an app, server or deployment across views? |
-| Data visualization | How are units, trends, thresholds and absent readings conveyed? |
-| Templates | How do the six existing page examples compose these decisions? |
-| Content | How do English and Chinese labels, errors, dates and costs correspond? |
-| Accessibility | How can a reviewer verify each interaction with assistive technology? |
-| Resources | Where are tokens, assets, Storybook, registry items and agent rules? |
-| Contribute | Who reviews a change, and how do consumers migrate? |
+| Area               | First question to answer                                                             |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| Overview           | Where should a designer, developer or agent start?                                   |
+| Brand              | How do logos, imagery and voice identify Websoft9?                                   |
+| Foundations        | Which token, layout, density and motion apply here?                                  |
+| Components         | Which control, props and keyboard behavior fit this action?                          |
+| Patterns           | How do validation, waiting, confirmation and recovery work across pages?             |
+| Objects            | Which identity, status and actions follow an app, server or deployment across views? |
+| Data visualization | How are units, trends, thresholds and absent readings conveyed?                      |
+| Templates          | How do the six existing page examples compose these decisions?                       |
+| Content            | How do English and Chinese labels, errors, dates and costs correspond?               |
+| Accessibility      | How can a reviewer verify each interaction with assistive technology?                |
+| Resources          | Where are tokens, assets, Storybook, registry items and agent rules?                 |
+| Contribute         | Who reviews a change, and how do consumers migrate?                                  |
 
 ## One decision, two audiences
 
@@ -80,24 +80,24 @@ Example: ask a person and an agent to display a server with missing CPU data bes
 
 ## Delivery and acceptance
 
-| Stage | Scope | Evidence required to finish |
-|---|---|---|
-| 1. Shared guidance | Pilot Button, DeploymentStatus and ResourceUsage. | The three English pages and agent download agree; a reviewer and an agent independently apply the CPU example above. |
-| 2. Visual language and content | Document layout, interaction states, typography, brand and cloud terminology. | Review the same app identity and status in marketplace and console examples at 375 and 1440 px, both themes and languages. |
-| 3. Controls | Start with field errors, alert messages, confirmation and table actions. Assess Checkbox, Textarea, Menu and Pagination against real usage. | Document two consumer cases before extracting a shared control. Include API, states, keyboard checks, Storybook, registry and consumer tests. |
-| 4. Workflows | Define Application, Server and Deployment. Separate reusable interaction patterns from page templates. | Walk through deployment, missing metrics, failure and recovery with sample data. Verify preserved input, redacted logs, timestamps and focus. |
-| 5. Maintenance | Assign reviewers, map design assets to shipped versions and document changes. | Trace one change through design review, rules, examples, tests and release notes. Include migration steps for breaking changes. |
+| Stage                          | Scope                                                                                                                                       | Evidence required to finish                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Shared guidance             | Pilot Button, DeploymentStatus and ResourceUsage.                                                                                           | The three English pages and agent download agree; a reviewer and an agent independently apply the CPU example above.                          |
+| 2. Visual language and content | Document layout, interaction states, typography, brand and cloud terminology.                                                               | Review the same app identity and status in marketplace and console examples at 375 and 1440 px, both themes and languages.                    |
+| 3. Controls                    | Start with field errors, alert messages, confirmation and table actions. Assess Checkbox, Textarea, Menu and Pagination against real usage. | Document two consumer cases before extracting a shared control. Include API, states, keyboard checks, Storybook, registry and consumer tests. |
+| 4. Workflows                   | Define Application, Server and Deployment. Separate reusable interaction patterns from page templates.                                      | Walk through deployment, missing metrics, failure and recovery with sample data. Verify preserved input, redacted logs, timestamps and focus. |
+| 5. Maintenance                 | Assign reviewers, map design assets to shipped versions and document changes.                                                               | Trace one change through design review, rules, examples, tests and release notes. Include migration steps for breaking changes.               |
 
 ### Stage 3 use cases
 
-| Control | Examples in the catalog | Acceptance |
-|---|---|---|
-| Field | Server name and deployment notes | Visible label, attached hint and error, focus on the first invalid input |
-| Textarea | Deployment and backup notes | Multiline input, length limits and native keyboard behavior |
-| Checkbox | Backup before deployment and export scope | Label and Space toggle a pending choice |
-| Alert | Configuration checks and deployment failures | Polite progress, urgent errors, retained focus |
-| ConfirmDialog | Backup deletion and application row removal | Cancel by default, Escape returns focus, explicit confirmation affects one target |
-| Table | Application and server lists | Resource-specific action names and a predictable focus destination after removal |
+| Control       | Examples in the catalog                      | Acceptance                                                                        |
+| ------------- | -------------------------------------------- | --------------------------------------------------------------------------------- |
+| Field         | Server name and deployment notes             | Visible label, attached hint and error, focus on the first invalid input          |
+| Textarea      | Deployment and backup notes                  | Multiline input, length limits and native keyboard behavior                       |
+| Checkbox      | Backup before deployment and export scope    | Label and Space toggle a pending choice                                           |
+| Alert         | Configuration checks and deployment failures | Polite progress, urgent errors, retained focus                                    |
+| ConfirmDialog | Backup deletion and application row removal  | Cancel by default, Escape returns focus, explicit confirmation affects one target |
+| Table         | Application and server lists                 | Resource-specific action names and a predictable focus destination after removal  |
 
 These examples use local data. Confirm production adoption with consumers. Keep direct actions for short lists. Revisit Menu when multiple secondary actions compete for space, and Pagination when applications and invoices have real page boundaries, counts and loading behavior.
 

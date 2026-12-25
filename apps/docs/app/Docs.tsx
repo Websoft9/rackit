@@ -1,6 +1,6 @@
 'use client'
 import { memo, useEffect, useRef, useState } from 'react'
-import { Dialog } from 'radix-ui'
+import { Dialog, DropdownMenu as Drop } from 'radix-ui'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -161,18 +161,68 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
     matches.push(...pages.filter((p) => !matches.includes(p) && p.search.toLowerCase().includes(term)))
   const children =
     pageSource && pages.filter((p) => p.url !== pageSource.url && p.url.startsWith(pageSource.url))
+  const areaLinks = domains.map((d) => (
+    <a
+      key={d.id}
+      href={d.url}
+      aria-current={!home && domain === d ? 'true' : undefined}
+      onClick={() => toggle(false)}
+    >
+      {d.en}
+    </a>
+  ))
+  const resourcePages = resources.groups.flatMap((g) => g.links).map((key) => byKey.get(key)!)
+  const headerLinks = (
+    <nav className="domains" aria-label="Design areas">
+      {areaLinks}
+      <Drop.Root>
+        <Drop.Trigger asChild>
+          <button
+            type="button"
+            className="resources-trigger"
+            aria-current={!home && domain === resources ? 'true' : undefined}
+          >
+            Resources
+            <ChevronDown size={14} aria-hidden />
+          </button>
+        </Drop.Trigger>
+        <Drop.Portal>
+          <Drop.Content
+            className="resources-menu"
+            align="start"
+            sideOffset={0}
+            collisionPadding={12}
+            aria-label="Resources"
+          >
+            {resourcePages.map(({ key, url, icon: Icon, title }) => (
+              <Drop.Item asChild key={key}>
+                <a href={url}>
+                  <Icon aria-hidden />
+                  {title}
+                </a>
+              </Drop.Item>
+            ))}
+            <Drop.Item asChild>
+              <a href={storybook}>
+                <BookOpen aria-hidden />
+                Storybook
+              </a>
+            </Drop.Item>
+          </Drop.Content>
+        </Drop.Portal>
+      </Drop.Root>
+    </nav>
+  )
   const domainLinks = (
     <nav className="domains" aria-label="Design areas">
-      {domains.map((d) => (
-        <a
-          key={d.id}
-          href={d.url}
-          aria-current={!home && domain === d ? 'true' : undefined}
-          onClick={() => toggle(false)}
-        >
-          {d.en}
-        </a>
-      ))}
+      {areaLinks}
+      <a
+        href={resources.url}
+        aria-current={!home && domain === resources ? 'true' : undefined}
+        onClick={() => toggle(false)}
+      >
+        Resources
+      </a>
     </nav>
   )
   return (
@@ -191,7 +241,7 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
           <img src="/mark.svg" alt="" width="32" height="35" />
           Rackit
         </a>
-        {domainLinks}
+        {headerLinks}
         <Dialog.Root
           open={search}
           onOpenChange={(v) => {
@@ -263,39 +313,60 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
             <a className="area-title" href={domain.url} onClick={() => toggle(false)}>
               {domain.en}
             </a>
-            {domain.groups.map(({ en, links }) => {
-              const closed = !expanded.includes(en)
-              return (
-                <section key={en}>
-                  <button
-                    aria-expanded={!closed}
-                    onClick={() => expand(closed ? [...expanded, en] : expanded.filter((k) => k !== en))}
+            {domain === resources ? (
+              <section>
+                {resourcePages.map(({ key: slug, title, url, icon: Icon }) => (
+                  <Link
+                    prefetch={false}
+                    key={slug}
+                    href={url}
+                    onClick={() => toggle(false)}
+                    aria-current={slug === id ? 'page' : undefined}
                   >
-                    {en}
-                    {closed ? <ChevronRight /> : <ChevronDown />}
-                  </button>
-                  {!closed && (
-                    <>
-                      {links.map((slug) => {
-                        const { title, url, icon: Icon } = byKey.get(slug)!
-                        return (
-                          <Link
-                            prefetch={false}
-                            key={slug}
-                            href={url}
-                            onClick={() => toggle(false)}
-                            aria-current={slug === id ? 'page' : undefined}
-                          >
-                            <Icon />
-                            {title === en ? 'Overview' : title}
-                          </Link>
-                        )
-                      })}
-                    </>
-                  )}
-                </section>
-              )
-            })}
+                    <Icon />
+                    {title}
+                  </Link>
+                ))}
+                <a href={storybook}>
+                  <BookOpen />
+                  Storybook
+                </a>
+              </section>
+            ) : (
+              domain.groups.map(({ en, links }) => {
+                const closed = !expanded.includes(en)
+                return (
+                  <section key={en}>
+                    <button
+                      aria-expanded={!closed}
+                      onClick={() => expand(closed ? [...expanded, en] : expanded.filter((k) => k !== en))}
+                    >
+                      {en}
+                      {closed ? <ChevronRight /> : <ChevronDown />}
+                    </button>
+                    {!closed && (
+                      <>
+                        {links.map((slug) => {
+                          const { title, url, icon: Icon } = byKey.get(slug)!
+                          return (
+                            <Link
+                              prefetch={false}
+                              key={slug}
+                              href={url}
+                              onClick={() => toggle(false)}
+                              aria-current={slug === id ? 'page' : undefined}
+                            >
+                              <Icon />
+                              {title === en ? 'Overview' : title}
+                            </Link>
+                          )
+                        })}
+                      </>
+                    )}
+                  </section>
+                )
+              })
+            )}
           </nav>
         )}
       </aside>
@@ -454,45 +525,6 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
           )}
         </div>
         <footer className="site-footer">
-          <div className="footer-inner">
-            <div className="footer-brand">
-              <a href="/" className="brand">
-                <img src="/mark.svg" alt="" width="28" height="31" />
-                Rackit
-              </a>
-              <p>Foundations, components and patterns for Websoft9 products and brand experiences.</p>
-            </div>
-            <nav className="footer-nav" aria-label="Footer">
-              <div>
-                <h2>Documentation</h2>
-                <a href="/product/installation/">Installation</a>
-                <a href="/product/foundations/tokens/">Design tokens</a>
-                <a href="/resources/reference-pages/">Reference pages</a>
-                <a href="/product/patterns/">Business patterns</a>
-              </div>
-              <div>
-                <h2>Resources</h2>
-                <a href={storybook}>Storybook</a>
-                <a href="/resources/registry/">Registry</a>
-                <a href="/resources/skills/">Agent skills</a>
-                <a href="/resources/changelog/">Changelog</a>
-              </div>
-              <div>
-                <h2>Project</h2>
-                <a
-                  href={
-                    pageSource
-                      ? `https://github.com/Websoft9/rackit/blob/main/docs/${pageSource.path}`
-                      : 'https://github.com/Websoft9/rackit/tree/main/docs'
-                  }
-                >
-                  Page source
-                </a>
-                <a href="https://github.com/Websoft9/rackit/issues">Contribute</a>
-                <a href="https://github.com/Websoft9/rackit/blob/main/LICENSE">License</a>
-              </div>
-            </nav>
-          </div>
           <div className="footer-meta">
             <span>
               © 2026 Rackit powered by{' '}
@@ -501,7 +533,16 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
               </a>
               .
             </span>
-            <a href="https://github.com/Websoft9/rackit">GitHub</a>
+            <nav className="footer-contribute" aria-label="Contribute">
+              <a href="https://github.com/Websoft9/rackit/blob/main/specs/governance.md">
+                Contributing
+              </a>
+              <a href="https://github.com/Websoft9/rackit/issues/new/choose">Report an issue</a>
+              <a href="https://github.com/Websoft9/rackit/issues/new?template=consumer-feedback.md">
+                Consumer feedback
+              </a>
+              <a href="https://github.com/Websoft9/rackit/blob/main/LICENSE">License</a>
+            </nav>
           </div>
         </footer>
       </main>
