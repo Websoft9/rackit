@@ -2,8 +2,10 @@ import { ArrowRight, Boxes, Server, Activity, CircleCheck } from 'lucide-react'
 import { Button } from '@websoft9/ui'
 import { Header, Hero, FeatureGrid, Pricing, FAQ, CTA, Footer } from '@websoft9/blocks'
 import { Stack } from '../Art'
-import { positioning } from '../../../../specs/design-rules.json'
+import shared from '../../.content/shared.json'
 import { AppIcon, names, Status, templates, Wordmark, type PageProps } from './Shared'
+
+const { positioning } = shared
 
 export function Landing({ t }: PageProps) {
   const consoleUrl = '/applications/'

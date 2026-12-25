@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { registryItems } from './registry.mjs'
 import palette from '../packages/tokens/palette.json' with { type: 'json' }
@@ -85,10 +85,12 @@ write(
 )
 const pub = 'apps/docs/public'
 mkdirSync(pub + '/r', { recursive: true })
+// The old download may still exist in checkouts built before the Markdown migration.
+rmSync(`${pub}/design-rules.json`, { force: true })
 // Keep Storybook iframe.html query parameters intact in the local static server.
 copyFileSync('scripts/serve.json', `${pub}/serve.json`)
 const catalogs = {}
-for (const name of ['design-rules', 'component-catalog', 'object-catalog', 'pattern-catalog']) {
+for (const name of ['component-catalog', 'object-catalog', 'pattern-catalog']) {
   const file = `${name}.json`
   copyFileSync(`specs/${file}`, `${pub}/${file}`)
   catalogs[name] = { file, version: JSON.parse(read(`${pub}/${file}`)).version }

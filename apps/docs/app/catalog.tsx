@@ -63,13 +63,15 @@ import type { ReactNode } from 'react'
 import palette from '@websoft9/tokens/palette.json'
 import base from '@websoft9/tokens/base.json'
 import registryNames from '../public/items.json'
-import guidance from '../../../specs/design-rules.json'
+import shared from '../.content/shared.json'
 import { CpuReadings } from './CpuReadings'
 import { Article, Guide, AppIdentity } from './Guide'
 import { MarkdownHeaderCell, MarkdownTable } from './MarkdownTable'
 import { AppActions, BackupAction, Feedback, ServerForm } from './ProductExamples'
 import entries from '../.content/pages.json'
 import type { LucideIcon } from 'lucide-react'
+
+const { positioning } = shared
 const icons: Record<string, LucideIcon> = {
   Accessibility,
   Activity,
@@ -288,7 +290,7 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
           <a href="/product/templates/marketplace/">{zh ? '应用' : 'Apps'}</a>
         </Header>
         <Hero
-          title={guidance.positioning.headline[zh ? 'zh' : 'en']}
+          title={positioning.headline[zh ? 'zh' : 'en']}
           description={
             zh
               ? '查看每台服务器上的应用及其资源用量。'
@@ -337,7 +339,7 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
         <Footer>© Websoft9</Footer>
       </div>
     ),
-    `<Hero title="${guidance.positioning.headline.en}" description="See which apps run on each server and how much capacity they use." />`,
+    `<Hero title="${positioning.headline.en}" description="See which apps run on each server and how much capacity they use." />`,
   ],
   documentation: [
     <article data-w9="documentation">
@@ -375,8 +377,8 @@ function RegistryCommand() {
   return <Code>{`npx shadcn@latest add ${origin}/r/app-card.json`}</Code>
 }
 export function Content({ id, dark }: { id: string; dark: boolean }) {
-  const guide = guidance.guides.find((item) => item.page === id)
-  if (guide) return <Guide guide={guide} zh={false} />
+  if (!Object.hasOwn(examples, id) && entries.some((page) => page.key === id && page.ruleIds.length))
+    return <Guide page={id} zh={false} />
   const packageName = [
     'button',
     'input',
@@ -432,29 +434,6 @@ export function Content({ id, dark }: { id: string; dark: boolean }) {
         </>
       )
     },
-    ComponentRules: () => (
-      <>
-        {' '}
-        {guidance.rules
-          .filter((rule) => rule.component === id)
-          .map((rule) => (
-            <section key={rule.id}>
-              <h2>{rule.when}</h2>
-              <p>{rule.action}</p>
-              {'api' in rule && (
-                <p>
-                  <strong>API: </strong>
-                  <code>{rule.api}</code>
-                </p>
-              )}
-              <p>
-                <strong>Check: </strong>
-                {rule.check}
-              </p>
-            </section>
-          ))}
-      </>
-    ),
     Usage: () => {
       const [, code] = examples[id]
       const names = [...new Set([...code.matchAll(/<([A-Z]\w+)/g)].map((m) => m[1]))]

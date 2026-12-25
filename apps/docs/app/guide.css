@@ -181,11 +181,6 @@
   max-width: 100%;
   height: auto;
 }
-.guide-check {
-  padding: var(--w9-space-md);
-  background: var(--w9-color-wash);
-  border-inline-start: 3px solid var(--w9-color-primary);
-}
 .type-sample {
   border-bottom: 1px solid var(--w9-color-line);
   padding-top: var(--w9-space-sm);

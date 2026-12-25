@@ -3,10 +3,18 @@ id: textarea
 title: "Textarea"
 order: 30
 icon: AlignLeft
+ruleIds:
+  - form.multiline
 ---
 
 <LivePreview />
 
-<ComponentRules />
+## Collecting multiline notes
+
+Use a labeled Textarea for notes and Input for a single identifier. State limits before entry. Use disabled for unavailable input and readOnly for selectable text.
+
+**API:** `Textarea(rows = 4, maxLength?, value?, onChange?, …nativeProps)`
+
+**Check:** Enter inserts a new line. Tab moves to the next control. Verify the length limit with pasted text.
 
 <Usage />

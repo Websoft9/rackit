@@ -3,10 +3,18 @@ id: alert
 title: "Alert"
 order: 50
 icon: Bell
+ruleIds:
+  - alert.priority
 ---
 
 <LivePreview />
 
-<ComponentRules />
+## Reporting an operation result
+
+Use info, success or warning for polite status updates. Reserve danger for urgent errors. State the resource and recovery step. Keep field-specific validation in Field.
+
+**API:** `Alert(title, tone?: info | success | warning | danger, children?)`
+
+**Check:** Trigger failure. The status becomes an alert and keyboard focus stays on the triggering action.
 
 <Usage />

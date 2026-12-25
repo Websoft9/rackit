@@ -3,7 +3,7 @@ name: websoft9-dashboard
 description: Build Websoft9 cloud dashboards, marketplace cards and operational views.
 ---
 
-Read `specs/pattern-catalog.json` or `/pattern-catalog.json` from the matching release. For version 1 match a task by ID to the `pattern.*` guide page, resolve object IDs and control names, verify the recovery path and report checks by ID. Keep diagnostic playback read-only.
+Read `specs/pattern-catalog.json` or `/pattern-catalog.json` from the matching release. For version 1 match the task ID to the `id` of a guide under `docs/product/patterns/`, or choose that guide on `/product/patterns/`. Resolve object IDs and control names, verify the recovery path and report the guide and check. Keep diagnostic playback read-only.
 
 Apply `i18n.layout` and `product.localization`. Keep identifiers stable, translate full messages and accessible names, and verify plural forms, time zones, currencies and recovery in the consumer's locales.
 

@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Button, Select } from '@websoft9/ui'
 import { DeploymentStatus } from '@websoft9/components'
-import { positioning, terms } from '../../../specs/design-rules.json'
+import shared from '../.content/shared.json'
+
+const { positioning, terms } = shared
 
 const labels = [
   ['en', 'Deploy'],

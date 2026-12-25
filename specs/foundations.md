@@ -54,4 +54,4 @@ Dimensions above are in CSS pixels at a 16 px root; leading is unitless. Keep `r
 
 Existing token names remain available. CSS-only consumers now get density variables from `tokens.css` wherever `data-w9` is present. Replace fixed control heights with `min-height: var(--w9-size-control)`. Check custom overrides on the nearest wrapper, particularly when nesting a product form inside a campaign. Keep default button semantics and keyboard behavior in both contexts.
 
-Review `/product/foundations/layout/`, `/product/foundations/interaction/` and `/product/foundations/typography/` with the matching [guide checks](design-rules.json): `layout.density`, `interaction.feedback` and `type.hierarchy`. The Shared Foundations story and the layout guide use the same comparison. Verify both themes and languages.
+Review `/product/foundations/layout/`, `/product/foundations/interaction/` and `/product/foundations/typography/` with the checks on those pages: `layout.density`, `interaction.feedback` and `type.hierarchy`. The Shared Foundations story and the layout guide use the same comparison. Verify both themes and languages.

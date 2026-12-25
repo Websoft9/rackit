@@ -74,6 +74,7 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
     else sidebar.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' })
   }, [domain, id, menu])
   useEffect(() => {
+    document.documentElement.lang = 'en'
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }, [dark])
   useEffect(() => {

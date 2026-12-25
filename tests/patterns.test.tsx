@@ -7,14 +7,14 @@ import { ObjectIdentity, StatusIndicator } from '../packages/components/index'
 import patterns from '../specs/pattern-catalog.json'
 import catalog from '../specs/component-catalog.json'
 import objects from '../specs/object-catalog.json'
-import rules from '../specs/design-rules.json'
+import documents from '../apps/docs/.content/pages.json'
 
 test('every pattern resolves object types, controls, decision IDs and registry sources', () => {
   assert.deepEqual(JSON.parse(readFileSync('apps/docs/public/pattern-catalog.json', 'utf8')), patterns)
   assert.equal(new Set(patterns.patterns.map((p) => p.id)).size, 9)
   for (const p of patterns.patterns) {
     assert.ok(
-      rules.guides.some((g) => g.id.startsWith('pattern.') && g.page === p.id),
+      documents.some((entry) => entry.key === p.id && entry.ruleIds.some((id) => id.startsWith('pattern.'))),
       p.id,
     )
     assert.ok(p.steps.length && p.recovery && p.en && p.zh)

@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { Alert, Button, Checkbox, Field, Textarea } from '../packages/ui/index'
 import { ResourceUsage, DeploymentStatus, LogViewer } from '../packages/components/index'
 import palette from '../packages/tokens/palette.json'
-import guidance from '../specs/design-rules.json'
+import documents from '../apps/docs/.content/pages.json'
 import catalog from '../specs/component-catalog.json'
 import design from '../packages/tokens/design.json'
 import base from '../packages/tokens/base.json'
@@ -13,7 +13,7 @@ import base from '../packages/tokens/base.json'
 test('context tokens resolve from shared defaults and agree with CSS and Tailwind', () => {
   const css = readFileSync('packages/tokens/tokens.css', 'utf8')
   const utilities = readFileSync('packages/styles/tailwind.css', 'utf8')
-  assert.deepEqual(Object.keys(design.context).sort(), Object.keys(guidance.contexts).sort())
+  assert.deepEqual(Object.keys(design.context).sort(), Object.keys(base.context).sort())
   for (const name of Object.keys(design.context) as (keyof typeof design.context)[]) {
     const mode = design.context[name]
     const block = css.split(`[data-w9="${name}"] {`)[1].split('}')[0]
@@ -77,28 +77,10 @@ test('component catalog covers registry exports and keeps candidates separate', 
   })
   assert.deepEqual(expected.sort(), read('items.json').sort())
 })
-test('English design rules are unique and distributed with the registry', () => {
-  const read = (name: string) => readFileSync('apps/docs/public/' + name, 'utf8')
-  assert.deepEqual(JSON.parse(read('design-rules.json')), guidance)
-  assert.equal(guidance.version, 2)
-  assert.equal(guidance.sourceLocale, 'en')
-  const components = new Set<string>(JSON.parse(read('items.json')))
-  const ids = new Set<string>()
-  assert.ok(guidance.rules.length)
-  for (const rule of [...guidance.rules, ...guidance.guides]) {
-    if ('component' in rule) assert.ok(components.has(rule.component), rule.component)
-    else assert.ok(rule.page.trim())
-    assert.ok(rule.id.trim() && !ids.has(rule.id), rule.id)
-    ids.add(rule.id)
-    for (const field of [rule.when, rule.action, rule.check]) {
-      assert.ok(field.trim() && !/\p{Script=Han}/u.test(field), rule.id)
-    }
-  }
-})
-test('context checks resolve to guides', () => {
-  const ids = new Set(guidance.guides.map((guide) => guide.id))
-  for (const context of Object.values(guidance.contexts))
-    for (const id of context.review) assert.ok(ids.has(id), id)
+test('component guidance is indexed from its documentation', () => {
+  const field = documents.find((entry) => entry.ruleIds.some((id) => id === 'field.validation'))
+  assert.equal(field?.url, '/product/components/field/')
+  assert.match(field.search, /focus the first invalid control/)
 })
 test('field associations, native options and alert urgency', () => {
   const html = renderToStaticMarkup(
@@ -194,7 +176,6 @@ test('governance.release: manifest versions and paths match the distributed asse
   )
   assert.deepEqual(Object.keys(manifest.catalogs).sort(), [
     'component-catalog',
-    'design-rules',
     'object-catalog',
     'pattern-catalog',
   ])

@@ -3,10 +3,18 @@ id: table
 title: "Table"
 order: 110
 icon: Table2
+ruleIds:
+  - table.row-action
 ---
 
 <LivePreview />
 
-<ComponentRules />
+## Adding actions to a table
+
+Put row actions in a labeled column. Include the resource name in each button’s accessible name. Move focus to the next available action when a row disappears.
+
+**API:** `Table(label, columns: string[], rows: ReactNode[][])`
+
+**Check:** Tab through actions, confirm deletion and verify the next control receives focus. Reset the sample to restore the rows.
 
 <Usage />

@@ -3,10 +3,50 @@ id: terminology
 title: "Cloud terminology"
 order: 10
 icon: Languages
+ruleIds:
+  - content.terms
+shared:
+  terms:
+    Control panel: 控制面板
+    Applications: 应用
+    Infrastructure: 基础设施
+    Self-hosted application: 自托管应用
+    SaaS application: SaaS 应用
+    AI application: AI 应用
+    Container: 容器
+    Storage: 存储
+    Network: 网络
+    Cloud resource: 云资源
+    Connector: 连接器
+    Deploy: 部署
+    Instance: 实例
+    Credential: 凭据
+    Workspace: 工作空间
+    Restart: 重启
+    Delete: 删除
+    App: 应用
+    Server: 服务器
+    Region: 区域
+    Deployment: 部署
+    Backup: 备份
+    Running: 运行中
+    Stopped: 已停止
+    Deploying: 部署中
+    Failed: 失败
+    Warning: 警告
+    Pending: 等待中
+    Updating: 更新中
+    Unknown: 未知
 ---
 
 [Marketplace →](/product/templates/marketplace/) [Dashboard →](/product/templates/dashboard/)
 
 <Terms />
 
-Keep API identifiers in code. Display Unknown as text outside the status badge when no supported state matches.
+## Naming an app or reporting its status
+
+Use **Deploy** to create a workload, **Connect** to link an existing account or endpoint, and **Manage** to inspect or change an existing object. Distinguish an application instance from a service instance it depends on.
+
+Keep product names, versions and identifiers unchanged, and format API identifiers as code. Translate the visible status with the glossary. Map provider states in the consumer. If no supported state matches, show **Unknown** as text outside the status badge.
+
+**Check:** Compare the same deployment in the marketplace and console. Its name, version and state should agree in both languages.

@@ -1,7 +1,7 @@
 import { docUrl } from '../apps/docs/app/navigation'
 import { test, expect } from '@playwright/test'
 import model from '../specs/object-catalog.json' with { type: 'json' }
-import rules from '../specs/design-rules.json' with { type: 'json' }
+import documents from '../apps/docs/.content/pages.json' with { type: 'json' }
 
 test('object.identity: filter, recover, follow a reverse edge and verify download', async ({ page }) => {
   await page.goto('/product/objects/catalog/')
@@ -88,7 +88,7 @@ test('object.state: the console retains the unsuccessful update when runtime cha
 test('object.reuse: stories and responsive examples', async ({ page }) => {
   await page.goto('/storybook/iframe.html?id=websoft9-library--product-objects&viewMode=story')
   await expect(page.locator('.obj-browser')).toBeVisible({ timeout: 15000 })
-  const pages = rules.guides.filter((g) => model.rules.includes(g.id))
+  const pages = documents.filter((entry) => entry.ruleIds.some((id) => model.rules.includes(id)))
   const markers: Record<string, string> = {
     'object-catalog': '.obj-browser',
     'object-views': 'article.w9-panel',
@@ -99,7 +99,7 @@ test('object.reuse: stories and responsive examples', async ({ page }) => {
   for (const width of [1440, 375, 320]) {
     await page.setViewportSize({ width, height: 900 })
     for (const theme of ['light', 'dark']) {
-      for (const { page: slug } of pages) {
+      for (const { key: slug } of pages) {
         await page.goto(docUrl(slug))
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
         await expect(page.locator('html')).toHaveAttribute('lang', 'en')

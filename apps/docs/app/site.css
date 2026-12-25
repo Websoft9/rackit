@@ -678,6 +678,10 @@ main {
 .doc-table-scroll table {
   margin: 0;
 }
+.doc-table-scroll a:not(.w9-btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .doc :is(th, td) {
   padding: var(--w9-space-md);
   border-bottom: 1px solid var(--w9-color-line);

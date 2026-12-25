@@ -1,6 +1,8 @@
 import { Reference } from '../references/Reference'
 
-import { positioning } from '../../../../specs/design-rules.json'
+import shared from '../../.content/shared.json'
+
+const { positioning } = shared
 
 export const metadata = {
   title: `${positioning.headline.en} · Websoft9 demo`,

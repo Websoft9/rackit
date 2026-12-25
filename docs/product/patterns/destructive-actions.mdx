@@ -3,6 +3,14 @@ id: destructive-actions
 title: "Destructive actions"
 order: 80
 icon: Workflow
+ruleIds:
+  - pattern.destructive
 ---
 
 <Pattern />
+
+## Removing a resource
+
+Name the target, scope and irreversible consequences. Keep unrelated dependencies intact. Default focus to Cancel and move focus predictably after deletion.
+
+**Check:** Escape leaves the target intact. Confirmation removes only the named resource.

@@ -3,10 +3,16 @@ id: resource-usage
 title: "Resource usage"
 order: 140
 icon: Server
+ruleIds:
+  - resource.missing-reading
 ---
 
 <LivePreview />
 
-<ComponentRules />
+## A resource reading is missing
+
+Show the resource name and “Unknown” in place of the meter. Reserve 0% for a measured zero.
+
+**Check:** Compare a missing CPU reading with a measured 0%. Can you distinguish them with a screen reader?
 
 <Usage />

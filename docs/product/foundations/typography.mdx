@@ -3,6 +3,8 @@ id: typography
 title: "Typography"
 order: 10
 icon: Type
+ruleIds:
+  - type.hierarchy
 ---
 
 <TypeScale />
@@ -10,3 +12,9 @@ icon: Type
 Body line height: 1.6 for product and marketing, 1.72 for documentation.
 
 `font: var(--w9-text-body)/var(--w9-leading-body) var(--w9-font-sans);`
+
+## Setting a reading hierarchy
+
+Use display for a short campaign headline, title for sections, body for instructions and sm for dense readings. Use regular weight for prose, semibold for actions and monospace for commands and logs.
+
+**Check:** Check heading order independently of size. Allow Chinese headings to wrap with normal letter spacing at 200% zoom.

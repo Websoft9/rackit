@@ -1,8 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import guidance from '../specs/design-rules.json' with { type: 'json' }
-import { domains, domainFor, resources, docUrl, legacyUrl } from '../apps/docs/app/navigation'
+import shared from '../apps/docs/.content/shared.json' with { type: 'json' }
+import { domains, domainFor, resources, docUrl } from '../apps/docs/app/navigation'
 import entries from '../apps/docs/.content/pages.json' with { type: 'json' }
+
+const { culture, positioning } = shared
 async function revealNavLink(page: Page, key: string) {
   const domain = domainFor(key)
   const area = page.locator(`header .domains a[href="${domain.url}"]`)
@@ -42,17 +44,21 @@ test('design.philosophy, design.principles and design.directions: compare identi
     else expect(b).toBeGreaterThan(a)
   }
 })
-test('guidance matches the English agent download', async ({ page }) => {
+test('brand.voice: agents and readers can open the same guidance', async ({ page }) => {
   await page.goto('/resources/skills/')
-  const link = page.locator('main a[href="/design-rules.json"]')
-  await expect(link).toBeVisible()
-  expect(await (await page.request.get('/design-rules.json')).json()).toEqual(guidance)
-  for (const rule of [...guidance.rules, ...guidance.guides]) {
-    const key = 'component' in rule ? rule.component : rule.page
-    await (await revealNavLink(page, key)).click()
-    for (const field of [rule.when, rule.action, rule.check])
-      await expect(page.locator('main')).toContainText(field)
-  }
+  const response = await page.request.get('/websoft9-design.md')
+  expect(response.ok()).toBe(true)
+  const voice = docUrl('brand-voice')
+  expect(await response.text()).toContain(voice)
+  await page.goto(voice)
+  await expect(page.getByRole('heading', { name: 'Check a draft' })).toBeVisible()
+  await expect(page.locator('main table')).toHaveCount(2)
+  await expect(page.getByRole('heading', { name: 'Writing or reviewing Websoft9 copy in any channel' })).toHaveCount(0)
+  expect((await page.request.get('/design-rules.json')).status()).toBe(404)
+
+  await page.setViewportSize({ width: 390, height: 900 })
+  const { violations } = await new AxeBuilder({ page }).include('main').withRules(['scrollable-region-focusable']).analyze()
+  expect(violations).toEqual([])
 })
 test('governance.release: Changelog links to the build manifest', async ({ page }) => {
   await page.goto('/resources/changelog/')
@@ -74,11 +80,11 @@ test('governance.release: Changelog links to the build manifest', async ({ page 
   expect(response.ok()).toBe(true)
   const manifest = await response.json()
   expect(manifest.version).toBe(1)
-  expect(manifest.catalogs['design-rules'].version).toBe(guidance.version)
+  expect(manifest.catalogs).not.toHaveProperty('design-rules')
 })
 test('brand.identity keeps the approved definition and the two domains', async ({ page }) => {
   const expected = 'Websoft9 is a unified control panel for applications and infrastructure.'
-  const { domains, headline } = guidance.positioning
+  const { domains, headline } = positioning
   expect(Object.keys(domains).sort()).toEqual(['applications', 'infrastructure'])
   await page.goto('/brand/identity/introduction/')
   await expect(page.locator('main .brand-stage strong')).toHaveText(expected)
@@ -307,17 +313,16 @@ test('alert.priority, confirm.destructive and table.row-action preserve focus', 
 })
 test('brand.culture, brand.style and ui.context use the English guidance', async ({ page }) => {
   await page.goto('/brand/identity/culture/')
-  for (const statement of guidance.culture.statements)
+  for (const statement of culture.statements)
     await expect(page.locator('main')).toContainText(statement.en)
-  await expect(page.locator('main a[href="' + guidance.culture.source + '"]')).toBeVisible()
+  await expect(page.locator('main a[href="' + culture.source + '"]')).toBeVisible()
   await page.goto('/brand/messaging/style/')
   await expect(page.locator('main')).toContainText('Websoft9, PostgreSQL')
   await page.goto('/resources/ui-contexts/')
-  for (const [context, config] of Object.entries(guidance.contexts)) {
-    await expect(page.locator(`.guide a[href="${legacyUrl(config.group)}"]`)).toBeVisible()
-    if (context !== 'documentation')
-      await expect(page.locator(`main [data-w9="${context}"]`)).toBeVisible()
-  }
+  for (const href of ['/product/', '/marketing/', '/product/foundations/'])
+    await expect(page.locator(`.guide a[href="${href}"]`)).toBeVisible()
+  for (const context of ['product', 'marketing'])
+    await expect(page.locator(`main [data-w9="${context}"]`)).toBeVisible()
 })
 test('i18n.layout, brand.localization and product.localization', async ({ page }) => {
   for (const width of [320, 375, 1440]) {
@@ -440,7 +445,7 @@ test('all pages render and examples work', async ({ page }) => {
 test('automated accessibility checks', async ({ page }) => {
   test.setTimeout(120000)
   await page.goto('/')
-  for (const hash of [
+  for (const hash of new Set([
     'overview',
     'colors',
     'button',
@@ -453,8 +458,8 @@ test('automated accessibility checks', async ({ page }) => {
     'checkbox',
     'alert',
     'confirm-dialog',
-    ...guidance.guides.map((entry) => entry.page),
-  ]) {
+    ...entries.filter((entry) => entry.ruleIds.length).map((entry) => entry.key),
+  ])) {
     if (hash !== 'overview') {
       await (await revealNavLink(page, hash)).click()
       await expect(page.locator(`aside a[href="${docUrl(hash)}"]`)).toHaveAttribute(

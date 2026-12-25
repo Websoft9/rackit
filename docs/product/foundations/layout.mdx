@@ -3,8 +3,16 @@ id: layout
 title: "Layout & density"
 order: 30
 icon: LayoutGrid
+ruleIds:
+  - layout.density
 ---
 
 <ContextComparison />
 
 Use w9-grid for equal columns and w9-row for wrapping actions. The grid stacks when two 200 px columns and their gap no longer fit. Keep the resource name before the status and actions.
+
+## Choosing page density
+
+Set data-w9 on each section: product for readings and actions, marketing for discovery, documentation for prose. Use context tokens for type, spacing and control height. Preserve the theme, focus ring and status meanings across sections. Stack cards on narrow screens and confine horizontal scrolling to tables and code.
+
+**Check:** At 375 px, can a long translated heading wrap without pushing actions off screen?

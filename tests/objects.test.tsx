@@ -2,9 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import model from '../specs/object-catalog.json'
-import guidance from '../specs/design-rules.json'
+import shared from '../apps/docs/.content/shared.json'
+import documents from '../apps/docs/.content/pages.json'
 import components from '../specs/component-catalog.json'
 import chinese from '../apps/docs/app/objects.zh.json'
+
+const { positioning, terms } = shared
 
 test('localized object examples cover all fields, actions, relationships and candidates', () => {
   assert.deepEqual(new Set(Object.keys(chinese.fields)), new Set(model.objects.map((o) => o.id)))
@@ -29,7 +32,7 @@ test('object catalog: source, public copy, domains, evidence and rule IDs agree'
       .filter(([, g]) => g.role === 'domain')
       .map(([id]) => id)
       .sort(),
-    Object.keys(guidance.positioning.domains).sort(),
+    Object.keys(positioning.domains).sort(),
   )
   assert.deepEqual(new Set(model.objects.map((o) => o.group)), new Set(Object.keys(model.groups)))
   for (const [id, group] of groups) {
@@ -41,8 +44,8 @@ test('object catalog: source, public copy, domains, evidence and rule IDs agree'
   }
   assert.deepEqual(
     model.rules.slice().sort(),
-    guidance.guides
-      .map((r) => r.id)
+    documents
+      .flatMap((entry) => entry.ruleIds)
       .filter((id) => id.startsWith('object.'))
       .sort(),
   )
@@ -90,7 +93,7 @@ test('observation vocabulary keeps runtime, connectivity, health and execution i
       state.zh && ['primary', 'muted', 'success', 'warning', 'danger'].includes(state.tone),
       name,
     )
-    if (Object.hasOwn(guidance.terms, name)) assert.equal(state.zh, Reflect.get(guidance.terms, name))
+    if (Object.hasOwn(terms, name)) assert.equal(state.zh, Reflect.get(terms, name))
   }
   assert.ok(model.dimensions.runtime.values.includes('Running'))
   assert.ok(!model.dimensions.runtime.values.includes('Failed'))

@@ -2,7 +2,7 @@
 
 Read [Rackit’s design philosophy](principles.md#industrial-minimalism) at `/brand/identity/philosophy/`. Apply `design.philosophy` and `design.principles` before styling a view. Compare the two unapproved studies at `/brand/identity/visual-directions/` using `design.directions`.
 
-Start with [Websoft9 product positioning](brand.md#product-positioning). Applications and infrastructure are the two management domains. Use `positioning.statement` in [design-rules.json](design-rules.json) for introductions. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
+Start with the [approved Websoft9 positioning](../docs/brand/identity/introduction.mdx). Applications and infrastructure are the two management domains. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
 
 People and agents should reach the same decision from the same evidence. The current self-hosted example follows one task: deploy an app from the marketplace, inspect its status in the console and recover from failure. For future objects, distinguish hosting arrangements from app capabilities: an AI application can be self-hosted or delivered as SaaS. Model a connection or dependency without assuming a deployment. Use sample data. The consuming product owns permissions, requests and retries.
 
@@ -19,7 +19,7 @@ Before choosing a control or dependency, follow the [component strategy](compone
 
 ## Phase 5 · Business patterns
 
-Use [business patterns](business-patterns.md) and [pattern-catalog.json](pattern-catalog.json) to map a task to objects, controls, steps and recovery. Open `/product/patterns/` for examples. Preserve `/product/templates/` for Templates. Apply `pattern.*` checks from [design rules](design-rules.json).
+Use [business patterns](business-patterns.md) and [pattern-catalog.json](pattern-catalog.json) to map a task to objects, controls, steps and recovery. Open `/product/patterns/` for examples. Preserve `/product/templates/` for Templates. Apply the checks in the [matching pattern guide](../docs/product/patterns/index.mdx).
 
 ## Phase 6 · Continuous governance
 
@@ -67,14 +67,11 @@ These are documentation destinations. Add navigation when there is useful conten
 
 ## One decision, two audiences
 
-Author shared decisions in English in [design-rules.json](design-rules.json). Component pages and agents read the same rules from the checkout, installation kit or `/design-rules.json` on the matching documentation site. Follow [Internationalization](internationalization.md) for consumer localization and format migration.
+Author published guidance in English under `docs/`. People and agents read the same Markdown and MDX in the checkout or installation kit, or the rendered pages on the matching documentation site.
 
-- `version` identifies the file format. Increment it for incompatible changes. Keep `id` stable for the same decision and assign a new ID when its meaning changes.
-- `component` is a registry name with a corresponding documentation example. In version 2, `when`, `action` and `check` are English strings. Describe a user situation, the expected behavior and an observable outcome.
-- `guides` uses the same decision fields with a stable documentation `page` ID instead of a component. Match it to the article's frontmatter `id`, independently of the filename. Use this for brand, layout, interactions and content. `terms` maps English cloud labels to Chinese. Both are additive version 1 fields. See [brand](brand.md), [foundations](foundations.md) and [content](content.md).
-- `contexts` maps `data-w9` to navigation groups, packages and review IDs. `culture` records the original locale, source and working translations. `api` is a concise reminder for selected controls; consult package types for full signatures.
-- A component page should also include a live example, alternatives, API, states and keyboard behavior. Link to related patterns. Exported types define the API; token sources define values.
-- Agents select applicable rules by task and component, cite IDs and report each check as passed, failed or unverified. If a rule is missing, record the gap. Reviewers verify actual behavior and any supplied translations. A successful JSON check alone only establishes structure and distribution.
+- Put requirements, examples and checks in the body. Use frontmatter for page metadata and values that examples consume directly. Keep existing `ruleIds` where they support catalog references or review evidence.
+- Give component pages a live example, usage and keyboard behavior. Link related patterns. Exported types define the API; token sources define values.
+- Report each check as passed, failed or unverified, citing the guide and section or an existing rule ID. Record gaps in coverage and verify actual behavior and any supplied translations.
 
 Example: ask a person and an agent to display a server with missing CPU data beside one reporting 0%. Both should preserve the measured zero and label the absent reading as unknown (`resource.missing-reading`). Verify the distinction visually and with a screen reader.
 
@@ -82,7 +79,7 @@ Example: ask a person and an agent to display a server with missing CPU data bes
 
 | Stage                          | Scope                                                                                                                                       | Evidence required to finish                                                                                                                   |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Shared guidance             | Pilot Button, DeploymentStatus and ResourceUsage.                                                                                           | The three English pages and agent download agree; a reviewer and an agent independently apply the CPU example above.                          |
+| 1. Shared guidance             | Pilot Button, DeploymentStatus and ResourceUsage.                                                                                           | People and agents use the same English guides; a reviewer and an agent independently apply the CPU example above.                          |
 | 2. Visual language and content | Document layout, interaction states, typography, brand and cloud terminology.                                                               | Review the same app identity and status in marketplace and console examples at 375 and 1440 px, both themes and languages.                    |
 | 3. Controls                    | Start with field errors, alert messages, confirmation and table actions. Assess Checkbox, Textarea, Menu and Pagination against real usage. | Document two consumer cases before extracting a shared control. Include API, states, keyboard checks, Storybook, registry and consumer tests. |
 | 4. Workflows                   | Define Application, Server and Deployment. Separate reusable interaction patterns from page templates.                                      | Walk through deployment, missing metrics, failure and recovery with sample data. Verify preserved input, redacted logs, timestamps and focus. |

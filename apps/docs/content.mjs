@@ -6,11 +6,25 @@ import { mdxPreset } from 'fumadocs-core/content/mdx/preset-bundler'
 import legacy from './legacy.json' with { type: 'json' }
 import { parse } from 'yaml'
 import { z } from 'zod'
-import guidance from '../../specs/design-rules.json' with { type: 'json' }
 import catalog from '../../specs/component-catalog.json' with { type: 'json' }
 
 export const root = fileURLToPath(new URL('../../docs/', import.meta.url))
 const out = new URL('./.content/', import.meta.url)
+const localized = z.strictObject({ en: z.string().min(1), zh: z.string().min(1) })
+const sharedSchema = z.strictObject({
+  positioning: z.strictObject({
+    statement: localized,
+    headline: localized,
+    domains: z.strictObject({ applications: localized, infrastructure: localized }),
+    scopeNote: localized,
+  }),
+  culture: z.strictObject({
+    source: z.url(),
+    originalLocale: z.literal('zh'),
+    statements: z.array(localized.extend({ label: localized })).min(1),
+  }),
+  terms: z.record(z.string().min(1), z.string().min(1)),
+})
 const metadata = z.strictObject({
   id: z
     .string()
@@ -21,6 +35,8 @@ const metadata = z.strictObject({
   title: z.string().trim().min(1),
   order: z.number().default(1000),
   icon: z.string().default('BookOpen'),
+  ruleIds: z.array(z.string().regex(/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/)).default([]),
+  shared: sharedSchema.partial().optional(),
 })
 
 async function updatedAt(path) {
@@ -54,6 +70,8 @@ export async function buildContent() {
   const imports = []
   const keys = new Set(['overview'])
   const urls = new Set()
+  const ruleIds = new Set()
+  const sharedData = {}
   const paths = (await readdir(root, { recursive: true })).filter((p) => /\.mdx?$/.test(p)).sort()
   for (const path of paths) {
     if (!/^(brand|marketing|product|resources)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.mdx?$/.test(path))
@@ -64,12 +82,20 @@ export async function buildContent() {
     urls.add(url)
     const text = await readFile(root + path, 'utf8')
     const front = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text)
-    const { id, ...data } = metadata.parse(parse(front?.[1] ?? ''), {
+    const { id, shared, ...data } = metadata.parse(parse(front?.[1] ?? ''), {
       error: (issue) => `${path}: ${issue.code}`,
     })
     const key = id ?? url
     if (keys.has(key)) throw Error(`Duplicate document key: ${key}`)
     keys.add(key)
+    for (const ruleId of data.ruleIds) {
+      if (ruleIds.has(ruleId)) throw Error(`Duplicate rule ID ${ruleId}: ${path}`)
+      ruleIds.add(ruleId)
+    }
+    for (const [name, value] of Object.entries(shared ?? {})) {
+      if (Object.hasOwn(sharedData, name)) throw Error(`Duplicate shared data ${name}: ${path}`)
+      sharedData[name] = value
+    }
     const body = text.slice(front?.[0].length ?? 0)
     if (!body.trim()) throw Error(`Empty document: ${path}`)
     const result = await compile(
@@ -88,7 +114,7 @@ export async function buildContent() {
       updated: await updatedAt(path),
       search: [...headings, ...contents]
         .map((item) => item.content)
-        .concat(ruleText(key))
+        .concat(componentSummary(key))
         .join(' ')
         .trim(),
     })
@@ -100,20 +126,15 @@ export async function buildContent() {
     `${imports.join('\n')}\nexport const documents = {${entries.map(({ key }, i) => `'${key}':Doc${i}`).join(',')}}\n`,
   )
   await emit('pages.json', JSON.stringify(entries.sort((a, b) => a.order - b.order)))
+  await emit('shared.json', JSON.stringify(sharedSchema.parse(sharedData)))
   await emit(
     'index.d.ts',
     `import type { MDXContent } from 'mdx/types'\nexport const documents: Record<string, MDXContent>\n`,
   )
 }
 
-function ruleText(key) {
-  const rules = [...guidance.guides, ...guidance.rules].filter(
-    (rule) => (rule.page ?? rule.component) === key,
-  )
-  const control = catalog.available.find(
+function componentSummary(key) {
+  return catalog.available.find(
     (item) => item.name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase() === key,
-  )
-  return [control?.use, ...rules.flatMap(({ when, action, check }) => [when, action, check])]
-    .filter(Boolean)
-    .join(' ')
+  )?.use ?? ''
 }

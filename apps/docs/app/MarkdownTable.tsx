@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 
 export function MarkdownTable({ children, ...props }: ComponentProps<'table'>) {
   return (
-    <div className="doc-table-scroll">
+    <div className="doc-table-scroll" tabIndex={0}>
       <table {...props}>{children}</table>
     </div>
   )

@@ -3,6 +3,14 @@ id: failure-recovery
 title: "Failure recovery"
 order: 70
 icon: Workflow
+ruleIds:
+  - pattern.recovery
 ---
 
 <Pattern />
+
+## Retrying a failed operation
+
+Name the failed step and time. Offer a correction, prevent duplicate retries and append a new attempt. Preserve the last confirmed runtime.
+
+**Check:** Can you see both outcomes and the still-running release after retry?

@@ -1,24 +1,26 @@
 import { Button, Table } from '@websoft9/ui'
 import { DeploymentStatus } from '@websoft9/components'
-import guidance from '../../../specs/design-rules.json'
+import shared from '../.content/shared.json'
+
+const { culture, positioning } = shared
 
 export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
   const t = (en: string, cn: string) => (zh ? cn : en)
   const locale = zh ? 'zh' : 'en'
   if (page === 'brand-culture') {
-    const [mission, ...statements] = guidance.culture.statements
+    const [mission, ...statements] = culture.statements
     return (
       <>
         <p>
           <a href="/brand/identity/introduction/">{t('Current product positioning', '当前产品定位')}</a>{' '}
-          · {guidance.positioning.statement[locale]}
+          · {positioning.statement[locale]}
         </p>
         <div className="mission">
           <span>{mission.label[locale]}</span>
           <strong>{mission[locale]}</strong>
         </div>
         <p>
-          <a href={guidance.culture.source}>
+          <a href={culture.source}>
             {t('Source: Websoft9 About (Chinese)', '来源：Websoft9 官网「关于我们」')} ↗
           </a>{' '}
           ·{' '}

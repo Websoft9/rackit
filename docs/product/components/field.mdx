@@ -3,10 +3,18 @@ id: field
 title: "Field"
 order: 20
 icon: ListChecks
+ruleIds:
+  - field.validation
 ---
 
 <LivePreview />
 
-<ComponentRules />
+## Validating an editable field
+
+Spread the supplied props on one Input, Select or Textarea. Keep a visible label and hint. On submit, explain the error beside the field, preserve values and focus the first invalid control.
+
+**API:** `Field(label, id?, required?, hint?, error?, children: props => control)`
+
+**Check:** Leave the name empty and submit. Check focus, the linked error and retained notes. Correct the name and resubmit.
 
 <Usage />

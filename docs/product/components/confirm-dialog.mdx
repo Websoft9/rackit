@@ -3,10 +3,18 @@ id: confirm-dialog
 title: "Confirm dialog"
 order: 90
 icon: ShieldAlert
+ruleIds:
+  - confirm.destructive
 ---
 
 <LivePreview />
 
-<ComponentRules />
+## Confirming irreversible loss
+
+Pass a single focusable trigger. Name the target and consequence. Put focus on Cancel. Only the explicit confirmation calls onConfirm. The dialog closes immediately; the caller owns pending and failure feedback.
+
+**API:** `ConfirmDialog(trigger, title, description, cancelLabel, confirmLabel, onConfirm)`
+
+**Check:** Escape and Cancel keep the backup and restore focus. Confirm once and verify the named backup disappears and focus moves to Reset example.
 
 <Usage />

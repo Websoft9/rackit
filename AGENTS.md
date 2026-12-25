@@ -1,6 +1,6 @@
 # Websoft9 Design System
 
-Start with `specs/master-plan.md`. Apply matching `specs/design-rules.json` rules and report checks by ID. Use `specs/references.md` to select external guidance for unresolved decisions.
+Start with `specs/master-plan.md`. Read the applicable guides under `docs/` and report checks by page and section or by an existing rule ID. Use `specs/references.md` to select external guidance for unresolved decisions.
 
 Check `specs/component-strategy.md` and `specs/component-catalog.json` before selecting or adding a component. Only `available` entries are WDS exports. Update the catalog with any export change.
 

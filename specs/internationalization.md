@@ -2,9 +2,7 @@
 
 English defines the design contract and is the only documentation language. Consumers choose locales, own message catalogs and translate their interfaces. Browser locale, demo preferences and legacy `?translation=zh` links do not change the documentation language. Open `/product/foundations/internationalization/` for localized UI examples.
 
-## Rules v2 migration
-
-Check `version` before reading `/design-rules.json`. For both `rules` and `guides`, replace `rule.when.en`, `rule.action.en` and `rule.check.en` with `rule.when`, `rule.action` and `rule.check`. Version 2 sets `sourceLocale` to `en`. Consumers that displayed `.zh` should supply their own translations by rule ID and fall back to the English string. Existing IDs, `terms`, `contexts` and original `culture` statements retain their meaning. The component catalog has its own version.
+Use the [published guides](../docs/product/content/localization.mdx) as the English source. For migration from earlier rule downloads, see the [changelog](../docs/resources/changelog.mdx).
 
 ## Shared foundations · `i18n.layout`
 

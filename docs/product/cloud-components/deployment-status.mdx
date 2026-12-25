@@ -3,10 +3,16 @@ id: deployment-status
 title: "Deployment status"
 order: 130
 icon: CloudIcon
+ruleIds:
+  - deployment.failed
 ---
 
 <LivePreview />
 
-<ComponentRules />
+## A deployment fails
+
+Use Failed with a localized label. Keep the failed step and timestamp visible beside the status. Link to redacted logs if available.
+
+**Check:** Hide status colors. Can you still identify the failure and the affected step?
 
 <Usage />

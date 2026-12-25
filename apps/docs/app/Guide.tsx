@@ -6,7 +6,7 @@ import base from '@websoft9/tokens/base.json'
 import { context as modes } from '@websoft9/tokens/design.json'
 import palette from '@websoft9/tokens/palette.json'
 import uiPackage from '../../../packages/ui/package.json'
-import guidance from '../../../specs/design-rules.json'
+import shared from '../.content/shared.json'
 import { Stack } from './Art'
 import { BrandGuide } from './BrandGuide'
 import { LocaleExamples } from './LocaleExamples'
@@ -17,7 +17,8 @@ import { Pattern } from './Patterns'
 import './guide.css'
 import { Introduction, Directions } from './Industrial'
 
-type Entry = (typeof guidance.guides)[number]
+const { positioning, terms } = shared
+
 const app = { name: 'PostgreSQL', version: '17', status: 'Running' } as const
 
 export function AppIdentity({ zh, view }: { zh: boolean; view: 'marketplace' | 'dashboard' }) {
@@ -26,7 +27,7 @@ export function AppIdentity({ zh, view }: { zh: boolean; view: 'marketplace' | '
     { name: 'Redis', version: '8', status: 'Updating', server: 'db-02', cpu: 62 },
   ] as const
   const status = (value: (typeof servers)[number]['status']) => (
-    <DeploymentStatus status={value} label={zh ? guidance.terms[value] : value} />
+    <DeploymentStatus status={value} label={zh ? terms[value] : value} />
   )
   return (
     <div data-w9={view === 'marketplace' ? 'marketing' : 'product'} className="identity-example">
@@ -88,7 +89,7 @@ export function ContextComparison({ zh }: { zh: boolean }) {
         <section data-w9="product" className="w9-panel">
           <code>Product UI · product</code>
           <h2 className="w9-title">PostgreSQL · web-01</h2>
-          <DeploymentStatus status="Running" label={zh ? guidance.terms.Running : 'Running'} />
+          <DeploymentStatus status="Running" label={zh ? terms.Running : 'Running'} />
           <ResourceUsage label="CPU" value={32} />
           <Button asChild>
             <a href="/product/templates/dashboard/">{t('View dashboard', '查看控制台')}</a>
@@ -140,7 +141,7 @@ export function ContextComparison({ zh }: { zh: boolean }) {
 function guideBlocks(page: string, zh: boolean) {
   const t = (en: string, cn: string) => (zh ? cn : en)
   const locale = zh ? 'zh' : 'en'
-  const { statement, domains, scopeNote } = guidance.positioning
+  const { statement, headline, domains, scopeNote } = positioning
   const instant = '2026-05-14T08:30:00Z'
   return {
     table: MarkdownTable,
@@ -171,6 +172,7 @@ function guideBlocks(page: string, zh: boolean) {
           </div>
           <Stack />
         </div>
+        <p>{t('Campaign headline', '推广标题')}: {headline[locale]}</p>
         <h2>{t('What does the panel manage?', '控制面板管理什么？')}</h2>
         <div className="w9-grid">
           <section className="w9-panel">
@@ -394,7 +396,7 @@ function guideBlocks(page: string, zh: boolean) {
         <Table
           label={t('Cloud terms', '云产品术语')}
           columns={['English', '中文']}
-          rows={Object.entries(guidance.terms).map(([en, cn]) => [
+          rows={Object.entries(terms).map(([en, cn]) => [
             <span lang="en">{en}</span>,
             <span lang="zh-CN">{cn}</span>,
           ])}
@@ -452,16 +454,10 @@ export function Article({
   const Body = documents[page]
   return <Body components={{ ...guideBlocks(page, zh), ...components }} />
 }
-export function Guide({ guide, zh }: { guide: Entry; zh: boolean }) {
+export function Guide({ page, zh }: { page: string; zh: boolean }) {
   return (
     <div className="guide">
-      <Article page={guide.page} zh={zh} />
-      <h2>{guide.when}</h2>
-      <p>{guide.action}</p>
-      <div className="guide-check">
-        <strong>Check: </strong>
-        {guide.check}
-      </div>
+      <Article page={page} zh={zh} />
     </div>
   )
 }

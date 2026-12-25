@@ -3,6 +3,8 @@ id: ui-contexts
 title: "Product UI or Marketing UI?"
 order: 40
 icon: Compass
+ruleIds:
+  - ui.context
 ---
 
 <CompareUI />
@@ -10,3 +12,17 @@ icon: Compass
 A public app listing uses Marketing UI. Its installed instances, billing and deletion controls use Product UI. Documentation keeps its reading layout. All three share typography, tokens and keyboard access.
 
 [Shared foundations →](/product/foundations/)
+
+## Choosing a UI for a task
+
+Use Marketing UI (marketing) to explain and compare. Use Product UI (product) when people change a resource, manage costs or recover from failure. Give each section its own data-w9 context. Share tokens, accessibility and terminology.
+
+| Context | Review before publishing |
+| --- | --- |
+| Product UI | Check [design principles](/brand/identity/principles/), [object identity](/product/objects/catalog/) and [states](/product/objects/states/). Review [error recovery](/product/content/ui-writing/), [terminology](/product/content/terminology/), [dates and prices](/product/content/formats/) and [product localization](/product/content/localization/). |
+| Marketing UI | Review [design philosophy](/brand/identity/philosophy/), [positioning](/brand/identity/introduction/), [composition](/marketing/blocks/), [voice](/brand/messaging/voice/), [style](/brand/messaging/style/) and [campaign localization](/marketing/patterns/localization/). |
+| Documentation | Review [design philosophy](/brand/identity/philosophy/) and the shared [layout](/product/foundations/layout/) and [typography](/product/foundations/typography/) guidance. |
+
+For both UI contexts, also review [layout](/product/foundations/layout/), [typography](/product/foundations/typography/), [interaction feedback](/product/foundations/interaction/) and [internationalization](/product/foundations/internationalization/).
+
+**Check:** Can the visitor tell when browsing ends and an action will change a resource? Test keyboard navigation across the transition.

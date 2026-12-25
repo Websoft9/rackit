@@ -1,6 +1,6 @@
 # Business patterns
 
-Open **Business patterns** (`/product/patterns/`) in the documentation or Storybook. Each example owns local state. The [pattern catalog](pattern-catalog.json) records steps, recovery and JSX examples. Join `patterns[].id` to `guides[].page` in [design rules](design-rules.json). Resolve `objects` against [object IDs](object-catalog.json) and `controls` against [available exports](component-catalog.json). Version 1 uses English source text.
+Open **Business patterns** (`/product/patterns/`) in the documentation or Storybook. Each example owns local state. The [pattern catalog](pattern-catalog.json) records steps, recovery and JSX examples. Match `patterns[].id` to the page `id` in the [pattern documentation](../docs/product/patterns/index.mdx). Resolve `objects` against [object IDs](object-catalog.json) and `controls` against [available exports](component-catalog.json). Version 1 uses English source text.
 
 ## Task contracts
 

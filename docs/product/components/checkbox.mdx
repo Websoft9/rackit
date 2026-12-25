@@ -3,10 +3,18 @@ id: checkbox
 title: "Checkbox"
 order: 40
 icon: SquareCheck
+ruleIds:
+  - form.choice
 ---
 
 <LivePreview />
 
-<ComponentRules />
+## Choosing an option before submission
+
+Use an explicit label for a pending choice. Reserve Switch for settings that apply immediately. Pair checked with onChange, or use defaultChecked for an uncontrolled form.
+
+**API:** `Checkbox(label, name?, checked?, onChange?, defaultChecked?, disabled?)`
+
+**Check:** Tab to the checkbox. Space and clicking its label should both toggle it without submitting.
 
 <Usage />

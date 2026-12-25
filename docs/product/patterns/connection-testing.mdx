@@ -3,6 +3,14 @@ id: connection-testing
 title: "Connection testing"
 order: 40
 icon: Workflow
+ruleIds:
+  - pattern.connection
 ---
 
 <Pattern />
+
+## Testing a connection
+
+Test the chosen target explicitly. Announce progress and timestamp the result. Keep configuration independent of reachability. Reset the result when the target changes.
+
+**Check:** Can an enabled connector be disconnected? Correct the target and retest.

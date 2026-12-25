@@ -3,12 +3,18 @@ id: button
 title: "Button"
 order: 0
 icon: MousePointer2
+ruleIds:
+  - action.delete-app
 ---
 
 Use a verb that describes what happens next. For example, “Save changes” tells the reader what the action will do.
 
 <LivePreview />
 
-<ComponentRules />
+## Deleting an application permanently
+
+Name the application and explain what data will be lost in a confirmation dialog. Label the danger button “Delete app” and offer Cancel.
+
+**Check:** Press Escape before confirming. The app should remain intact and focus should return to the trigger.
 
 <Usage />

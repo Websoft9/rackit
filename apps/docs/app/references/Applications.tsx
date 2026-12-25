@@ -24,8 +24,10 @@ import {
   type PageProps,
   type State,
 } from './Shared'
-import { terms } from '../../../../specs/design-rules.json'
+import shared from '../../.content/shared.json'
 import { StateFact } from '../StateFact'
+
+const { terms } = shared
 
 const hosts = ['web-01', 'db-02', 'tools-03']
 type Instance = {

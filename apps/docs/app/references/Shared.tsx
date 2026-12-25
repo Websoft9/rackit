@@ -1,6 +1,8 @@
 import { Database, FileText, Layers, Cloud, GitBranch, Workflow } from 'lucide-react'
 import { DeploymentStatus } from '@websoft9/components'
-import { terms } from '../../../../specs/design-rules.json'
+import shared from '../../.content/shared.json'
+
+const { terms } = shared
 
 export const templates = {
   PostgreSQL: { version: '17', icon: Database, en: 'Relational database', zh: '关系型数据库' },

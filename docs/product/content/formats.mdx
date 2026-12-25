@@ -3,6 +3,14 @@ id: formats
 title: "Dates & prices"
 order: 20
 icon: CalendarClock
+ruleIds:
+  - content.formats
 ---
 
 <Formats />
+
+## Displaying a timestamp or charge
+
+Use the viewer’s locale and show the time zone for operational events with `Intl.DateTimeFormat`. Preserve the instant in `<time dateTime>`. Format the supplied amount and currency together with `Intl.NumberFormat`. Include the billing period for recurring prices. A language switch must preserve the instant, amount and currency.
+
+**Check:** Compare the English and Chinese examples. Can you identify the same time, amount, currency and period?

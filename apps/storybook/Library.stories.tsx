@@ -2,7 +2,8 @@ import React from 'react'
 import { CpuReadings } from '../docs/app/CpuReadings'
 import { AppActions, BackupAction, Feedback, ServerForm } from '../docs/app/ProductExamples'
 import { AppIdentity, ContextComparison, Guide } from '../docs/app/Guide'
-import guidance from '../../specs/design-rules.json'
+import pages from '../docs/.content/pages.json'
+import { Content } from '../docs/app/catalog'
 import { LocaleExamples } from '../docs/app/LocaleExamples'
 import '../../packages/styles/theme.css'
 import { Badge, Button, Dialog, Input, Switch, Select, Table, Tabs } from '../../packages/ui/index'
@@ -58,11 +59,11 @@ export const ProductObjects = {
   argTypes: {
     page: {
       control: 'select',
-      options: guidance.guides.filter((item) => item.id.startsWith('object.')).map((item) => item.page),
+      options: pages.filter((item) => item.ruleIds.some((id) => id.startsWith('object.'))).map((item) => item.key),
     },
   },
   render: ({ page, zh }: { page: string; zh: boolean }) => (
-    <Guide guide={guidance.guides.find((item) => item.page === page)!} zh={zh} />
+    <Guide page={page} zh={zh} />
   ),
 }
 export const SharedFoundations = {
@@ -78,15 +79,15 @@ export const IndustrialMinimalism = {
     page: { control: 'select', options: ['introduction', 'design-principles', 'visual-directions'] },
   },
   render: ({ page }: { page: string }) => (
-    <Guide guide={guidance.guides.find((entry) => entry.page === page)!} zh={false} />
+    <Guide page={page} zh={false} />
   ),
 }
 export const BackupConfirmation = () => <BackupAction />
 export const DesignGuides = {
   args: { page: 'brand-introduction' },
-  argTypes: { page: { control: 'select', options: guidance.guides.map((entry) => entry.page) } },
+  argTypes: { page: { control: 'select', options: pages.filter((entry) => entry.ruleIds.length).map((entry) => entry.key) } },
   render: ({ page }: { page: string }) => (
-    <Guide guide={guidance.guides.find((entry) => entry.page === page)!} zh={false} />
+    <Content id={page} dark={false} />
   ),
 }
 export const AppAcrossViews = () => (

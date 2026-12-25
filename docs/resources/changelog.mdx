@@ -3,6 +3,8 @@ id: changelog
 title: "Changelog"
 order: 60
 icon: History
+ruleIds:
+  - governance.release
 ---
 
 <PackageVersion />
@@ -12,3 +14,13 @@ icon: History
 - [Release notes](https://github.com/Websoft9/rackit/releases)
 
 - [Contribution and migration guide](https://github.com/Websoft9/rackit/blob/main/specs/governance.md)
+
+## Design guidance now lives in the documentation
+
+This release removes the `/design-rules.json` download. Update Rackit [agent skills](/resources/skills/) together with the site or installation kit. Follow the relevant [brand](/brand/), [marketing](/marketing/) or [product](/product/) page instead of reading `guides` or `rules` from JSON. For offline use, read the same Markdown and MDX under `docs/` in the matching kit. Consumers that still require the JSON contract can use the previous release and its matching skills.
+
+## Using guidance or assets for a specific WDS version
+
+Use the build manifest to match package versions, catalogs and assets to a source revision. For copied registry source, record the source commit or release tag.
+
+**Check:** Compare the installed package versions or recorded registry revision against the manifest before applying guidance.

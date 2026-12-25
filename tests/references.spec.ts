@@ -1,8 +1,9 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import guidance from '../specs/design-rules.json' with { type: 'json' }
+import shared from '../apps/docs/.content/shared.json' with { type: 'json' }
 
-const { positioning } = guidance
+const { positioning } = shared
+
 
 async function checkAccess(page: Page) {
   const { violations } = await new AxeBuilder({ page })

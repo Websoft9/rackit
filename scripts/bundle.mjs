@@ -12,6 +12,7 @@ execFileSync('tar', [
   'LICENSE',
   'README.md',
   'specs',
+  'docs',
   '.agents',
   '-C',
   resolve('apps/docs/out'),

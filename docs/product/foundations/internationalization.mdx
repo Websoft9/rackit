@@ -3,6 +3,14 @@ id: internationalization
 title: "Internationalization"
 order: 80
 icon: Languages
+ruleIds:
+  - i18n.layout
 ---
 
 <LocaleExamples />
+
+## Designing for more than one locale
+
+Let the application supply complete messages, accessible names and locale preferences. Set lang and dir, use logical spacing and allow labels to grow. Mirror directional arrows in RTL, preserve logos and isolate embedded identifiers with bdi.
+
+**Check:** At 320 px and 200% zoom, can you read the longest label, navigate by keyboard and distinguish the server name in Arabic?

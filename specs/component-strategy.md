@@ -1,6 +1,6 @@
 # Component strategy
 
-Use the [component catalog](component-catalog.json) to choose an implementation. Use [design rules](design-rules.json) to decide how it should behave in the task. WDS owns visual consistency, composition and verification across all five categories.
+Use the [component catalog](component-catalog.json) to choose an implementation. Use [component documentation](../docs/product/components/index.mdx) to decide how it should behave in the task. WDS owns visual consistency, composition and verification across all five categories.
 
 ## Choose by task
 
@@ -62,7 +62,7 @@ node -p "require('./specs/component-catalog.json').available.find(c => c.name ==
 ```
 
 1. When promoting a candidate, remove it from `candidates`, add its public export and `available` record together, and include a changeset. Keep aliases listed until removal. Update records on rename or provider changes.
-2. Add the documentation example, Storybook story and tests. Match the registry slug to `design-rules.json`. Keep English rule text in that file. Report results by ID, including unverified manual checks.
+2. Add the documentation example, Storybook story and tests. Write requirements and checks on the component documentation page. Report results by page and section or an existing rule ID, including unverified manual checks.
 3. Run `pnpm test` to compare the catalog with generated registry entries and the distributed JSON. Review the declared provider and usage against the implementation. Follow the [release checks](../AGENTS.md) for public changes.
 
 `pnpm prepare:site` copies the catalog to `/component-catalog.json`. The installation kit includes it under `specs/`. Use the same release as the consuming application and flag unknown catalog versions.
