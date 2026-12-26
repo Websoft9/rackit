@@ -1,0 +1,57 @@
+---
+id: brand-diagrams
+title: "Diagrams"
+order: 55
+icon: Workflow
+ruleIds:
+  - brand.diagrams
+---
+
+Diagrams explain how Websoft9 works, step by step. Use them in documentation, product explanations and technical articles to show one flow, relationship or sequence with minimal detail.
+
+Related guidance: [Illustrations](/brand/assets/illustrations/) for concept scenes, [Elements](/brand/assets/elements/) for background motifs, [Icons](/brand/assets/icons/) for interface symbols and [Colors](/brand/guidelines/colors/) for color roles.
+
+<DiagramGallery />
+
+## What to diagram
+
+- Show one flow or relationship per diagram. Split the diagram when a reader must remember too many steps at once.
+- Use the control loop for the full lifecycle. Use a flow diagram for one branch, operation or relationship; do not repeat the loop in every page.
+- Use a diagram when sequence, dependency or direction matters. Use a screenshot for real interface state and an illustration for a concept scene.
+- Do not draw unsupported capabilities, fake controls or steps that are not verified in the target release.
+- Keep labels in page text outside the SVG so they use shared type tokens and can translate. The downloadable templates show structure only; add localized labels in the consuming layout.
+
+## Build the diagram
+
+- Start with simple linework and the Websoft9 blue scale. Reuse construction guides and guide lines from Elements; reserve isometric tiles and layered planes for illustrations.
+- Use plenty of negative space and one reading direction: left to right or top to bottom.
+- Put node icons inside circles with 25% padding. Stop lines 4 px before the circle edge and never run a line through an icon.
+- Use solid lines for the primary flow and dashed lines for secondary or external relationships. Add an arrowhead only where direction matters.
+- Keep one line weight, one corner radius and one icon size within a diagram. The examples use 1.5 px linework.
+
+## Color and surface
+
+- Use the blue scale for grouping and primary flow. Reserve `success`, `warning` and `danger` for status, and limit the diagram to two or three colors.
+- Use color to support grouping and direction, not as the only signal. Pair status with a symbol and text in the consuming page.
+- Place diagrams on `surface`, `wash` or `accent`, not on busy photography. Check linework and node outlines in both themes at the final display size.
+- Check contrast of labels and surrounding copy in the page; text is not part of the SVG examples.
+
+## Files and accessibility
+
+- Source SVG files live in `docs/brand/assets/diagrams/` and are copied to `/diagrams/` during the build. Keep one source file per diagram and record where it is used.
+- Mark decorative diagrams `aria-hidden="true"` when nearby text states the takeaway. For informative diagrams, provide concise alternative text or a structured text summary that names the nodes, direction and outcome.
+- Keep the reading order of that text summary aligned with the visual flow.
+- Check the diagram at 320, 375 and 1440 px in both themes. Remove secondary branches before shrinking the main path.
+- If a diagram animates, follow motion guidance: show one change, keep the final state visible and respect reduced motion.
+
+## Current examples
+
+| Example | What it shows | Source |
+| --- | --- | --- |
+| Control loop | Connect and choose, deploy, observe and operate, then change and recover; an assistant reads state and proposes changes for confirmation | `docs/brand/assets/diagrams/control-loop-flow.svg` |
+| Deployment flow | An application moving onto a named target server | `docs/brand/assets/diagrams/deployment-flow.svg` |
+| Runtime state and failed operation | A failed operation stopped on its own lane while the running release stays connected | `docs/brand/assets/diagrams/runtime-and-operation.svg` |
+| Connector relationships | An application and server linked to an external provider endpoint through a connector | `docs/brand/assets/diagrams/connector-relationships.svg` |
+| Panel resource map | Applications, servers, connectors and storage in one management view | `docs/brand/assets/diagrams/panel-resource-map.svg` |
+
+**Check:** Does the diagram explain one flow or relationship with plenty of negative space, consistent linework, node icons in circles with 25% padding, purposeful color, and an accessible text equivalent?

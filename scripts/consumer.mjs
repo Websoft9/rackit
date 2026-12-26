@@ -37,6 +37,7 @@ execFileSync(
     `
 import {createElement} from 'react';import {renderToString} from 'react-dom/server';
 import * as ui from '@websoft9/ui';import * as cloud from '@websoft9/components';
+import {Websoft9Logo,Websoft9Mark,Websoft9Wordmark,Websoft9LogoStacked} from '@websoft9/brand';
 import {readFileSync} from 'node:fs';
 const kit=JSON.parse(readFileSync('../../apps/docs/public/component-catalog.json','utf8'));
 for(const c of kit.available.filter(c=>c.when)){
@@ -58,7 +59,8 @@ for (const [C,props] of [
   [ConfirmDialog,{trigger:createElement(Button,null,'Delete'),title:'Delete?',description:'Remove data',cancelLabel:'Cancel',confirmLabel:'Delete',onConfirm:()=>{}}],
 ]) if(!renderToString(createElement(C,props)))throw Error('Product UI render failed')
 import {accessSync} from 'node:fs';
-for(const id of ['tokens/tokens.css','styles/theme.css','brand/mark.svg'])accessSync(new URL(import.meta.resolve('@websoft9/'+id)))
+for(const id of ['tokens/tokens.css','styles/theme.css','brand/mark.svg','brand/websoft9-stacked.svg','brand/websoft9-wordmark.svg'])accessSync(new URL(import.meta.resolve('@websoft9/'+id)))
+for(const [C,props] of [[Websoft9Logo,{width:200,height:50,title:'Websoft9'}],[Websoft9Mark,{width:40,height:43}],[Websoft9Wordmark,{width:180,height:33,title:'Websoft9'}],[Websoft9LogoStacked,{width:160,height:114,title:'Websoft9'}],[Websoft9Logo,{width:200,height:50,tone:'white'}]])if(!renderToString(createElement(C,props)))throw Error('Brand logo render failed')
 for(const [C,props] of [[Button,{}],[Hero,{title:'Demo'}],[Dashboard,{servers:[{name:'db',status:'Running',cpu:5}]}]])if(!renderToString(createElement(C,props)))throw Error('render failed')`,
   ],
   { cwd, stdio: 'inherit' },

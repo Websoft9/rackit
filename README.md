@@ -98,7 +98,7 @@ Start with the [object model](specs/object-model.md) when designing a product vi
 
 | Package                | Purpose                                                                                                       | Entry points                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `@websoft9/brand`      | Logos and symbols                                                                                             | `mark.svg`, `websoft9.svg`  |
+| `@websoft9/brand`      | Logos, lockups and symbols                                                                                    | React ESM and types, SVG variants |
 | `@websoft9/tokens`     | Framework-independent design tokens                                                                           | `tokens.css`, `design.json` |
 | `@websoft9/styles`     | Scoped component styles and Tailwind CSS v4 mappings                                                          | `theme.css`, `tailwind.css` |
 | `@websoft9/ui`         | Button, Input, Select, Field, Textarea, Checkbox, Switch, Badge, Alert, Dialog, ConfirmDialog, Tabs and Table | React ESM and types         |

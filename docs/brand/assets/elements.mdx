@@ -1,0 +1,82 @@
+---
+id: brand-elements
+title: "Elements"
+order: 45
+icon: Blend
+ruleIds:
+  - brand.elements
+---
+
+Visual elements are Rackit’s brand motifs. They include the core graphics that shape the visual language and the patterns that repeat them into larger visual fields. Use them as supporting visuals in illustrations, section backgrounds, covers and campaign artwork. They are not interface icons, controls or status indicators.
+
+For adjacent asset types, see [Icons](/brand/assets/icons/), [Illustrations](/brand/assets/illustrations/) and [Colors](/brand/guidelines/colors/).
+
+## Core elements
+
+Ten core graphics define the shared visual language: 30° ribbon geometry derived from the Websoft9 mark, construction guides, isometric illustration shapes, industrial strokes and the blue scale. Keep one projection family within an asset, one stroke language and a quiet background.
+
+<ElementGallery />
+
+Ribbon plane, ribbon fold, stacked ribbon and the control loop derive from the 30° geometry of the [Websoft9 mark](/brand/assets/logo/). Keep the official logo unchanged and use these shapes as supporting visual language.
+
+The control loop represents connect and choose → deploy → observe and operate → change and recover. The AI assistant reads state and proposes changes for confirmation; it is a brand framework, not a claim that every product release supports every step. See [Diagrams](/brand/assets/diagrams/) for the labeled flow.
+
+## Patterns
+
+Patterns are compositions built from the core elements above; they are not separate primitives. Patterns repeat smaller graphics to create one larger visual. They add structure, provide visual relief, add texture to a background or fill negative space, and always stay a supporting layer behind content.
+
+<PatternGallery />
+
+| Pattern family | Speaks to | Construction |
+| --- | --- | --- |
+| Patterns with icons | Culture and ways of working | Repeat brand or domain symbols with generous padding, an organic arrangement and accents in the gaps. The example uses candidate Websoft9 domain icons. Do not repeat product UI icons as decoration. |
+| Patterns with accents | Technology and product | Repeat plus marks, nodes, cubes and signal marks in structured rows, grids or clusters. Keep them lighter than surrounding content. |
+| Patterns with grids | Structure and efficiency | Repeat diagonal grids and guide lines to create depth, framework or an anchor. Use them subtly behind dense content. |
+
+Keep copy on a solid surface when a pattern sits behind it.
+
+<ElementComposition />
+
+## Use the elements
+
+- Use construction guides to give flat backgrounds structure and depth.
+- Use isometric tiles and layered planes to show how applications, runtimes and infrastructure relate. Keep one projection direction.
+- Use guide lines to connect anchors or suggest flow; do not use them as navigation arrows.
+- Use anchor marks and signal lines to fill negative space and add rhythm. Remove them when they compete with content.
+- Apply patterns as supporting layers on covers, section backgrounds and large surfaces. Do not place patterns behind dense controls, status indicators or long body copy.
+- Keep the visual supporting. If people need it to understand an action or state, use text, an icon or an illustration instead.
+
+## Build elements and patterns
+
+- Use simple geometry from the visual set: diagonal grids, 2:1 isometric tiles, layered planes, guide paths, plus marks and rounded line groups. Avoid mascots, cartoon figures, generic 3D blobs and unrelated decoration.
+- Fade grids, guides and secondary marks at the edges so the main subject stays clear.
+- Keep one stroke language within an asset and use rounded caps. Avoid heavy drop shadows, noisy texture and fake interface text.
+- Reduce detail as the pattern gets smaller. At thumbnail size, keep only the rhythm of lines and shapes.
+- Keep labels in page text outside the SVG so they use shared type tokens and can translate.
+
+## Color and surface
+
+- Use the Websoft9 blue scale (`--w9-blue-50` to `--w9-blue-950`). Use light washes and glass-like fills for inactive or upper layers, core blue for main shapes and darker blues for edges and recessed layers.
+- Use gradients only inside shapes to show depth. Reserve the logo gradient for supplied logo artwork.
+- Place elements on `surface`, `wash` or `accent`, not on busy photography. Keep foreground text contrast at the final display size.
+- Check edges, transparent fills and white rims in both themes; adjust the artwork rather than lowering contrast.
+
+## Files and accessibility
+
+- Source SVG files live in `docs/brand/assets/elements/` and are copied to `/elements/` during the build. Keep one source file per element or pattern and record where it is used.
+- Mark decorative elements `aria-hidden="true"`. When a pattern carries an idea, provide concise alternative text or a nearby sentence that states it.
+- Check the composition at 320, 375 and 1440 px in both themes. Remove detail before shrinking the subject.
+- If an element animates, follow motion guidance: show one change, keep the final state visible and respect reduced motion.
+- Do not place visual elements inside controls or use them to imply state, progress or selection.
+
+## Current examples
+
+| Example | What it shows | Source |
+| --- | --- | --- |
+| Element assets | Standalone SVG files for ten core elements and three pattern families | `docs/brand/assets/elements/` |
+| Elements gallery | Preview and download the SVG sources | `apps/docs/app/Elements.tsx` |
+| Illustration grids | Diagonal grid, fading guides and isometric scenes behind illustrations | `apps/docs/app/Illustrations.tsx` |
+| Layered app stack | Three stacked isometric planes for app, runtime and server | `apps/docs/app/Art.tsx` |
+| Industrial assembly | Layered technical drawing for the brand introduction | `apps/docs/app/Industrial.tsx` |
+
+**Check:** Does the element or pattern add structure, texture or brand continuity while staying behind the content, use the blue scale without decorative gradients, remain legible in both themes, and avoid carrying interface meaning?

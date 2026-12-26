@@ -7,7 +7,20 @@ ruleIds:
   - brand.logo
 ---
 
+The Websoft9 logo pairs the layered symbol with the Websoft9 wordmark. Use the approved lockups, color variants and clear-space rules in this guide whenever the brand appears across products, campaigns and documents. The SVG files and React components below use the same artwork.
+
 <LogoGallery />
+
+## Logo meaning
+
+The original Websoft9 logo established four ideas. Keep them as the baseline for every refinement, or record why an iteration intentionally replaces one:
+
+- **Technology stack.** The layered bands represent applications, runtime and infrastructure. The stack is the product structure, not decoration.
+- **Open ring.** The opening in the top ring signals an open platform and open source. Keep the gap intentional; do not close the mark into a generic cube or solid block.
+- **The number 9.** The overall silhouette should read as a 9, connecting the symbol to the Websoft9 name.
+- **Three-dimensional depth.** The isometric projection gives the mark an engineered, layered feel. Keep the depth subtle so it does not become a literal cube or sandwich.
+
+The current artwork keeps these ideas as an open diamond ring, a layered right-hand tail and a solid isometric base.
 
 ## Trademark use
 
@@ -15,6 +28,44 @@ Keep the original colors and proportions. Avoid rotation, shadows and new wordma
 
 ## Placing the logo
 
-Use the horizontal SVG on light surfaces. On dark surfaces, pair the original gradient symbol with high-contrast text. Preserve proportions and leave about one quarter of the symbol width clear on each side. Keep partner marks separate.
+Use the horizontal logo on light surfaces. On dark surfaces, pair the original gradient symbol with high-contrast text. Preserve proportions and leave about one quarter of the symbol width clear on each side. Keep partner marks separate.
 
-**Check:** At a symbol width of 40 px, allow 10 px of clear space. Use alt="Websoft9" for a standalone logo and alt="" next to the same visible name.
+## Logo variants
+
+Use the form that fits the space and production method:
+
+- **Horizontal lockup.** The primary form for website headers, documents, email signatures and wide layouts.
+- **Stacked lockup.** Center the symbol above the wordmark in square or vertical spaces such as covers, posters, certificates and narrow columns.
+- **Wordmark only.** Use when the symbol already appears nearby or horizontal space is limited. Do not redraw the lettering.
+- **Symbol only.** Use for favicons, app icons, console navigation and compact badges.
+
+| Tone | Use on | Notes |
+| --- | --- | --- |
+| `brand` | Light surfaces | Original gradient symbol with ink wordmark. |
+| `black` | Single-color print or low-color surfaces | Solid brand ink for symbol and wordmark. |
+| `white` | Dark or brand surfaces | Solid white for symbol and wordmark. |
+| `current` | Inherited UI color | Uses CSS `currentColor` when the surrounding palette controls the color. |
+
+Do not add colors, gradients or shadows outside these variants. Keep clear space around the lockup, measured from the symbol. Keep the horizontal lockup at least 120 px wide and the symbol at least 24 px; scale the other lockups until the wordmark stays legible.
+
+## React components
+
+Import `Websoft9Logo`, `Websoft9LogoStacked`, `Websoft9Wordmark` or `Websoft9Mark` from `@websoft9/brand` to render the variants as inline SVG. Set both width and height to preserve the aspect ratio.
+
+```tsx
+import {
+  Websoft9Logo,
+  Websoft9LogoStacked,
+  Websoft9Wordmark,
+  Websoft9Mark,
+} from '@websoft9/brand'
+
+<Websoft9Logo width={200} height={50} title="Websoft9" />
+<Websoft9LogoStacked width={160} height={114} title="Websoft9" />
+<Websoft9Wordmark width={180} height={33} title="Websoft9" />
+<Websoft9Mark width={40} height={43} tone="white" />
+```
+
+`tone` accepts `brand` (default), `black`, `white` and `current`. Pass `title` for a standalone accessible logo. Omit `title` when the mark is decorative beside the same visible name. Matching SVG files are available for download in Assets and in the package.
+
+**Check:** At a symbol width of 40 px, allow 10 px of clear space. Use alt="Websoft9" for a standalone image or title="Websoft9" for the component, and hide decorative marks next to the same visible name. When revising the mark, verify that the stack, open ring, 9 and depth still read, or document the change in meaning.

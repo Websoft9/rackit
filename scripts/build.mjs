@@ -1,5 +1,7 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { registryItems } from './registry.mjs'
 import palette from '../docs/brand/assets/palette.json' with { type: 'json' }
 import base from '../docs/product/foundations/base.json' with { type: 'json' }
@@ -101,16 +103,42 @@ for (const [name, directory] of Object.entries({
   json(`${pub}/${file}`, data)
   catalogs[name] = { file, version: data.version }
 }
-const skills = ['design', 'accessibility', 'marketing', 'dashboard'].map((skill) => {
+const skills = ['design', 'accessibility', 'marketing', 'dashboard', 'icons'].map((skill) => {
   const file = `websoft9-${skill}.md`
   copyFileSync(`.agents/skills/websoft9-${skill}/SKILL.md`, `${pub}/${file}`)
   return file
 })
+const iconSource = 'docs/brand/assets/icons'
+const iconFiles = readdirSync(iconSource).filter((file) => file.endsWith('.svg')).sort()
+mkdirSync(`${pub}/icons`, { recursive: true })
+const domainIcons = iconFiles.map((file) => {
+  copyFileSync(`${iconSource}/${file}`, `${pub}/icons/${file}`)
+  return { id: file.replace(/\.svg$/, ''), file, svg: read(`${iconSource}/${file}`).trim() }
+})
+json('apps/docs/.content/domain-icons.json', domainIcons)
+const elementSource = 'docs/brand/assets/elements'
+const elementFiles = readdirSync(elementSource).filter((file) => file.endsWith('.svg')).sort()
+mkdirSync(`${pub}/elements`, { recursive: true })
+const brandElements = elementFiles.map((file) => {
+  copyFileSync(`${elementSource}/${file}`, `${pub}/elements/${file}`)
+  return { id: file.replace(/\.svg$/, ''), file, svg: read(`${elementSource}/${file}`).trim() }
+})
+json('apps/docs/.content/brand-elements.json', brandElements)
+const diagramSource = 'docs/brand/assets/diagrams'
+const diagramFiles = readdirSync(diagramSource).filter((file) => file.endsWith('.svg')).sort()
+mkdirSync(`${pub}/diagrams`, { recursive: true })
+const brandDiagrams = diagramFiles.map((file) => {
+  copyFileSync(`${diagramSource}/${file}`, `${pub}/diagrams/${file}`)
+  return { id: file.replace(/\.svg$/, ''), file, svg: read(`${diagramSource}/${file}`).trim() }
+})
+json('apps/docs/.content/brand-diagrams.json', brandDiagrams)
 const logo = read('packages/brand/websoft9.svg')
-const symbol = logo.slice(logo.indexOf('<linearGradient'), logo.lastIndexOf('</g>'))
+const symbol = logo
+  .slice(logo.indexOf('<linearGradient'), logo.lastIndexOf('</svg>'))
+  .trim()
 write(
   'packages/brand/mark.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 128">${symbol}</svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 118 128" shape-rendering="geometricPrecision">${symbol}</svg>`,
 )
 for (const file of ['brand/mark.svg', 'brand/websoft9.svg', 'tokens/tokens.css', 'tokens/design.json'])
   copyFileSync('packages/' + file, pub + '/' + file.split('/')[1])
@@ -118,7 +146,7 @@ write(
   `${pub}/theme.css`,
   read('packages/styles/theme.css').replace('@websoft9/tokens/tokens.css', './tokens.css'),
 )
-for (const pkg of ['ui', 'components', 'blocks'])
+for (const pkg of ['ui', 'components', 'blocks', 'brand'])
   execFileSync(
     'pnpm',
     [
@@ -141,6 +169,49 @@ for (const pkg of ['ui', 'components', 'blocks'])
     ],
     { stdio: 'inherit' },
   )
+const brand = await import('../packages/brand/dist/index.js')
+const brandVariants = {
+  'websoft9-stacked.svg': createElement(brand.Websoft9LogoStacked, {
+    width: 380,
+    height: 270,
+    title: 'Websoft9',
+  }),
+  'websoft9-wordmark.svg': createElement(brand.Websoft9Wordmark, {
+    width: 360,
+    height: 66,
+    title: 'Websoft9',
+  }),
+  'websoft9-black.svg': createElement(brand.Websoft9Logo, {
+    width: 508,
+    height: 128,
+    title: 'Websoft9',
+    tone: 'black',
+  }),
+  'websoft9-white.svg': createElement(brand.Websoft9Logo, {
+    width: 508,
+    height: 128,
+    title: 'Websoft9',
+    tone: 'white',
+  }),
+  'mark-black.svg': createElement(brand.Websoft9Mark, {
+    width: 118,
+    height: 128,
+    title: 'Websoft9 symbol',
+    tone: 'black',
+  }),
+  'mark-white.svg': createElement(brand.Websoft9Mark, {
+    width: 118,
+    height: 128,
+    title: 'Websoft9 symbol',
+    tone: 'white',
+  }),
+}
+for (const [file, element] of Object.entries(brandVariants)) {
+  const svg = `<?xml version="1.0" encoding="utf-8"?>\n${renderToStaticMarkup(element)}`
+  write(`packages/brand/${file}`, svg)
+  write(`${pub}/${file}`, svg)
+}
+const brandAssets = ['mark.svg', 'websoft9.svg', ...Object.keys(brandVariants)]
 const items = ['ui', 'components', 'blocks'].flatMap((pkg) => registryItems(pkg))
 json(
   `${pub}/items.json`,
@@ -186,9 +257,11 @@ json(`${pub}/release-manifest.json`, {
     'design.json',
     'tokens.css',
     'theme.css',
-    'mark.svg',
-    'websoft9.svg',
+    ...brandAssets,
     'registry.json',
     ...skills,
+    ...iconFiles.map((file) => `icons/${file}`),
+    ...elementFiles.map((file) => `elements/${file}`),
+    ...diagramFiles.map((file) => `diagrams/${file}`),
   ],
 })

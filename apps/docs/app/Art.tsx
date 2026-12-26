@@ -1,3 +1,4 @@
+import { Websoft9Mark } from '@websoft9/brand'
 import { Check, MousePointer2, Plus } from 'lucide-react'
 export function Stack() {
   return (
@@ -82,12 +83,7 @@ export function Stack() {
           </g>
         ))}
         <g transform="matrix(.91 .5 -.91 .5 0 -130) translate(-59 -64)">
-          <image
-            href="/mark.svg"
-            width="118"
-            height="128"
-            style={{ filter: 'brightness(0) invert(1)' }}
-          />
+          <Websoft9Mark width={118} height={128} tone="white" />
         </g>
       </g>
       {[

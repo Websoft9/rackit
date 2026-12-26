@@ -15,6 +15,7 @@ import {
   BookOpen,
 } from 'lucide-react'
 import { Button } from '@websoft9/ui'
+import { Websoft9Mark } from '@websoft9/brand'
 import { Stack, Illustration } from './Art'
 import Link from 'next/link'
 import { pages, Content } from './catalog'
@@ -268,7 +269,7 @@ export default function Docs({
           {menu ? <X /> : <Menu />}
         </button>
         <a href="/" className="brand" onClick={() => toggle(false)}>
-          <img src="/mark.svg" alt="" width="32" height="35" />
+          <Websoft9Mark width={32} height={35} />
           Rackit
         </a>
         {headerLinks}
@@ -484,7 +485,8 @@ export default function Docs({
                 <h1>{pageSource?.title}</h1>
                 <DocumentBody key={id} id={id} dark={dark} />
                 {pageSource?.url === domain.url
-                  ? domain.groups.map((g) => (
+                  ? domain.id !== 'brand' &&
+                    domain.groups.map((g) => (
                       <section key={g.en}>
                         <h2>{g.en}</h2>
                         <div className="topic-list">

@@ -1,0 +1,75 @@
+---
+id: brand-icons
+title: "Icons"
+order: 60
+icon: LayoutGrid
+ruleIds:
+  - brand.icons
+---
+
+Interface icons use third-party [Lucide](https://lucide.dev/icons/) through `lucide-react`; Rackit defines usage rules, not a general icon set. The gallery below shows Lucide icons. Websoft9-specific symbols use the [websoft9-icons](/websoft9-icons.md) skill; see [Icons](/product/foundations/icons/) for implementation code.
+
+## Icon set
+
+Examples of the shared Lucide outline style. Status icons use semantic color; labels stay visible.
+
+<IconGallery />
+
+## What to use an icon for
+
+- Use an icon to reinforce a command, category, status or navigation item. The label carries the meaning.
+- Use third-party Lucide outline icons for shared interface symbols.
+- Use publisher artwork for application identities and illustrations for concepts and relationships.
+- Avoid custom symbols when Lucide has a clear match. Do not use emoji, text glyphs or copied SVG paths as interface icons.
+- Keep one icon for one meaning across the product.
+
+## Custom domain icons
+
+Use a custom symbol only when Lucide has no clear match. These five draft domain icons follow the [Lucide icon specification](https://lucide.dev/contribute/icons/specification) through the [websoft9-icons](/websoft9-icons.md) skill and are shown for evaluation, not as a stable icon API:
+
+<DomainIconGallery />
+
+Do not replace a clear Lucide match with a custom icon. Record the product need, decision and owner before promoting a symbol to a product package.
+
+## Size and stroke
+
+- Use 16 px (`--w9-size-icon-sm`) for metadata and inline labels.
+- Use 20 px (`--w9-size-icon-md`) for controls and navigation.
+- Use 24 px (`--w9-size-icon-lg`) for sections and empty states.
+- Keep one outline stroke weight within a surface. Do not mix filled and outline icons in the same row.
+- Use a filled variant only when an existing component defines it for an active state.
+- Align icons to the text baseline or center and keep spacing consistent. Do not stretch or rotate icons.
+- Do not add shadows, gradients, borders or decorative backgrounds. Use a shared control or badge container when a background is required.
+
+## Color and surface
+
+- Use `currentColor` and semantic tokens: `ink` for default icons, `muted` for supporting icons, `primary` for interactive or selected states, and `success`, `warning`, `danger` for status.
+- Do not apply the logo gradient or blue-scale illustration fills to interface icons.
+- Keep meaningful icons at 3:1 contrast against adjacent colors. Pair status icons with text and do not rely on color alone.
+- Place icons on `surface` or `wash`; avoid busy photography and decorative gradients.
+
+## Accessibility and files
+
+- Mark decorative icons beside visible text `aria-hidden="true"`.
+- Give standalone icons and icon-only controls an accessible name with `aria-label`; expose selected, pressed or expanded state when applicable.
+- Keep interactive targets at least 24 × 24 CSS px with spacing, and keep focus visible. Follow the accessibility guidance.
+- Import named icons from `lucide-react` so unused symbols stay out of the bundle. Do not inline copied path data.
+- If a symbol truly needs a custom icon, record its source and usage beside the component, and keep the same grid and stroke rules.
+
+```tsx
+import { Server } from 'lucide-react'
+
+<Server size={20} aria-hidden="true" />
+```
+
+## Current examples
+
+| Example | What it shows | Source |
+| --- | --- | --- |
+| Icon set | Thirty third-party Lucide outline icons for resources, actions, status and navigation | `apps/docs/app/IconGallery.tsx` |
+| Custom domain set | Five candidate Websoft9 domain icons for unified control, deployment, connectors, runtime state and AI assistance | `docs/brand/assets/icons/` and `apps/docs/app/DomainIconGallery.tsx` |
+| Page and navigation icons | Lucide icons assigned to documentation pages and sidebar entries | `apps/docs/app/catalog.tsx` |
+| Shared controls | Close, select, date, send and action icons inside shared controls | `packages/ui` and `packages/components` |
+| Documentation signets | Larger entry artwork, not interface icons | `apps/docs/app/Art.tsx` |
+
+**Check:** Does the icon use Lucide's outline style at a shared size, inherit a semantic color, pair with text or an accessible name, and remain legible in both themes and at 200% zoom?

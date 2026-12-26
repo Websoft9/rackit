@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" fill="none">
+  <defs>
+    <linearGradient id="element-ribbon-plane-top" x2=".8" y2="1">
+      <stop stop-color="#f8fbff" />
+      <stop offset=".55" stop-color="#dbe8ff" />
+      <stop offset="1" stop-color="#90b4ff" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="140" cy="141" rx="86" ry="12" fill="#1f3799" opacity=".12" />
+  <path d="M74 82L140 120L140 133L74 95Z" fill="#203fc4" stroke="#294fe4" stroke-width="1" />
+  <path d="M206 82L140 120L140 133L206 95Z" fill="#1f3799" stroke="#203fc4" stroke-width="1" />
+  <path d="M140 44L206 82L140 120L74 82Z" fill="url(#element-ribbon-plane-top)" stroke="#ffffff" stroke-width="1.5" />
+</svg>

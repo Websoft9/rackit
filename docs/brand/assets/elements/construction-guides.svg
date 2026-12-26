@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" fill="none">
+  <defs>
+    <pattern id="element-grid" width="36" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0L36 24M0 24L36 0" stroke="#759cff" stroke-opacity=".28" stroke-width=".8" />
+    </pattern>
+    <radialGradient id="element-grid-fade">
+      <stop offset=".35" stop-color="#fff" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+    <mask id="element-grid-mask">
+      <rect width="280" height="160" fill="url(#element-grid-fade)" />
+    </mask>
+  </defs>
+  <g mask="url(#element-grid-mask)">
+    <rect width="280" height="160" fill="url(#element-grid)" />
+    <path d="M-20 28L300 132M-20 132L300 28" stroke="#759cff" stroke-opacity=".42" stroke-dasharray="4 7" />
+  </g>
+  <path d="M30 34h8m-4-4v8M242 42h8m-4-4v8M48 128h8m-4-4v8M224 122h8m-4-4v8" stroke="#5082ff" stroke-width="1.4" stroke-linecap="round" />
+</svg>

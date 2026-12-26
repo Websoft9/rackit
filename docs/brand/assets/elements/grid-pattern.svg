@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" fill="none">
+  <defs>
+    <pattern id="element-pattern-grid" width="48" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0L48 32M0 32L48 0" stroke="#759cff" stroke-opacity=".24" stroke-width=".8" />
+    </pattern>
+    <radialGradient id="element-pattern-fade">
+      <stop offset=".3" stop-color="#fff" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </radialGradient>
+    <mask id="element-pattern-mask">
+      <rect width="280" height="160" fill="url(#element-pattern-fade)" />
+    </mask>
+    <linearGradient id="element-pattern-fill" x2=".8" y2="1">
+      <stop stop-color="#f4faff" stop-opacity=".7" />
+      <stop offset="1" stop-color="#b9d0ff" stop-opacity=".35" />
+    </linearGradient>
+  </defs>
+  <g mask="url(#element-pattern-mask)">
+    <rect width="280" height="160" fill="url(#element-pattern-grid)" />
+  </g>
+  <path d="M140 22L236 78L140 134L44 78Z" fill="url(#element-pattern-fill)" stroke="#436afa" stroke-width="1.2" stroke-opacity=".55" />
+  <path d="M140 40L212 82L140 124L68 82Z" stroke="#294fe4" stroke-width="1.1" stroke-opacity=".45" />
+  <path d="M140 58L188 86L140 114L92 86Z" stroke="#294fe4" stroke-width="1.1" stroke-opacity=".55" />
+  <path d="M140 76L164 89L140 102L116 89Z" fill="#dbe8ff" stroke="#436afa" stroke-width="1.1" stroke-opacity=".75" />
+  <path d="M38 34l8 8m0-8l-8 8M234 118l8 8m0-8l-8 8" stroke="#5082ff" stroke-width="1.4" stroke-linecap="round" opacity=".7" />
+</svg>

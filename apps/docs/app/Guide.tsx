@@ -1,3 +1,11 @@
+import type { ReactNode } from 'react'
+import { Download } from 'lucide-react'
+import {
+  Websoft9Logo,
+  Websoft9LogoStacked,
+  Websoft9Mark,
+  Websoft9Wordmark,
+} from '@websoft9/brand'
 import { AppCard, DeploymentStatus, ResourceUsage } from '@websoft9/components'
 import { documents } from '../.content'
 import type { MDXComponents } from 'mdx/types'
@@ -16,6 +24,11 @@ import { PrincipleExamples } from './PrincipleExamples'
 
 import './guide.css'
 import { IndustrialHero } from './Industrial'
+import { IllustrationGallery } from './Illustrations'
+import { IconGallery } from './IconGallery'
+import { DomainIconGallery } from './DomainIconGallery'
+import { ElementGallery, PatternGallery, ElementComposition } from './Elements'
+import { DiagramGallery } from './Diagrams'
 
 const { terms } = shared
 const { context: modes, dark, light, duration, text } = design
@@ -157,6 +170,13 @@ function guideBlocks(page: string, zh: boolean) {
     CompareUI: () => <BrandGuide page="ui-contexts" zh={zh} />,
     BrandColorSwatch,
     BrandPalette,
+    IllustrationGallery,
+    IconGallery,
+    DomainIconGallery,
+    ElementGallery,
+    PatternGallery,
+    ElementComposition,
+    DiagramGallery,
     PackageVersion: () => (
       <>
         <p>
@@ -164,40 +184,161 @@ function guideBlocks(page: string, zh: boolean) {
         </p>
       </>
     ),
-    LogoGallery: () => (
-      <>
-        <div className="w9-grid">
-          {(['light', 'dark'] as const).map((theme) => (
-            <div key={theme}>
+    LogoGallery: () => {
+      const download = (href: string, en: string, zhLabel: string) => (
+        <a
+          className="logo-download"
+          download
+          href={href}
+          aria-label={t(`Download ${en}`, `下载${zhLabel}`)}
+          title={t('Download logo', '下载标志')}
+        >
+          <Download size={18} aria-hidden="true" />
+        </a>
+      )
+      const tile = (
+        key: string,
+        title: string,
+        note: string | null,
+        href: string,
+        en: string,
+        zhLabel: string,
+        preview: ReactNode,
+        dark = false,
+      ) => (
+        <figure className="logo-tile" key={key}>
+          <div
+            className={`logo-stage${dark ? ' is-dark' : ''}`}
+            style={{
+              background: dark
+                ? palette.dark.surface.$value.hex
+                : palette.light.surface.$value.hex,
+            }}
+          >
+            {preview}
+            {download(href, en, zhLabel)}
+          </div>
+          <figcaption>
+            <strong>{title}</strong>
+            {note ? <span>{note}</span> : null}
+          </figcaption>
+        </figure>
+      )
+      return (
+        <>
+          <div className="logo-primary">
+            <figure className="logo-tile">
               <div
-                className="logo-sample"
+                className="logo-stage"
+                style={{ background: palette.light.surface.$value.hex }}
+              >
+                <Websoft9Logo width={200} height={50} title="Websoft9" />
+                {download('/websoft9.svg', 'horizontal logo', '横版标志')}
+              </div>
+              <figcaption>
+                <strong>{t('Horizontal lockup', '横版组合')}</strong>
+                <span>{t('Primary form on light surfaces.', '浅色背景上的主要形态。')}</span>
+              </figcaption>
+            </figure>
+            <figure className="logo-tile">
+              <div
+                className="logo-stage is-dark"
                 style={{
-                  background: palette[theme].surface.$value.hex,
-                  color: palette[theme].ink.$value.hex,
+                  background: palette.dark.surface.$value.hex,
+                  color: palette.dark.ink.$value.hex,
                 }}
               >
-                {theme === 'light' ? (
-                  <img src="/websoft9.svg" width="200" alt="Websoft9" />
-                ) : (
-                  <>
-                    <img src="/mark.svg" width="40" alt="" />
-                    Websoft9
-                  </>
-                )}
+                <span className="logo-dark-lockup">
+                  <Websoft9Mark width={40} height={43} />
+                  <span>Websoft9</span>
+                </span>
+                {download('/mark.svg', 'symbol', '图形标志')}
               </div>
-              <a download href={theme === 'light' ? '/websoft9.svg' : '/mark.svg'}>
-                {theme === 'light' ? t('Horizontal logo', '横版标志') : t('Symbol only', '仅图形标志')} ·
-                SVG ↓
-              </a>
-            </div>
-          ))}
-        </div>
-        <h2>{t('Clear space and scale', '安全留白与缩放')}</h2>
+              <figcaption>
+                <strong>{t('On dark surfaces', '深色背景')}</strong>
+                <span>
+                  {t('Gradient symbol with high-contrast text.', '渐变图形搭配高对比文字。')}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+          <h2>{t('Lockups', '组合形态')}</h2>
+          <div className="logo-variants">
+            {tile(
+              'stacked',
+              t('Stacked', '上下排列'),
+              t('Square and vertical layouts.', '方形与竖向布局。'),
+              '/websoft9-stacked.svg',
+              'stacked logo',
+              '上下排列标志',
+              <Websoft9LogoStacked width={120} height={85} title="Websoft9" />,
+            )}
+            {tile(
+              'wordmark',
+              t('Wordmark', '字标'),
+              t('When the symbol already appears nearby.', '图标已在附近出现时使用。'),
+              '/websoft9-wordmark.svg',
+              'wordmark',
+              '字标',
+              <Websoft9Wordmark width={176} height={32} title="Websoft9" />,
+            )}
+            {tile(
+              'symbol',
+              t('Symbol', '图形'),
+              t('Favicon, app icon and compact navigation.', '图标、应用图标和紧凑导航。'),
+              '/mark.svg',
+              'symbol logo',
+              '图形标志',
+              <Websoft9Mark width={48} height={52} title="Websoft9 symbol" />,
+            )}
+          </div>
+          <h2>{t('Color variants', '颜色版本')}</h2>
+          <div className="logo-variants is-four">
+            {tile(
+              'black',
+              t('Black', '黑色'),
+              null,
+              '/websoft9-black.svg',
+              'black horizontal logo',
+              '黑色横版标志',
+              <Websoft9Logo width={140} height={35} tone="black" title="Websoft9" />,
+            )}
+            {tile(
+              'white',
+              t('White', '白色'),
+              null,
+              '/websoft9-white.svg',
+              'white horizontal logo',
+              '白色横版标志',
+              <Websoft9Logo width={140} height={35} tone="white" title="Websoft9" />,
+              true,
+            )}
+            {tile(
+              'symbol-black',
+              t('Symbol · black', '图形 · 黑色'),
+              null,
+              '/mark-black.svg',
+              'black symbol',
+              '黑色图形',
+              <Websoft9Mark width={44} height={48} tone="black" />,
+            )}
+            {tile(
+              'symbol-white',
+              t('Symbol · white', '图形 · 白色'),
+              null,
+              '/mark-white.svg',
+              'white symbol',
+              '白色图形',
+              <Websoft9Mark width={44} height={48} tone="white" />,
+              true,
+            )}
+          </div>
+          <h2>{t('Clear space and scale', '安全留白与缩放')}</h2>
         <div className="logo-scale">
           {[24, 40, 64].map((size) => (
             <div key={size}>
               <div style={{ padding: size / 4 }}>
-                <img width={size} src="/mark.svg" alt="" />
+                <Websoft9Mark width={size} height={Math.round((size * 128) / 118)} />
               </div>
               <code>
                 {size} px · {size / 4} px
@@ -242,8 +383,9 @@ function guideBlocks(page: string, zh: boolean) {
                 ]
           }
         />
-      </>
-    ),
+        </>
+      )
+    },
     ThemeComparison: () => (
       <>
         <div className="w9-grid">

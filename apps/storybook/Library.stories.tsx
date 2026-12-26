@@ -1,4 +1,10 @@
 import React from 'react'
+import {
+  Websoft9Logo,
+  Websoft9LogoStacked,
+  Websoft9Mark,
+  Websoft9Wordmark,
+} from '../../packages/brand/index'
 import { CpuReadings } from '../docs/app/CpuReadings'
 import { AppActions, BackupAction, Feedback, ServerForm } from '../docs/app/ProductExamples'
 import { AppIdentity, ContextComparison, Guide } from '../docs/app/Guide'
@@ -49,6 +55,21 @@ export const Modal = () => (
   <Dialog title="Review" trigger={<Button>Open</Button>}>
     Ready to deploy
   </Dialog>
+)
+export const BrandLogos = () => (
+  <div style={{ display: 'grid', gap: 24, justifyItems: 'start' }}>
+    <div className="w9-row" style={{ gap: 24 }}>
+      <Websoft9Logo width={200} height={50} title="Websoft9" />
+      <Websoft9LogoStacked width={120} height={85} title="Websoft9" />
+      <Websoft9Wordmark width={180} height={33} title="Websoft9" />
+      <Websoft9Mark width={40} height={43} title="Websoft9 symbol" />
+    </div>
+    <div className="w9-row" style={{ gap: 24, padding: 16, background: '#111829' }}>
+      <Websoft9Logo width={200} height={50} tone="white" title="Websoft9" />
+      <Websoft9LogoStacked width={120} height={85} tone="white" title="Websoft9" />
+      <Websoft9Mark width={40} height={43} tone="white" title="Websoft9 symbol" />
+    </div>
+  </div>
 )
 export const MissingReading = () => <CpuReadings unknown="Unknown" />
 export const Internationalization = () => <LocaleExamples page="internationalization" />

@@ -162,7 +162,7 @@ test('registry and skill exports', () => {
     assert.equal(data.name, item.name)
     assert.ok(data.files[0].content.includes('export '))
   }
-  for (const id of ['design', 'accessibility', 'dashboard', 'marketing'])
+  for (const id of ['design', 'accessibility', 'dashboard', 'marketing', 'icons'])
     assert.ok(read(`websoft9-${id}.md`).includes(`name: websoft9-${id}\n`))
 })
 

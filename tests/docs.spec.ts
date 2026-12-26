@@ -102,6 +102,7 @@ test('/brand opens the brand overview with all sidebar groups expanded', async (
   await expect(page.locator('aside a[href="/brand/guidelines/introduction/"]')).toBeVisible()
   await expect(page.locator('aside a[href="/brand/assets/logo/"]')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Overview', exact: true })).toHaveCount(0)
+  await expect(page.locator('.topic-list')).toHaveCount(0)
 })
 test('Brand navigation, assets and interaction examples', async ({ page }) => {
   await page.goto('/brand/guidelines/introduction/')
@@ -131,17 +132,33 @@ test('Brand navigation, assets and interaction examples', async ({ page }) => {
   await expect(group).toHaveAttribute('aria-expanded', 'true')
   await page.locator('aside a[href="/brand/assets/logo/"]').click()
   for (const asset of ['websoft9', 'mark']) {
-    await expect(page.locator(`main a[download][href="/${asset}.svg"]`)).toBeVisible()
-    await expect(page.locator(`main .logo-sample img[src="/${asset}.svg"]`)).toHaveJSProperty(
-      'complete',
-      true,
-    )
-    expect(
-      await page
-        .locator(`main .logo-sample img[src="/${asset}.svg"]`)
-        .evaluate((img: HTMLImageElement) => img.naturalWidth),
-    ).toBeGreaterThan(0)
+    await expect(page.locator(`main a[download][href="/${asset}.svg"]`).first()).toBeVisible()
   }
+  await expect(page.locator('main .logo-dark-lockup svg')).toHaveCount(1)
+  await expect(page.locator('main .logo-primary .logo-tile').first().locator('svg')).toHaveAttribute(
+    'viewBox',
+    '0 0 508 128',
+  )
+  await expect(page.locator('main .logo-primary .logo-tile').first().locator('svg')).toHaveAttribute(
+    'role',
+    'img',
+  )
+  await expect(page.locator('main .logo-dark-lockup svg')).toHaveAttribute('viewBox', '0 0 118 128')
+  await expect(
+    page.locator('main .logo-primary .logo-tile').first().locator('svg path'),
+  ).toHaveCount(9)
+  await expect(page.locator('main .logo-scale svg')).toHaveCount(3)
+  await expect(page.locator('main .logo-variants .logo-tile')).toHaveCount(7)
+  await expect(page.locator('main .logo-download')).toHaveCount(9)
+  for (const asset of [
+    'websoft9-stacked',
+    'websoft9-wordmark',
+    'websoft9-black',
+    'websoft9-white',
+    'mark-black',
+    'mark-white',
+  ])
+    await expect(page.locator(`main a[download][href="/${asset}.svg"]`)).toBeVisible()
   await (await revealNavLink(page, 'interaction')).click()
   await expect(page.getByRole('button', { name: 'Deploy app' })).toBeDisabled()
   await page.getByRole('tab', { name: 'Settings' }).press('ArrowRight')

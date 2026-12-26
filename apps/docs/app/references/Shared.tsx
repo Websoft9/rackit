@@ -1,4 +1,5 @@
 import { Database, FileText, Layers, Cloud, GitBranch, Workflow } from 'lucide-react'
+import { Websoft9Mark } from '@websoft9/brand'
 import { DeploymentStatus } from '@websoft9/components'
 import shared from '../../.content/shared.json'
 
@@ -32,7 +33,7 @@ export function Status({ state, t }: { state: State; t: Copy }) {
 export function Wordmark() {
   return (
     <a className="ref-logo" href="/landing/">
-      <img width="30" height="33" src="/mark.svg" alt="" />
+      <Websoft9Mark width={30} height={33} />
       Websoft9
     </a>
   )

@@ -10,6 +10,12 @@ const generated = [
   'packages/tokens/tokens.css',
   'packages/styles/tailwind.css',
   'packages/brand/mark.svg',
+  'packages/brand/websoft9-stacked.svg',
+  'packages/brand/websoft9-wordmark.svg',
+  'packages/brand/websoft9-black.svg',
+  'packages/brand/websoft9-white.svg',
+  'packages/brand/mark-black.svg',
+  'packages/brand/mark-white.svg',
 ]
 git('ls-files', '--error-unmatch', '--', ...generated)
 const drift = git('diff', '--name-only', 'HEAD', '--', ...generated).trim()

@@ -7,11 +7,19 @@
     "access": "public"
   },
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./*": "./*"
   },
   "files": [
+    "dist",
     "*.css",
     "*.json",
     "*.svg"
-  ]
+  ],
+  "peerDependencies": {
+    "react": "^19"
+  }
 }

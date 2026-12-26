@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="element-loop-ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#90b4ff" />
+      <stop offset=".45" stop-color="#436afa" />
+      <stop offset="1" stop-color="#203fc4" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="140" cy="142" rx="92" ry="11" fill="#1f3799" opacity=".1" />
+  <path d="M140 80C116 48 74 32 48 48C22 64 22 96 48 112C74 128 116 112 140 80C164 48 206 32 232 48C258 64 258 96 232 112C206 128 164 112 140 80Z" stroke="url(#element-loop-ribbon)" stroke-width="18" />
+  <path d="M48 48C62 54 74 62 84 72M232 48C218 54 206 62 196 72M48 112C62 106 74 98 84 88M232 112C218 106 206 98 196 88" stroke="#ffffff" stroke-width="2" stroke-opacity=".45" stroke-linecap="round" />
+</svg>

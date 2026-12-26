@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" fill="none">
+  <defs>
+    <linearGradient id="element-fold-left" x1="0" x2="1" y2="1">
+      <stop stop-color="#f8fbff" />
+      <stop offset=".55" stop-color="#90b4ff" />
+      <stop offset="1" stop-color="#436afa" />
+    </linearGradient>
+    <linearGradient id="element-fold-right" x1="1" x2="0" y2="1">
+      <stop stop-color="#dbe8ff" />
+      <stop offset=".55" stop-color="#436afa" />
+      <stop offset="1" stop-color="#203fc4" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="140" cy="138" rx="88" ry="12" fill="#1f3799" opacity=".12" />
+  <path d="M56 64L140 112L140 130L56 82Z" fill="url(#element-fold-left)" stroke="#ffffff" stroke-width="1.4" />
+  <path d="M224 64L140 112L140 130L224 82Z" fill="url(#element-fold-right)" stroke="#ffffff" stroke-width="1.4" />
+  <path d="M140 112V130" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M62 63L140 108L218 63" stroke="#294fe4" stroke-width="1.5" stroke-linecap="round" />
+</svg>
