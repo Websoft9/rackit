@@ -28,7 +28,13 @@ function Github() {
     </svg>
   )
 }
-export default function Docs({ id = 'overview' }: { id?: string }) {
+export default function Docs({
+  id = 'overview',
+  expandAll = false,
+}: {
+  id?: string
+  expandAll?: boolean
+}) {
   const home = id === 'overview'
   const pageSource = byKey.get(id)
   const domain = home ? domains[0] : domainFor(id)
@@ -37,13 +43,36 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
     [menu, toggle] = useState(false),
     [search, show] = useState(false),
     [query, type] = useState(''),
-    [expanded, expand] = useState<string[]>(category ? [category.en] : []),
+    [expanded, expand] = useState<string[]>(
+      expandAll ? domain.groups.map((g) => g.en) : category ? [category.en] : [],
+    ),
     [toc, setToc] = useState<{ id: string; text: string; level: number }[]>([]),
     [activeHeading, setActiveHeading] = useState('')
   const main = useRef<HTMLElement>(null)
   const article = useRef<HTMLElement>(null)
   const menuTrigger = useRef<HTMLButtonElement>(null)
   const sidebar = useRef<HTMLElement>(null)
+  const sidebarStateKey = `rackit-sidebar:${domain.id}`
+  useEffect(() => {
+    if (!expandAll) return
+    try {
+      const stored: unknown = JSON.parse(sessionStorage.getItem(sidebarStateKey) ?? 'null')
+      if (Array.isArray(stored))
+        expand(
+          stored.filter(
+            (en): en is string =>
+              typeof en === 'string' && domain.groups.some((group) => group.en === en),
+          ),
+        )
+    } catch {
+      // Ignore malformed sidebar state.
+    }
+  }, [domain, expandAll, sidebarStateKey])
+  const toggleGroup = (en: string, closed: boolean) => {
+    const next = closed ? [...expanded, en] : expanded.filter((key) => key !== en)
+    expand(next)
+    if (expandAll) sessionStorage.setItem(sidebarStateKey, JSON.stringify(next))
+  }
   useEffect(() => {
     function redirectHash() {
       if (!home || !location.hash) return
@@ -91,7 +120,7 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
         .filter((heading) => {
           const context = heading.closest('[data-w9]')
           return (
-            !heading.closest('.demo, .w9-panel') &&
+            !heading.closest('.demo, .w9-panel, .industrial-hero') &&
             !heading.classList.contains('w9-title') &&
             (!context || context === document.body)
           )
@@ -340,7 +369,7 @@ export default function Docs({ id = 'overview' }: { id?: string }) {
                   <section key={en}>
                     <button
                       aria-expanded={!closed}
-                      onClick={() => expand(closed ? [...expanded, en] : expanded.filter((k) => k !== en))}
+                      onClick={() => toggleGroup(en, closed)}
                     >
                       {en}
                       {closed ? <ChevronRight /> : <ChevronDown />}

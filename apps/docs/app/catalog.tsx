@@ -60,10 +60,10 @@ import {
   Activity,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import palette from '@websoft9/tokens/palette.json'
-import base from '@websoft9/tokens/base.json'
+import design from '@websoft9/tokens/design.json'
 import registryNames from '../public/items.json'
 import shared from '../.content/shared.json'
+import { localized } from './localized'
 import { CpuReadings } from './CpuReadings'
 import { Article, Guide, AppIdentity } from './Guide'
 import { MarkdownHeaderCell, MarkdownTable } from './MarkdownTable'
@@ -72,6 +72,7 @@ import entries from '../.content/pages.json'
 import type { LucideIcon } from 'lucide-react'
 
 const { positioning } = shared
+const { blue, dark: darkColors, light, space } = design
 const icons: Record<string, LucideIcon> = {
   Accessibility,
   Activity,
@@ -290,7 +291,7 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
           <a href="/product/templates/marketplace/">{zh ? '应用' : 'Apps'}</a>
         </Header>
         <Hero
-          title={positioning.headline[zh ? 'zh' : 'en']}
+          title={localized(positioning.headline, zh)}
           description={
             zh
               ? '查看每台服务器上的应用及其资源用量。'
@@ -339,7 +340,7 @@ const examples: Record<string, [ReactNode | ((zh: boolean) => ReactNode), string
         <Footer>© Websoft9</Footer>
       </div>
     ),
-    `<Hero title="${positioning.headline.en}" description="See which apps run on each server and how much capacity they use." />`,
+    `<Hero title="${localized(positioning.headline, false)}" description="See which apps run on each server and how much capacity they use." />`,
   ],
   documentation: [
     <article data-w9="documentation">
@@ -478,18 +479,22 @@ export function Content({ id, dark }: { id: string; dark: boolean }) {
     ),
     Palette: () => (
       <>
-        {Object.entries({ semantic: palette[dark ? 'dark' : 'light'], blue: palette.blue }).map(
+        {Object.entries({ semantic: dark ? darkColors : light, blue }).map(
           ([k, colors]) => (
             <section key={k}>
               <h2>{k}</h2>
               <div className="swatches">
-                {Object.entries(colors).map(([key, value]) => (
-                  <div key={key}>
-                    <i style={{ background: value }} />
-                    {key}
-                    <small>{value}</small>
-                  </div>
-                ))}
+                {Object.entries(colors).map(([key, token]) => {
+                  if (typeof token === 'string') return null
+                  const { hex } = token.$value
+                  return (
+                    <div key={key}>
+                      <i style={{ background: hex }} />
+                      {key}
+                      <small>{hex}</small>
+                    </div>
+                  )
+                })}
               </div>
             </section>
           ),
@@ -500,7 +505,7 @@ export function Content({ id, dark }: { id: string; dark: boolean }) {
       <>
         {(['xs', 'sm', 'md', 'lg', 'xl', 'row', 'section', 'control-y'] as const).map((k) => (
           <p key={k}>
-            --w9-space-{k} · {base.space[k].$value.value}px{' '}
+            --w9-space-{k} · {space[k].$value.value}px{' '}
             <span
               style={{
                 display: 'inline-block',

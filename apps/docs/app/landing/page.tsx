@@ -1,12 +1,13 @@
 import { Reference } from '../references/Reference'
 
 import shared from '../../.content/shared.json'
+import { localized } from '../localized'
 
 const { positioning } = shared
 
 export const metadata = {
-  title: `${positioning.headline.en} · Websoft9 demo`,
-  description: positioning.statement.en,
+  title: `${localized(positioning.headline, false)} · Websoft9 demo`,
+  description: localized(positioning.statement, false),
 }
 
 export default function Landing() {

@@ -2,22 +2,24 @@ import { AppCard, DeploymentStatus, ResourceUsage } from '@websoft9/components'
 import { documents } from '../.content'
 import type { MDXComponents } from 'mdx/types'
 import { Button, Table, Tabs } from '@websoft9/ui'
-import base from '@websoft9/tokens/base.json'
-import { context as modes } from '@websoft9/tokens/design.json'
-import palette from '@websoft9/tokens/palette.json'
+import design from '@websoft9/tokens/design.json'
 import uiPackage from '../../../packages/ui/package.json'
 import shared from '../.content/shared.json'
 import { Stack } from './Art'
 import { BrandGuide } from './BrandGuide'
+import { BrandColorSwatch, BrandPalette } from './BrandColors'
 import { LocaleExamples } from './LocaleExamples'
 import { MarkdownHeaderCell, MarkdownTable } from './MarkdownTable'
 import { ObjectGuide } from './ObjectGuide'
 import { Pattern } from './Patterns'
+import { PrincipleExamples } from './PrincipleExamples'
 
 import './guide.css'
-import { Introduction, Directions } from './Industrial'
+import { IndustrialHero } from './Industrial'
 
-const { positioning, terms } = shared
+const { terms } = shared
+const { context: modes, dark, light, duration, text } = design
+const palette = { light, dark }
 
 const app = { name: 'PostgreSQL', version: '17', status: 'Running' } as const
 
@@ -140,77 +142,26 @@ export function ContextComparison({ zh }: { zh: boolean }) {
 
 function guideBlocks(page: string, zh: boolean) {
   const t = (en: string, cn: string) => (zh ? cn : en)
-  const locale = zh ? 'zh' : 'en'
-  const { statement, headline, domains, scopeNote } = positioning
   const instant = '2026-05-14T08:30:00Z'
   return {
     table: MarkdownTable,
     th: MarkdownHeaderCell,
-    IndustrialHero: () => <Introduction zh={zh} />,
-    Studies: () => <Directions zh={zh} />,
+    IndustrialHero,
+    PrincipleExamples,
     ContextComparison: () => <ContextComparison zh={zh} />,
     Pattern: () => <Pattern id={page} zh={zh} />,
     ObjectGuide: () => <ObjectGuide page={page} zh={zh} />,
     LocaleExamples: () => <LocaleExamples page={page} />,
     Capitalization: () => <BrandGuide page="brand-style" zh={zh} />,
-    Statements: () => <BrandGuide page="brand-culture" zh={zh} />,
     Blocks: () => <BrandGuide page="brand-blocks" zh={zh} />,
     CompareUI: () => <BrandGuide page="ui-contexts" zh={zh} />,
+    BrandColorSwatch,
+    BrandPalette,
     PackageVersion: () => (
       <>
         <p>
           {t('Workspace UI package version', '工作区 UI 软件包版本')} <code>{uiPackage.version}</code>
         </p>
-      </>
-    ),
-    Positioning: () => (
-      <>
-        <div className="brand-stage">
-          <div>
-            <img src="/mark.svg" width="48" alt="" />
-            <strong>{statement[locale]}</strong>
-          </div>
-          <Stack />
-        </div>
-        <p>{t('Campaign headline', '推广标题')}: {headline[locale]}</p>
-        <h2>{t('What does the panel manage?', '控制面板管理什么？')}</h2>
-        <div className="w9-grid">
-          <section className="w9-panel">
-            <h3>{t('Applications', '应用')}</h3>
-            <p>{domains.applications[locale]}</p>
-            {t(
-              'Start with the app and its owner. A self-hosted app may need deployment. A SaaS app may only need an account connection.',
-              '先明确应用及其管理方。自托管应用可能需要部署，而 SaaS 应用可能只需连接账号。',
-            )}
-          </section>
-          <section className="w9-panel">
-            <h3>{t('Infrastructure', '基础设施')}</h3>
-            <p>{domains.infrastructure[locale]}</p>
-            {t(
-              'Show the relationship between a resource and the apps that depend on it. For example, which apps run on web-01?',
-              '说明资源与依赖它的应用之间的关系。例如，哪些应用运行在 web-01 上？',
-            )}
-          </section>
-        </div>
-        <p>{scopeNote[locale]}</p>
-      </>
-    ),
-    BrandLinks: () => (
-      <>
-        <a href={zh ? '/landing/?locale=zh' : '/landing/?locale=en'}>
-          {t('Explore the self-hosted deployment demo', '查看自托管部署演示')} →
-        </a>
-        <h2>{t('Brand resources', '品牌资源')}</h2>
-        <div className="listing">
-          <a href="/brand/identity/culture/">{t('Understand our values', '了解理念与价值观')}</a>
-          <a href="/brand/messaging/style/">{t('Check spelling and style', '核对写法与格式')}</a>
-          <a href="/brand/messaging/voice/">{t('Write a headline', '撰写标题')}</a>
-          <a href="/brand/logo/">{t('Download the logo', '下载标志')}</a>
-          <a href="/brand/visual-identity/visual-language/">
-            {t('Choose colors and type', '选择色彩与字体')}
-          </a>
-          <a href="/brand/visual-identity/imagery/">{t('Prepare imagery', '准备图像')}</a>
-        </div>
       </>
     ),
     LogoGallery: () => (
@@ -220,7 +171,10 @@ function guideBlocks(page: string, zh: boolean) {
             <div key={theme}>
               <div
                 className="logo-sample"
-                style={{ background: palette[theme].surface, color: palette[theme].ink }}
+                style={{
+                  background: palette[theme].surface.$value.hex,
+                  color: palette[theme].ink.$value.hex,
+                }}
               >
                 {theme === 'light' ? (
                   <img src="/websoft9.svg" width="200" alt="Websoft9" />
@@ -297,18 +251,24 @@ function guideBlocks(page: string, zh: boolean) {
             <div
               key={theme}
               className="w9-panel"
-              style={{ background: palette[theme].surface, color: palette[theme].ink }}
+              style={{
+                background: palette[theme].surface.$value.hex,
+                color: palette[theme].ink.$value.hex,
+              }}
             >
               <strong style={{ fontSize: 'var(--w9-text-title)' }}>Websoft9</strong>
               <p>{t('Choose an app to deploy.', '选择要部署的应用。')}</p>
               <Button
                 asChild
-                style={{ background: palette[theme].primary, color: palette[theme]['on-primary'] }}
+                style={{
+                  background: palette[theme].primary.$value.hex,
+                  color: palette[theme]['on-primary'].$value.hex,
+                }}
               >
                 <a href="/product/templates/marketplace/">{t('Browse apps', '浏览应用')}</a>
               </Button>
               <p>
-                <code>primary · {palette[theme].primary}</code>
+                <code>primary · {palette[theme].primary.$value.hex}</code>
               </p>
             </div>
           ))}
@@ -355,14 +315,14 @@ function guideBlocks(page: string, zh: boolean) {
               'Hover or focus the link. Keyboard focus has a visible outline. Hover feedback takes ',
               '悬停或聚焦链接。键盘焦点有清晰轮廓。悬停反馈时长为 ',
             )}
-            {base.duration.fast.$value.value} ms{t(' with motion enabled.', '（已开启动效时）。')}
+            {duration.fast.$value.value} ms{t(' with motion enabled.', '（已开启动效时）。')}
           </p>
         </div>
       </>
     ),
     TypeScale: () => (
       <>
-        {Object.entries(base.text).map(([key, token]) =>
+        {Object.entries(text).map(([key, token]) =>
           typeof token !== 'string' ? (
             <div className="type-sample" key={key}>
               <code>

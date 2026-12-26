@@ -281,7 +281,7 @@
   color: var(--w9-color-on-log);
   overflow: auto;
   padding: var(--w9-space-md);
-  font: var(--w9-text-sm)/1.7 var(--w9-font-mono);
+  font: var(--w9-text-sm)/var(--w9-leading-body) var(--w9-font-mono);
 }
 .w9-grid {
   display: grid;
@@ -293,7 +293,7 @@
   overflow-wrap: anywhere;
 }
 .w9-hero h1 {
-  font-size: clamp(2rem, 5vw, var(--w9-text-display));
+  font-size: var(--w9-text-display);
   line-height: var(--w9-leading-heading);
   text-wrap: balance;
 }
@@ -337,7 +337,7 @@
   width: 20rem;
 }
 .w9-tip {
-  font: var(--w9-text-sm)/1.5 var(--w9-font-sans);
+  font: var(--w9-text-sm)/var(--w9-leading-control) var(--w9-font-sans);
   color: var(--w9-color-surface);
   background: var(--w9-color-ink);
   max-width: min(20rem, 90vw);

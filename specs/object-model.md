@@ -1,6 +1,6 @@
 # Product objects
 
-The [catalog](object-catalog.json) describes what a person needs to recognize and act on across Websoft9 products. It is a design contract. Consumers maintain their own domain models, access decisions, API adapters and translations. See [AppOS research](product-research/appos.md) for the source evidence.
+The [catalog](../docs/product/objects/object-catalog.json) describes what a person needs to recognize and act on across Websoft9 products. It is a design contract. Consumers maintain their own domain models, access decisions, API adapters and translations. See [AppOS research](product-research/appos.md) for the source evidence.
 
 ## Scope and admission
 
@@ -49,4 +49,4 @@ Loading retains the last confirmed identity and announces progress. Empty result
 
 `id` is a stable type ID. `group` and `kind` classify it. `source` refers to an evidence key; `direction` marks a candidate. Source observations justify design exploration only. `identity` and `summary` describe display fields in English. `actions` are possible verbs subject to capabilities, state and permission. `dimensions` lists applicable axes; a consumer may omit an irrelevant one. `relations` lists supported directed examples. English is the source language. `zh` supplies reference labels. Match `rules` to `ruleIds` in the [object guides](../docs/product/objects/index.mdx).
 
-Example: find `app-instance`, join `dimensions` by name and follow `relations` in both directions. Never import a catalog ID as a React component. Resolve actual controls against [the component catalog](component-catalog.json). When an ID changes meaning, allocate a new ID and document migration. Increment the format version for incompatible schema changes. Run `pnpm test` to validate cross-references and distribution. Consumers should flag unsupported versions.
+Example: find `app-instance`, join `dimensions` by name and follow `relations` in both directions. Never import a catalog ID as a React component. Resolve actual controls against [the component catalog](../docs/product/components/component-catalog.json). When an ID changes meaning, allocate a new ID and document migration. Increment the format version for incompatible schema changes. Run `pnpm test` to validate cross-references and distribution. Consumers should flag unsupported versions.

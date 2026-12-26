@@ -22,8 +22,11 @@ h3,
 p {
   margin: 0;
 }
-body {
-  letter-spacing: -0.012em;
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--w9-font-mono);
 }
 button,
 a {
@@ -70,9 +73,8 @@ aside nav :is(button, a) {
   align-items: center;
 }
 .brand {
-  font-size: 22px;
-  font-weight: 730;
-  letter-spacing: -1px;
+  font-size: var(--w9-text-title);
+  font-weight: 700;
   gap: 9px;
 }
 .domains {
@@ -80,8 +82,8 @@ aside nav :is(button, a) {
   align-self: stretch;
   gap: 28px;
   margin-left: auto;
-  font-size: 14px;
-  font-weight: 560;
+  font-size: var(--w9-text-sm);
+  font-weight: 600;
 }
 .domains a,
 .domains .resources-trigger {
@@ -121,8 +123,8 @@ aside nav :is(button, a) {
   gap: 10px;
   padding: 9px 10px;
   border-radius: 7px;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: var(--w9-text-sm);
+  line-height: var(--w9-leading-control);
   color: var(--ink);
   outline: none;
 }
@@ -152,10 +154,11 @@ main.home {
   margin-left: 0;
 }
 aside nav .area-title {
-  font-size: 18px;
+  font-size: var(--w9-text-body);
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 600;
   margin-bottom: 20px;
+  padding: 0 12px;
 }
 aside nav section a {
   min-height: 39px;
@@ -170,7 +173,7 @@ aside nav section a {
   gap: 10px 20px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--w9-text-body);
 }
 .topic-list a:hover {
   text-decoration: underline;
@@ -184,7 +187,7 @@ aside nav section a {
   border-radius: 9px;
   gap: 8px;
   padding: 0 7px 0 11px;
-  font-size: 13px;
+  font-size: var(--w9-text-sm);
   color: var(--muted);
   margin-right: 7px;
 }
@@ -196,7 +199,9 @@ aside nav section a {
 }
 .search kbd {
   margin-left: auto;
-  font: 12px var(--w9-font-sans);
+  font-family: var(--w9-font-mono);
+  font-size: var(--w9-text-sm);
+  line-height: var(--w9-leading-control);
   border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--paper);
@@ -242,9 +247,8 @@ aside section {
 aside nav button {
   justify-content: space-between;
   width: 100%;
-  font-size: 14px;
-  font-weight: 640;
-  letter-spacing: -0.2px;
+  font-size: var(--w9-text-sm);
+  font-weight: 600;
   padding: 0 12px;
   margin-bottom: 7px;
 }
@@ -253,13 +257,13 @@ aside nav button svg {
   color: var(--muted);
 }
 aside nav a {
-  font-size: 14px;
+  font-size: var(--w9-text-sm);
   gap: 12px;
   height: 39px;
   border-radius: 7px;
   padding: 0 13px;
   color: var(--muted);
-  font-weight: 460;
+  font-weight: 400;
   margin-bottom: 2px;
 }
 aside a svg {
@@ -278,7 +282,7 @@ aside a:hover {
 aside [aria-current] {
   background: var(--w9-color-accent);
   color: var(--blue);
-  font-weight: 590;
+  font-weight: 600;
 }
 main {
   --pad: clamp(36px, 5.2vw, 96px);
@@ -305,25 +309,23 @@ main {
   z-index: 1;
 }
 .hero h1 {
-  font-size: clamp(48px, 4.75vw, 76px);
-  line-height: 1.055;
-  letter-spacing: -0.059em;
-  font-weight: 715;
+  font-size: var(--w9-text-display);
+  line-height: var(--w9-leading-heading);
+  font-weight: 700;
 }
 .hero p {
-  font-size: clamp(17px, 1.34vw, 20px);
-  line-height: 1.62;
+  font-size: var(--w9-text-body);
+  line-height: var(--w9-leading-body);
   color: var(--muted);
-  max-width: 26em;
+  max-width: 32em;
   margin: 21px 0 28px;
-  letter-spacing: -0.018em;
 }
 .hero .w9-btn {
   min-height: 46px;
   padding: 10px 19px;
   gap: 10px;
-  font-size: 15px;
-  font-weight: 565;
+  font-size: var(--w9-text-action);
+  font-weight: 600;
   border-radius: 9px;
 }
 .hero .w9-btn:first-child {
@@ -342,10 +344,9 @@ main {
 }
 .explore h2,
 .doc h2:where(:not(.w9-title)) {
-  font-size: 25px;
-  letter-spacing: -0.04em;
-  font-weight: 655;
-  line-height: 1.3;
+  font-size: var(--w9-text-title);
+  font-weight: 600;
+  line-height: var(--w9-leading-heading);
   margin-bottom: 22px;
 }
 .cards {
@@ -371,10 +372,9 @@ main {
   padding: 19px 22px 23px;
 }
 .cards h3 {
-  font-size: 19px;
-  font-weight: 645;
-  line-height: 1.4;
-  letter-spacing: -0.035em;
+  font-size: var(--w9-text-body);
+  font-weight: 600;
+  line-height: var(--w9-leading-control);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -383,9 +383,8 @@ main {
   color: var(--muted);
 }
 .cards p {
-  font-size: 14px;
-  letter-spacing: -0.005em;
-  line-height: 1.65;
+  font-size: var(--w9-text-sm);
+  line-height: var(--w9-leading-body);
   color: var(--muted);
   margin-top: 7px;
 }
@@ -466,8 +465,8 @@ main {
   border-radius: 7px;
 }
 .kit b {
-  font-size: 14px;
-  font-weight: 530;
+  font-size: var(--w9-text-sm);
+  font-weight: 600;
   gap: 6px;
   padding: 7px 12px;
 }
@@ -526,10 +525,9 @@ main {
 .wire b {
   grid-column: span 2;
   color: #8facf8;
-  line-height: 17px;
+  line-height: var(--w9-leading-control);
   padding-left: 8px;
-  letter-spacing: 1px;
-  font-size: 14px;
+  font-size: var(--w9-text-sm);
   border-bottom: 1px solid #d7e3ff;
 }
 .wire i {
@@ -586,10 +584,8 @@ main {
   scrollbar-width: thin;
 }
 .page-toc h2 {
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--w9-text-sm);
+  font-weight: 600;
   color: var(--muted);
   margin: 0 0 13px;
 }
@@ -607,9 +603,8 @@ main {
   margin-left: -1px;
   border-left: 2px solid transparent;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
-  letter-spacing: 0;
+  font-size: var(--w9-text-sm);
+  line-height: var(--w9-leading-control);
 }
 .page-toc a:hover {
   color: var(--blue);
@@ -617,11 +612,10 @@ main {
 .page-toc a[aria-current] {
   color: var(--blue);
   border-left-color: var(--blue);
-  font-weight: 590;
+  font-weight: 600;
 }
 .page-toc a.depth-3 {
   padding-left: 26px;
-  font-size: 12px;
 }
 .doc-meta {
   display: flex;
@@ -632,23 +626,23 @@ main {
   margin-top: 56px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--w9-text-sm);
   color: var(--muted);
 }
 .doc-meta a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-weight: 540;
+  font-weight: 600;
 }
 .doc-meta a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .doc h1 {
-  font-size: clamp(35px, 4vw, 52px);
-  line-height: 1.2;
-  letter-spacing: -0.05em;
+  font-size: var(--w9-text-display);
+  line-height: var(--w9-leading-heading);
+  font-weight: 700;
   margin: 15px 0 32px;
 }
 .doc h2:where(:not(.w9-title)) {
@@ -696,7 +690,7 @@ main {
 }
 .crumb {
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: var(--w9-text-sm);
   gap: 10px;
 }
 .listing,
@@ -708,7 +702,7 @@ main {
 .listing a {
   gap: 14px;
   padding: 18px;
-  font-weight: 560;
+  font-weight: 600;
 }
 .listing svg {
   width: 19px;
@@ -725,7 +719,7 @@ main {
   display: block;
   height: 70px;
   border-radius: 8px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--w9-color-control);
 }
 .swatches small {
   display: block;
@@ -750,11 +744,14 @@ main {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   min-width: 0;
-  font-size: 14px;
+  font-family: var(--w9-font-mono);
+  font-size: var(--w9-text-sm);
+  line-height: var(--w9-leading-body);
 }
 .code button {
   margin-left: auto;
-  font-size: 14px;
+  font-size: var(--w9-text-sm);
+  font-weight: 600;
   color: var(--blue);
 }
 .find {
@@ -790,7 +787,7 @@ main {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px 18px;
-  font-size: 13px;
+  font-size: var(--w9-text-sm);
   color: var(--muted);
 }
 .footer-contribute {
@@ -834,14 +831,11 @@ main {
     padding: 16px;
   }
   .hero p {
-    font-size: 16px;
+    font-size: var(--w9-text-body);
   }
   .hero .w9-btn {
     padding: 9px 14px;
-    font-size: 14px;
-  }
-  .hero h1 {
-    font-size: 4.5vw;
+    font-size: var(--w9-text-action);
   }
   main {
     --pad: 3.5vw;
@@ -900,9 +894,6 @@ main {
     background: #09133255;
     z-index: 7;
   }
-  .hero h1 {
-    font-size: 5.7vw;
-  }
   main {
     --pad: 5vw;
   }
@@ -925,7 +916,7 @@ main {
     height: 20px;
   }
   .brand {
-    font-size: 19px;
+    font-size: var(--w9-text-body);
     gap: 6px;
   }
   .brand img {
@@ -940,9 +931,6 @@ main {
     flex-direction: column;
     padding: 42px 0 15px;
     text-align: center;
-  }
-  .hero h1 {
-    font-size: clamp(38px, 11vw, 58px);
   }
   .hero p {
     margin: 18px auto 22px;
@@ -972,7 +960,7 @@ main {
     margin-top: 26px;
   }
   .explore h2 {
-    font-size: 22px;
+    font-size: var(--w9-text-title);
   }
   .doc {
     padding: 32px 0;

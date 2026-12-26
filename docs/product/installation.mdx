@@ -12,12 +12,17 @@ Use React 19 for interactive components. Plain CSS works in any framework.
 Before the first npm release, run pnpm consumer in the repository for a local installation in dist/consumer. The following command uses the published packages.
 
 ```sh
-pnpm add @websoft9/styles @websoft9/ui @websoft9/components @websoft9/blocks
+pnpm add @websoft9/styles @websoft9/ui @websoft9/components @websoft9/blocks @fontsource-variable/inter
 ```
+
+`@fontsource-variable/inter` is a required peer dependency of `@websoft9/styles`. To use your own font pipeline, provide the same Inter family in your app instead of installing the package.
 
 ## 2. Load styles
 
+Import Inter before the shared theme so `--w9-font-sans` resolves to the brand typeface:
+
 ```tsx
+import '@fontsource-variable/inter'
 import '@websoft9/styles/theme.css'
 import { Button } from '@websoft9/ui'
 

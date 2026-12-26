@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Chart, TerminalEmulator, Pagination } from '../packages/ui/index'
 import { ObjectIdentity, StatusIndicator } from '../packages/components/index'
-import patterns from '../specs/pattern-catalog.json'
-import catalog from '../specs/component-catalog.json'
-import objects from '../specs/object-catalog.json'
+import patterns from '../docs/product/patterns/pattern-catalog.json'
+import catalog from '../docs/product/components/component-catalog.json'
+import objects from '../docs/product/objects/object-catalog.json'
 import documents from '../apps/docs/.content/pages.json'
 
 test('every pattern resolves object types, controls, decision IDs and registry sources', () => {

@@ -7,11 +7,11 @@
     "access": "public"
   },
   "exports": {
-    "./*": "./*"
+    "./design.json": "./design.json",
+    "./tokens.css": "./tokens.css"
   },
   "files": [
-    "*.css",
-    "*.json",
-    "*.svg"
+    "design.json",
+    "tokens.css"
   ]
 }

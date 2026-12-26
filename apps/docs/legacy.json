@@ -98,7 +98,6 @@
   "start": [
     "introduction",
     "design-principles",
-    "visual-directions",
     "ui-contexts",
     "installation",
     "changelog"

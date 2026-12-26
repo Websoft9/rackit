@@ -74,7 +74,7 @@
   --w9-color-danger: #be233d;
 }
 [data-theme="dark"] {
-  --w9-color-primary: #92b4ff;
+  --w9-color-primary: #90b4ff;
   --w9-color-primary-hover: #b9d0ff;
   --w9-color-primary-active: #dbe8ff;
   --w9-color-danger-hover: #ffb3bf;

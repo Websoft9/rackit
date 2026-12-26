@@ -74,9 +74,12 @@ export const FieldsAndValidation = () => <ServerForm />
 export const Alerts = () => <Feedback />
 export const RowConfirmation = () => <AppActions />
 export const IndustrialMinimalism = {
-  args: { page: 'introduction', density: 'documentation' },
+  args: { page: 'brand-introduction', density: 'documentation' },
   argTypes: {
-    page: { control: 'select', options: ['introduction', 'design-principles', 'visual-directions'] },
+    page: {
+      control: 'select',
+      options: ['brand-introduction', 'design-principles'],
+    },
   },
   render: ({ page }: { page: string }) => (
     <Guide page={page} zh={false} />

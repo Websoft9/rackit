@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import pages from '../apps/docs/.content/pages.json' with { type: 'json' }
 import legacy from '../apps/docs/legacy.json' with { type: 'json' }
+import { legacyUrl } from '../apps/docs/app/navigation'
 
 test('ui.context: domain-specific foundations survive reload and history', async ({ page }) => {
   await page.goto('/')
@@ -69,7 +70,7 @@ test('header Resources menu and single-row footer expose contribute links', asyn
 test('old article paths and home hashes redirect to canonical pages', async ({ page, request }) => {
   for (const [section, keys] of Object.entries(legacy)) {
     for (const key of keys) {
-      const url = pages.find((p) => p.key === key)!.url
+      const url = legacyUrl(key)!
       const response = await request.get(`/docs/${section}/${key}/`)
       expect(response.ok(), key).toBe(true)
       expect(await response.text(), key).toContain(`href="${url}"`)
@@ -77,7 +78,7 @@ test('old article paths and home hashes redirect to canonical pages', async ({ p
   }
   for (const [old, target] of [
     ['/#brand-system', '/brand/'],
-    ['/#brand', '/brand/logo/'],
+    ['/#brand', '/brand/assets/logo/'],
     ['/#brand-ui', '/marketing/'],
     ['/#components', '/product/'],
     ['/#brand-ui/colors', '/marketing/foundations/colors/'],
@@ -109,6 +110,14 @@ test('Each article has an independent HTML export and title', async ({ request }
     }
   }
 })
+test('Folder index documents with render false keep metadata without an Overview route', async ({
+  request,
+}) => {
+  for (const url of ['/brand/guidelines/', '/brand/editorial/', '/brand/assets/']) {
+    expect(pages.some((page) => page.url === url)).toBe(false)
+    expect((await request.get(url)).status()).toBe(404)
+  }
+})
 
 test('interaction.feedback: Markdown search, sticky headings and legacy links', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 800 })
@@ -124,13 +133,13 @@ test('interaction.feedback: Markdown search, sticky headings and legacy links', 
   await expect(buttons.last()).toHaveAttribute('aria-current', 'location')
   expect(await menu.evaluate((el) => el.getBoundingClientRect().top)).toBe(top)
   await page.keyboard.press('Control+k')
-  await page.getByRole('textbox').fill('Picture a server rack')
+  await page.getByRole('textbox').fill('Industrial precision, digital simplicity')
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/brand\/identity\/philosophy\/$/)
-  await expect(page.locator('.doc')).toContainText('Picture a server rack')
+  await expect(page).toHaveURL(/\/brand\/identity\/introduction\/$/)
+  await expect(page.locator('.doc')).toContainText('Industrial precision, digital simplicity')
   await page.goto('/?translation=zh#introduction')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-  await expect(page.locator('.doc')).toContainText('Picture a server rack')
+  await expect(page.locator('.doc')).toContainText('Industrial precision, digital simplicity')
 })
 
 test('Markdown pages show the last updated date and source edit link', async ({ page }) => {

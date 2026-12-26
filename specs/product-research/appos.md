@@ -4,7 +4,7 @@ Source: [Websoft9/AppOS web](https://github.com/Websoft9/AppOS/tree/d25dbbdef7f9
 
 ## Observations and decisions
 
-Paths below are relative to `web/src` at the pinned revision. The first column supplies evidence keys for [the catalog](../object-catalog.json).
+Paths below are relative to `web/src` at the pinned revision. The first column supplies evidence keys for [the catalog](../../docs/product/objects/object-catalog.json).
 
 | Key | Evidence | Task and WDS decision |
 |---|---|---|

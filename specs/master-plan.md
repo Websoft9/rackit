@@ -1,8 +1,8 @@
 # Websoft9 design system plan
 
-Read [Rackit’s design philosophy](principles.md#industrial-minimalism) at `/brand/identity/philosophy/`. Apply `design.philosophy` and `design.principles` before styling a view. Compare the two unapproved studies at `/brand/identity/visual-directions/` using `design.directions`.
+Read [Rackit’s design philosophy](../docs/brand/guidelines/introduction.mdx). Apply `design.philosophy` and `design.principles` before styling a view.
 
-Start with the [approved Websoft9 positioning](../docs/brand/identity/introduction.mdx). Applications and infrastructure are the two management domains. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
+Start with the [approved Websoft9 positioning](../docs/brand/guidelines/introduction.mdx). Applications and infrastructure are the two management domains. Treat the AppOS product brief, PRD and proposed resource taxonomy as design inputs. Keep release claims tied to verified capabilities.
 
 People and agents should reach the same decision from the same evidence. The current self-hosted example follows one task: deploy an app from the marketplace, inspect its status in the console and recover from failure. For future objects, distinguish hosting arrangements from app capabilities: an AI application can be self-hosted or delivered as SaaS. Model a connection or dependency without assuming a deployment. Use sample data. The consuming product owns permissions, requests and retries.
 
@@ -11,15 +11,15 @@ Use the [six architecture principles and system diagram](architecture.md#archite
 ## Phase 4 · Product objects
 
 1. **Discovery:** [AppOS research](product-research/appos.md) records evidence and exclusions. Apply the [object model](object-model.md) before promoting a concept.
-2. **Taxonomy:** [object-catalog.json](object-catalog.json) supplies type IDs, evidence, attributes, state dimensions and allowed relationships. Use `/product/objects/catalog/` to explore it.
+2. **Taxonomy:** [object-catalog.json](../docs/product/objects/object-catalog.json) supplies type IDs, evidence, attributes, state dimensions and allowed relationships. Use `/product/objects/catalog/` to explore it.
 3. **Representation:** compare the same identity across views (`/product/objects/views/`), inspect [relationships](object-relationships.md) (`/product/objects/relations/`) and exercise [independent states](state-model.md) (`/product/objects/states/`). Verify a connected account without a server and an unsuccessful update with a running release.
 4. **Component gaps:** review the [candidate decisions](component-strategy.md#product-evidence-and-gaps) and `/product/objects/gaps/`. Keep candidates separate from package exports. Run `pnpm test`, `pnpm consumer`, `pnpm build` and `pnpm e2e` before adoption.
 
-Before choosing a control or dependency, follow the [component strategy](component-strategy.md) and check the [catalog](component-catalog.json) for existing exports and evaluation criteria.
+Before choosing a control or dependency, follow the [component strategy](component-strategy.md) and check the [catalog](../docs/product/components/component-catalog.json) for existing exports and evaluation criteria.
 
 ## Phase 5 · Business patterns
 
-Use [business patterns](business-patterns.md) and [pattern-catalog.json](pattern-catalog.json) to map a task to objects, controls, steps and recovery. Open `/product/patterns/` for examples. Preserve `/product/templates/` for Templates. Apply the checks in the [matching pattern guide](../docs/product/patterns/index.mdx).
+Use [business patterns](business-patterns.md) and [pattern-catalog.json](../docs/product/patterns/pattern-catalog.json) to map a task to objects, controls, steps and recovery. Open `/product/patterns/` for examples. Preserve `/product/templates/` for Templates. Apply the checks in the [matching pattern guide](../docs/product/patterns/index.mdx).
 
 ## Phase 6 · Continuous governance
 
@@ -27,7 +27,7 @@ Use [Continuous governance](governance.md) to review contributions, record consu
 
 ## Choose by task
 
-The documentation site shell is described in [site](site.md). The site has three primary areas: Brand (`/brand/`), Marketing UI (`/marketing/`) and Product UI (`/product/`). Brand covers identity, messaging and visual assets. Each UI area explains its own installation and foundations. Link to shared controls at their canonical URL. [Navigation](../apps/docs/app/navigation.ts) follows the English documents under `docs/`. An `index.mdx` represents its directory, and the first folder under each area forms its sidebar group. Use the frontmatter `group` field only when a page must keep a different URL, such as the permanent `/brand/logo/` page. Keep page IDs stable for examples, rules and compatibility redirects.
+The documentation site shell is described in [site](site.md). The site has three primary areas: Brand (`/brand/`), Marketing UI (`/marketing/`) and Product UI (`/product/`). Brand covers guidelines and brand assets; every Brand page expands all Brand sidebar groups by default, and `/brand/` opens the [brand overview](../docs/brand/index.mdx). Each UI area explains its own installation and foundations. Link to shared controls at their canonical URL. [Navigation](../apps/docs/app/navigation.ts) follows the English documents under `docs/`. An `index.mdx` represents its directory, and the first folder under each area forms its sidebar group. Set `render: false` on a folder `index.mdx` to keep its group metadata without rendering a page. Use the frontmatter `group` field only when a page must keep a different URL. Keep page IDs stable for examples, rules and compatibility redirects.
 
 Start at `/resources/ui-contexts/` to choose a UI. [Primer](https://primer.style/) informed this division. The same team can build both experiences with the existing packages.
 

@@ -1,0 +1,92 @@
+---
+id: brand-typography
+title: "Typography"
+order: 70
+icon: Type
+---
+
+Brand typography defines how Websoft9 uses type across the website, console, documentation and support. Rackit applies it through the shared font stacks, type scale and spacing tokens. It favors one legible sans-serif family, a small type scale and space over decoration.
+
+## Primary typeface
+
+**Inter** is the default typeface for Websoft9. Use Inter Variable when available, then an installed Inter family, then the system sans-serif stack. It is designed for screen legibility, with a tall x-height and clear forms at small sizes.
+
+The shared stack is:
+
+```css
+font-family: var(--w9-font-sans);
+/* Inter Variable, Inter, system-ui, PingFang SC, Microsoft YaHei, sans-serif */
+```
+
+Consumer apps must install and import `@fontsource-variable/inter` before `@websoft9/styles/theme.css`, or provide the equivalent Inter font files in their own font pipeline. The docs site loads it with the same package. The system fallback stack is a safety net, not a substitute for loading Inter.
+
+Use Inter for headings, body copy, navigation, labels, controls and interface messages. Do not introduce a second display or decorative typeface.
+
+### Using the primary typeface
+
+- Use sentence case for headings, navigation and actions. Avoid all caps.
+- Left-align running text. Do not force-justify or center body copy unless the language or a short display element calls for it.
+- Use the weights in [Hierarchy and scale](#hierarchy-and-scale) only: 400 for prose, 600 for actions and emphasis, and 700 for display and primary headings. Do not use intermediate weights or synthesize bold or italic.
+- Keep text solid-filled. Do not stretch, outline, shadow or apply gradients to text.
+- Use the default tracking for body, navigation and controls. Do not tighten Latin or Chinese text. If a short display headline needs optical adjustment, review it at the final size and never apply it to Chinese.
+- Use real spaces and line breaks instead of decorative separators or repeated characters.
+- Keep text inside the content column and allow it to wrap. Do not force a sentence onto one line on small screens.
+- Keep the Websoft9 wordmark in the supplied [logo](/brand/assets/logo/). Do not recreate it with type.
+
+## Monospace
+
+**Monospace** is a role, not a display typeface. It uses the platform monospace stack:
+
+```css
+font-family: var(--w9-font-mono);
+/* ui-monospace, Consolas, monospace */
+```
+
+Use monospace for commands, logs, file paths, API fields, versions and identifiers. Apply `font-variant-numeric: tabular-nums` to tables and readings that people compare.
+
+### Using monospace
+
+- Use regular weight (400) only to preserve the resemblance to code.
+- Keep monospace inline or in short blocks. Do not set marketing headlines, long paragraphs or navigation in monospace.
+- Do not mix monospace into a sentence for emphasis; use it only when the text is literally code, an identifier or a technical value.
+- In product UI, keep code and log surfaces distinct from surrounding prose through the shared surface and line tokens.
+
+## Hierarchy and scale
+
+Use the shared type tokens instead of hard-coded sizes. The same token adapts to the `data-w9` context, so product, marketing and documentation keep their own density.
+
+| Role | Token | Weight | Use |
+| --- | --- | --- | --- |
+| Display | `--w9-text-display` | 700 | One short campaign promise per page |
+| Title | `--w9-text-title` | 600 | Section headings |
+| Body | `--w9-text-body` | 400 | Instructions, explanations and prose |
+| Small | `--w9-text-sm` | 400 | Dense readings, metadata and labels |
+| Action | `--w9-text-action` | 600 | Buttons, action links and primary controls |
+| Monospace | `--w9-font-mono` | 400 | Commands, identifiers and technical values |
+
+Use only 400, 600 and 700. Do not introduce intermediate weights such as 460, 530 or 650.
+
+<TypeScale />
+
+Keep body copy at `--w9-leading-body`: 1.6 for product and marketing surfaces, 1.72 for documentation. Use `--w9-leading-heading` for display and section headings, and `--w9-leading-control` for controls.
+
+Use spacing and weight to create hierarchy before increasing the number of sizes. Most pages need only one display or title treatment, one body style and one small style.
+
+## Latin and Chinese
+
+Use Inter for Latin text and the system fallbacks for Chinese: PingFang SC and Microsoft YaHei. Do not load a separate Chinese display face.
+
+Let Chinese headings wrap naturally with normal letter spacing. Do not tighten tracking to force a line. Keep the same sentence-case and weight rules in both languages where the language allows them.
+
+Check line breaks with real product names, versions and identifiers in both languages. Keep identifiers, versions and status values literal; do not translate them or change their casing.
+
+## Accessibility
+
+- Use `--w9-text-body` for primary reading text. Use `--w9-text-sm` for metadata, dense readings and supporting labels, not for primary instructions.
+- Allow text to zoom to 200% without clipping, overlap or horizontal scrolling.
+- Keep the text/background pair readable in both themes; use `--w9-color-ink` on `--w9-color-surface` for body copy.
+- Maintain at least 4.5:1 contrast for normal text and 3:1 for large text and meaningful interface graphics.
+- Do not rely on color, weight or size alone to communicate status or meaning. Pair type with text and icons.
+- Preserve heading order in the document structure; visual size does not replace `h1`–`h6`.
+
+**Check:** At 200% zoom in both themes and at 375 px width, headings wrap without clipping, body copy stays readable, and commands remain distinguishable from prose.

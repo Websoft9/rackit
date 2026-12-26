@@ -4,7 +4,7 @@ import shared from '../apps/docs/.content/shared.json' with { type: 'json' }
 import { domains, domainFor, resources, docUrl } from '../apps/docs/app/navigation'
 import entries from '../apps/docs/.content/pages.json' with { type: 'json' }
 
-const { culture, positioning } = shared
+const { positioning } = shared
 async function revealNavLink(page: Page, key: string) {
   const domain = domainFor(key)
   const area = page.locator(`header .domains a[href="${domain.url}"]`)
@@ -21,28 +21,16 @@ async function revealNavLink(page: Page, key: string) {
   }
   return page.locator(`aside section a[href="${docUrl(key)}"]`)
 }
-test('design.philosophy, design.principles and design.directions: compare identical readings', async ({
+test('design.philosophy and design.principles: keep the hero and principle examples', async ({
   page,
 }) => {
-  await page.goto('/brand/identity/philosophy/')
+  await page.goto('/brand/guidelines/introduction/')
   await expect(page.locator('.industrial-hero')).toContainText('Industrial minimalism')
-  const next = page.locator('.guide a[href="/brand/identity/principles/"]')
-  await next.focus()
-  await page.keyboard.press('Enter')
-  await expect(page.locator('.industrial-principle')).toHaveCount(5)
-  await page.locator('.guide a[href="/brand/identity/visual-directions/"]').click()
-  const samples = page.locator('.industrial-readings')
-  await expect(samples).toHaveCount(2)
-  await expect(samples.first()).toContainText('Update to v2.4 failed')
-  expect(await samples.first().innerText()).toEqual(await samples.last().innerText())
-  for (const width of [1440, 375]) {
-    await page.setViewportSize({ width, height: 900 })
-    const [a, b] = await page
-      .locator('.industrial-study')
-      .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().top))
-    if (width === 1440) expect(a).toEqual(b)
-    else expect(b).toBeGreaterThan(a)
-  }
+  await page.goto('/brand/guidelines/principles/')
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(10)
+  await expect(page.locator('.principle-examples')).toHaveCount(10)
+  await expect(page.locator('.principle-case[data-kind="good"]')).toHaveCount(10)
+  await expect(page.locator('.principle-case[data-kind="bad"]')).toHaveCount(10)
 })
 test('brand.voice: agents and readers can open the same guidance', async ({ page }) => {
   await page.goto('/resources/skills/')
@@ -83,28 +71,65 @@ test('governance.release: Changelog links to the build manifest', async ({ page 
   expect(manifest.catalogs).not.toHaveProperty('design-rules')
 })
 test('brand.identity keeps the approved definition and the two domains', async ({ page }) => {
-  const expected = 'Websoft9 is a unified control panel for applications and infrastructure.'
+  const expected = 'Websoft9 is an AI-driven unified control panel for applications and infrastructure.'
   const { domains, headline } = positioning
   expect(Object.keys(domains).sort()).toEqual(['applications', 'infrastructure'])
-  await page.goto('/brand/identity/introduction/')
-  await expect(page.locator('main .brand-stage strong')).toHaveText(expected)
-  for (const domain of Object.values(domains))
-    await expect(page.locator('main')).toContainText(domain.en)
-  for (const word of ['API', 'MCP', 'Skill']) await expect(page.locator('main')).toContainText(word)
+  await page.goto('/brand/guidelines/introduction/')
+  await expect(page.locator('main')).toContainText(expected)
+  for (const term of ['self-hosted', 'SaaS', 'AI applications', 'servers', 'containers', 'storage', 'networks', 'cloud resources'])
+    await expect(page.locator('main')).toContainText(term)
   await page.goto('/marketing/templates/landing-page/')
   await expect(page.locator('main .w9-hero h1')).toHaveText(headline.en)
 })
+test('/brand opens the brand overview with all sidebar groups expanded', async ({ page }) => {
+  await page.goto('/brand/')
+  await expect(page).toHaveURL(/\/brand\/$/)
+  await expect(page.locator('.doc > h1')).toHaveText('Brand')
+  await expect(page.locator('main')).toContainText(
+    'This guide explains what the Websoft9 brand stands for',
+  )
+  await expect(page.getByRole('link', { name: 'Edit on GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/Websoft9/rackit/edit/main/docs/brand/index.mdx',
+  )
+  for (const name of ['Guidelines', 'Editorial', 'Assets']) {
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  }
+  await expect(page.locator('aside a[href="/brand/guidelines/"]')).toHaveCount(0)
+  await expect(page.locator('aside a[href="/brand/guidelines/introduction/"]')).toBeVisible()
+  await expect(page.locator('aside a[href="/brand/assets/logo/"]')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Overview', exact: true })).toHaveCount(0)
+})
 test('Brand navigation, assets and interaction examples', async ({ page }) => {
-  await page.goto('/brand/identity/introduction/')
-  const group = page.getByRole('button', { name: 'Visual identity', exact: true })
+  await page.goto('/brand/guidelines/introduction/')
+  const group = page.getByRole('button', { name: 'Assets', exact: true })
+  for (const name of ['Guidelines', 'Editorial', 'Assets']) {
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  }
+  await page.locator('aside a[href="/brand/guidelines/values/"]').click()
+  await expect(page.locator('.doc > h1')).toHaveText('Design values')
+  for (const name of ['Guidelines', 'Editorial', 'Assets']) {
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  }
+  await expect(page.locator('aside a[href="/brand/assets/logo/"]')).toBeVisible()
+  await group.click()
   await expect(group).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.locator('aside a[href="/brand/logo/"]')).toHaveCount(0)
+  await expect(page.locator('aside a[href="/brand/assets/logo/"]')).toHaveCount(0)
+  await page.locator('aside a[href="/brand/guidelines/introduction/"]').click()
+  await expect(page.locator('.doc > h1')).toHaveText('Brand introduction')
+  await expect(group).toHaveAttribute('aria-expanded', 'false')
   await group.click()
   await expect(group).toHaveAttribute('aria-expanded', 'true')
-  await group.click()
-  await expect(page.locator('aside a[href="/brand/logo/"]')).toHaveCount(0)
-  await group.click()
-  await page.locator('aside a[href="/brand/logo/"]').click()
+  await page.locator('aside a[href="/brand/assets/logo/"]').click()
   for (const asset of ['websoft9', 'mark']) {
     await expect(page.locator(`main a[download][href="/${asset}.svg"]`)).toBeVisible()
     await expect(page.locator(`main .logo-sample img[src="/${asset}.svg"]`)).toHaveJSProperty(
@@ -311,12 +336,11 @@ test('alert.priority, confirm.destructive and table.row-action preserve focus', 
   await page.getByRole('button', { name: 'Reset example' }).click()
   await expect(trigger).toBeFocused()
 })
-test('brand.culture, brand.style and ui.context use the English guidance', async ({ page }) => {
-  await page.goto('/brand/identity/culture/')
-  for (const statement of culture.statements)
-    await expect(page.locator('main')).toContainText(statement.en)
-  await expect(page.locator('main a[href="' + culture.source + '"]')).toBeVisible()
-  await page.goto('/brand/messaging/style/')
+test('brand.values, brand.style and ui.context use the English guidance', async ({ page }) => {
+  await page.goto('/brand/guidelines/values/')
+  for (const value of ['Clear', 'Accessible', 'Unified', 'Reliable'])
+    await expect(page.getByRole('heading', { name: value })).toBeVisible()
+  await page.goto('/brand/editorial/style/')
   await expect(page.locator('main')).toContainText('Websoft9, PostgreSQL')
   await page.goto('/resources/ui-contexts/')
   for (const href of ['/product/', '/marketing/', '/product/foundations/'])

@@ -1,0 +1,52 @@
+---
+id: brand-illustrations
+title: "Illustrations"
+order: 50
+icon: Shapes
+ruleIds:
+  - brand.illustrations
+---
+
+Websoft9 illustrations explain how applications and infrastructure relate. They use an industrial visual language: layered isometric geometry, fine construction lines and the Websoft9 blue scale. Use them in documentation, product surfaces and marketing when a concept needs a visual explanation. For screenshots, photos and choosing an image format, see [Imagery](/brand/guidelines/imagery/).
+
+<Layers />
+
+## What to illustrate
+
+- Explain a structure, relationship or flow: app, runtime and server; the panel and provider resources; or one change across related objects.
+- Show one idea per illustration. If the reader needs a paragraph to decode it, split the idea or pair the illustration with nearby text.
+- Use current screenshots for steps and licensed photos for real settings. Use illustration when no screenshot or photo shows the relationship clearly.
+- Do not draw product interfaces, controls, status values or capabilities that are not verified in the target release.
+
+## Build the illustration
+
+- Start with simple geometry: rounded isometric tiles, boards, connectors, windows, grids and nodes. Avoid mascots, cartoon characters, generic 3D blobs and unrelated decorative shapes.
+- Keep one projection direction. Show layers as separate planes with consistent spacing, edges and depth.
+- Use one main subject and a quiet background. Fade grids, guides and secondary nodes at the edges so they support the subject without competing with it.
+- Use thin, even strokes and dashed lines only for construction guides or relationships. Avoid texture, noisy detail and heavy drop shadows; use one soft shadow to ground the main stack.
+- Keep labels outside the SVG in real page text so they use the shared type tokens and can be translated. Label layers when their order or identity matters.
+- Use the supplied [logo](/brand/assets/logo/) when the mark appears in artwork. Do not redraw it or introduce another brand symbol.
+
+## Color and surface
+
+- Build depth with the Websoft9 blue scale (`--w9-blue-50` to `--w9-blue-950`). Use light washes and glass-like fills for top or inactive layers, core blue for the main body and darker blue for edges and recessed layers.
+- Use gradients only inside illustration surfaces to show depth. Do not use the logo gradient or unrelated accent colors as decoration.
+- Place illustrations on `surface`, `wash` or `accent`, not on busy photography. Check edges, transparent fills and the white rim in both light and dark themes; adjust the artwork rather than lowering contrast.
+- Keep the illustration itself free of long copy and fake interface text.
+
+## Files and accessibility
+
+- Deliver SVG with a meaningful `viewBox` and no fixed raster dimensions. Keep one source file per illustration and record where it is used.
+- Mark decorative illustrations `aria-hidden="true"`. For an informative illustration, provide concise alternative text or a nearby sentence that states the takeaway.
+- Check the main relationship at 320, 375 and 1440 px and in both themes. Remove background detail before shrinking the subject; do not scale a detailed full composition into an unreadable thumbnail.
+- If an illustration animates, follow [Motion](/brand/guidelines/motion/): show one change, keep the final state visible and respect reduced motion.
+
+## Current examples
+
+| Example | What it shows | Source |
+| --- | --- | --- |
+| Layered app stack | App, runtime and server as three stacked planes | `apps/docs/app/Art.tsx` |
+| Layered assembly | Industrial assembly drawing for the brand introduction | `apps/docs/app/Industrial.tsx` |
+| Documentation signets | Brand, product and documentation entry illustrations | `apps/docs/app/Art.tsx` |
+
+**Check:** Does the illustration make one relationship easier to understand, use the blue scale without decorative gradients, stay legible in both themes and at small width, and either describe its takeaway or hide itself from assistive technology?

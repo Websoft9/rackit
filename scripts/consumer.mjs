@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { readFileSync, writeFileSync } from 'node:fs'
+import root from '../package.json' with { type: 'json' }
 const cwd = resolve('dist/consumer')
 execFileSync('pnpm', ['-r', '--filter', './packages/*', 'pack', '--pack-destination', cwd], {
   stdio: 'inherit',
@@ -15,7 +16,12 @@ writeFileSync(
   JSON.stringify({
     private: true,
     type: 'module',
-    dependencies: { react: '19.3.1', 'react-dom': '19.3.1', ...packages },
+    dependencies: {
+      react: '19.3.1',
+      'react-dom': '19.3.1',
+      '@fontsource-variable/inter': root.dependencies['@fontsource-variable/inter'],
+      ...packages,
+    },
     pnpm: { overrides: packages },
   }),
 )
@@ -32,7 +38,7 @@ execFileSync(
 import {createElement} from 'react';import {renderToString} from 'react-dom/server';
 import * as ui from '@websoft9/ui';import * as cloud from '@websoft9/components';
 import {readFileSync} from 'node:fs';
-const kit=JSON.parse(readFileSync('../../specs/component-catalog.json','utf8'));
+const kit=JSON.parse(readFileSync('../../apps/docs/public/component-catalog.json','utf8'));
 for(const c of kit.available.filter(c=>c.when)){
   if(typeof (c.package==='@websoft9/ui'?ui:cloud)[c.name]!=='function')throw Error('Missing export: '+c.name);
 }

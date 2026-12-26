@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import catalog from '../specs/pattern-catalog.json' with { type: 'json' }
-import controls from '../specs/component-catalog.json' with { type: 'json' }
+import catalog from '../docs/product/patterns/pattern-catalog.json' with { type: 'json' }
+import controls from '../docs/product/components/component-catalog.json' with { type: 'json' }
 
 test('pattern.collection: sort, select across pages, filter, reload and retry', async ({ page }) => {
   await page.goto('/product/patterns/resource-collection/')

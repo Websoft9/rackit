@@ -23,24 +23,9 @@ Choose the task with `data-w9` on each feature wrapper (`ui.context`). Set `data
 
 Each boundary resets the full set of context-sensitive variables. An element rendered through a portal inherits its DOM container's context. Set `data-w9` on the body for application-wide defaults. Within a mixed page, wrap portaled content in the intended context if its density should differ from the body.
 
-## Token sources and outputs
+## Token source
 
-1. [Palette](../packages/tokens/palette.json) defines the blue scale and semantic light/dark colors. Use semantic roles in components. Preserve the original logo gradient.
-2. [Base tokens](../packages/tokens/base.json) define shared dimensions, type, leading, opacity, duration and shadow. `context` only records differences from those defaults. Add a shared default before overriding a token.
-3. `pnpm prepare:site` resolves each context into `design.json` for design tools and `tokens.css` for any framework. Import `context.product`, `context.marketing` and `context.documentation` as density modes separate from the color modes. [Theme CSS](../packages/styles/theme.css) applies these variables to components. Tailwind v4 consumers can use `text-w9-title`, `leading-w9-body`, `min-h-w9-control` and `gap-w9-md` inside any wrapper.
-
-| Token (CSS prefix `--w9-`) | Product UI | Marketing UI | Documentation |
-|---|---:|---:|---:|
-| `text-body` / `text-action` | 14 / 14 | 16 / 16 | 16 / 14 |
-| `text-title` / `text-display` | 20 / 32 | 32 / 64 | 24 / 56 |
-| `leading-body` | 1.6 | 1.6 | 1.72 |
-| `size-control` (minimum) | 36 | 48 | 40 |
-| `space-control-y` | 6 | 10 | 8 |
-| `space-md` / `space-row` | 12 / 12 | 20 / 16 | 16 / 12 |
-| `space-section` | 24 | 72 | 48 |
-| `radius-lg` | 10 | 18 | 14 |
-
-Dimensions above are in CSS pixels at a 16 px root; leading is unitless. Keep `rem` sizing. Use `display` for brief headlines, `.w9-title` for section headings, `body` for prose and `sm` for dense readings. Preserve heading order, code in monospace and normal Chinese letter spacing. Use Lucide icons at 16, 20 or 24 px. Pair a label with any unfamiliar symbol.
+See [Design tokens](../docs/product/foundations/tokens.mdx) for the source files and build outputs, and [Layout & density](../docs/product/foundations/layout.mdx) for the resolved values by context.
 
 ## Layout and states
 

@@ -1,6 +1,6 @@
 'use client'
 import { useEffect } from 'react'
-import { docUrl, legacyUrl } from '../../../navigation'
+import { legacyUrl } from '../../../navigation'
 
 export default function LegacyPage({ slug }: { slug: string }) {
   useEffect(() => {
@@ -12,7 +12,7 @@ export default function LegacyPage({ slug }: { slug: string }) {
   }, [slug])
   return (
     <main>
-      <a href={docUrl(slug)}>Continue to the documentation</a>
+      <a href={legacyUrl(slug)!}>Continue to the documentation</a>
     </main>
   )
 }

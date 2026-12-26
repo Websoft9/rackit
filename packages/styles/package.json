@@ -16,5 +16,8 @@
   ],
   "dependencies": {
     "@websoft9/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "@fontsource-variable/inter": "^5.0.0"
   }
 }

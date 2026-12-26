@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import model from '../specs/object-catalog.json'
+import model from '../docs/product/objects/object-catalog.json'
 import shared from '../apps/docs/.content/shared.json'
 import documents from '../apps/docs/.content/pages.json'
-import components from '../specs/component-catalog.json'
-import chinese from '../apps/docs/app/objects.zh.json'
+import components from '../docs/product/components/component-catalog.json'
+import chinese from '../docs/product/objects/objects.zh.json'
 
 const { positioning, terms } = shared
 

@@ -1,7 +1,5 @@
-import { CheckCircle2, CircleAlert, Server } from 'lucide-react'
+import type { ReactNode } from 'react'
 import './industrial.css'
-
-type Locale = { zh: boolean }
 
 // A single projection keeps the boards, mounting holes and faceplates aligned.
 function Assembly({ technical = false }: { technical?: boolean }) {
@@ -79,80 +77,14 @@ function Assembly({ technical = false }: { technical?: boolean }) {
   )
 }
 
-export function Introduction({ zh }: Locale) {
+export function IndustrialHero({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <>
-      <figure className="industrial-hero">
-        <figcaption>
-          <span className="industrial-label">RACKIT / 01</span>
-          <h2>{zh ? '工业极简主义' : 'Industrial minimalism'}</h2>
-          <strong>
-            {zh ? '工业级的精密，数字化的简洁。' : 'Industrial precision, digital simplicity.'}
-          </strong>
-          <p>
-            {zh
-              ? '底层是复杂而精密的工业系统，表层是简单而易用的操作界面。'
-              : 'Underneath, a complex, finely engineered system. On the surface, a simple interface that’s easy to use.'}
-          </p>
-        </figcaption>
-        <Assembly />
-      </figure>
-    </>
-  )
-}
-
-function Study({ zh, technical }: Locale & { technical: boolean }) {
-  return (
-    <section>
-      <h2>
-        {technical
-          ? zh
-            ? 'B · 强工业极简'
-            : 'B · Strong industrial'
-          : zh
-            ? 'A · 轻工业极简'
-            : 'A · Light industrial'}
-      </h2>
-      <div className={`industrial-study ${technical ? 'technical' : 'lightweight'}`}>
-        <div className="industrial-board">
-          <Assembly technical={technical} />
-        </div>
-        <div className="industrial-readings">
-          <strong>Atlas</strong>
-          <span>
-            <Server />
-            node-01
-          </span>
-          <span>
-            <CheckCircle2 />
-            {zh ? 'v2.3 正在运行' : 'v2.3 running'}
-          </span>
-          <span>
-            <CircleAlert />
-            {zh ? '更新至 v2.4 失败' : 'Update to v2.4 failed'}
-          </span>
-        </div>
-      </div>
-      <p>
-        {technical
-          ? zh
-            ? '直角框架、定位线和等宽读数突出模块边界。适合品牌主视觉与架构图。密集列表中反复出现的边框可能抢走状态信息的注意力。'
-            : 'Square frames, alignment marks and monospaced readings emphasize each module. Try this for campaign artwork and architecture diagrams. Repeated borders can distract from status in long lists.'
-          : zh
-            ? '柔和底色、圆角和留白让状态更容易扫读。适合日常控制台与文档。单独截取面板时，品牌特征可能偏弱。'
-            : 'A tinted surface, rounded corners and open spacing make the readings easy to scan. Try this for everyday console work and docs. A cropped panel may lose brand recognition.'}
-      </p>
-    </section>
-  )
-}
-
-export function Directions({ zh }: Locale) {
-  return (
-    <>
-      <div className="industrial-pair">
-        <Study zh={zh} technical={false} />
-        <Study zh={zh} technical />
-      </div>
-    </>
+    <figure className="industrial-hero">
+      <figcaption>
+        <span className="industrial-label">{label}</span>
+        {children}
+      </figcaption>
+      <Assembly />
+    </figure>
   )
 }

@@ -8,7 +8,7 @@ Websoft9 owns the experience across products. Choose how much code to maintain b
 2. **Reuse the Behavior.** Start with native HTML and existing controls. Use accessible headless primitives for complex interactions. Evaluate specialist libraries when a task requires them. Verify keyboard and assistive technology behavior after composition.
 3. **Build the Domain.** Invest in Websoft9 objects and workflows: application identity, deployment progress, resource readings and failure recovery. Keep requests, permissions and retries in the consuming product.
 4. **Standardize the Experience.** Define consistent labels, states, consequences and recovery actions across surfaces. For example, a missing CPU reading must remain distinguishable from a measured zero in both a dashboard and a server detail view.
-5. **Share the Knowledge.** Write each published guideline once under `docs/`. Give designers, developers and agents the same English guidance, working example and observable acceptance check.
+5. **Share the Knowledge.** `docs/` is the sole source for published design guidance and its structured data, including tokens and catalogs. Keep prose and data together. Build the site and machine-readable artifacts from that source. `specs/` holds indexes, research and decision records.
 6. **Learn from Products.** Observe real tasks, recurring interactions, domain objects and operational constraints. Remove product-specific details and validate the shared requirement. WDS governs visual standards, interaction contracts and accessibility. Consumers adopt those decisions and report results.
 
 ## Product feedback
@@ -34,10 +34,9 @@ Arrows show how decisions and capabilities reach a user experience. See [package
 flowchart TD
     WDS[Websoft9 Design System] --> Knowledge[Design knowledge]
     WDS --> Implementation[Shared implementation]
-    Knowledge --> Rules[Brand, accessibility, content, objects and patterns]
-    Rules --> Guidance[Markdown documentation]
-    Guidance --> Skills[Agent skills]
-    Rules --> Foundations
+    Knowledge --> Docs[docs/: guidance and structured data]
+    Docs --> Artifacts[Site, catalogs and design tokens]
+    Artifacts --> Foundations
     Implementation --> Foundations[Shared foundations: brand, tokens and styles]
     Implementation --> UI[Shared controls: @websoft9/ui]
     Native[Native HTML and Radix UI] --> UI
@@ -63,7 +62,7 @@ Document two real consumer cases and the WDS decision they share. Try composing 
 
 `ui` follows the shadcn/ui approach to composition and source distribution. It uses Radix Dialog, Tabs, Switch and Slot, and native elements for Input, Select and Table. `components` depends on `ui`. `blocks` only needs React. The static Next.js documentation site consumes the workspace packages. Storybook previews components independently with Vite.
 
-`scripts/build.mjs` converts `base.json` and `palette.json` into DTCG tokens and CSS. Track the original brand assets, generated tokens and component sources in Git. The build generates `apps/docs/public/`, `apps/docs/out/` and `dist/`; edit the source files instead of these directories. JavaScript packages ship ESM and type declarations. Consuming applications supply React and React DOM.
+`pnpm prepare:site` generates DTCG tokens, CSS and downloadable catalogs from `docs/`. Documentation components take editorial content from MDX or its data; code owns rendering and interaction. Track the original brand assets, generated package tokens and component sources in Git. JavaScript packages ship ESM and type declarations. Consuming applications supply React and React DOM.
 
 ## Registry
 

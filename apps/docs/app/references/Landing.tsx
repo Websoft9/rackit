@@ -3,6 +3,7 @@ import { Button } from '@websoft9/ui'
 import { Header, Hero, FeatureGrid, Pricing, FAQ, CTA, Footer } from '@websoft9/blocks'
 import { Stack } from '../Art'
 import shared from '../../.content/shared.json'
+import { localized } from '../localized'
 import { AppIcon, names, Status, templates, Wordmark, type PageProps } from './Shared'
 
 const { positioning } = shared
@@ -41,7 +42,7 @@ export function Landing({ t }: PageProps) {
         <div className="ref-banner">
           <div className="ref-width">
             <Hero
-              title={t(positioning.headline.en, positioning.headline.zh)}
+              title={t(localized(positioning.headline, false), localized(positioning.headline, true))}
               description={t(
                 'See which apps run on each server, check resource usage and investigate failed deployments in Websoft9.',
                 '在 Websoft9 中查看每台服务器上运行的应用、检查资源用量并排查部署故障。',

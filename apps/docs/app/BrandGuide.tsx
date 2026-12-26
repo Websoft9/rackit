@@ -1,45 +1,8 @@
 import { Button, Table } from '@websoft9/ui'
 import { DeploymentStatus } from '@websoft9/components'
-import shared from '../.content/shared.json'
-
-const { culture, positioning } = shared
 
 export function BrandGuide({ page, zh }: { page: string; zh: boolean }) {
   const t = (en: string, cn: string) => (zh ? cn : en)
-  const locale = zh ? 'zh' : 'en'
-  if (page === 'brand-culture') {
-    const [mission, ...statements] = culture.statements
-    return (
-      <>
-        <p>
-          <a href="/brand/identity/introduction/">{t('Current product positioning', '当前产品定位')}</a>{' '}
-          · {positioning.statement[locale]}
-        </p>
-        <div className="mission">
-          <span>{mission.label[locale]}</span>
-          <strong>{mission[locale]}</strong>
-        </div>
-        <p>
-          <a href={culture.source}>
-            {t('Source: Websoft9 About (Chinese)', '来源：Websoft9 官网「关于我们」')} ↗
-          </a>{' '}
-          ·{' '}
-          {t(
-            'English text is a working translation of the Chinese statements.',
-            '本页企业表述保留中文原文，英文为参考译文。',
-          )}
-        </p>
-        <dl className="brand-statements">
-          {statements.map((item) => (
-            <div key={item.label.en}>
-              <dt>{item.label[locale]}</dt>
-              <dd>{item[locale]}</dd>
-            </div>
-          ))}
-        </dl>
-      </>
-    )
-  }
   if (page === 'brand-style')
     return (
       <>

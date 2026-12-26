@@ -1,6 +1,6 @@
 # Independent state dimensions
 
-Use `dimensions` and `states` in [object-catalog.json](object-catalog.json) as the vocabulary. Each fact carries its subject, dimension, normalized value, source and observation time. Add reason and next action where known. Consumers map provider values and decide freshness thresholds. Label the dimension and value in text. A tone or icon alone cannot communicate the fact.
+Use `dimensions` and `states` in the [object catalog](../docs/product/objects/object-catalog.json) as the vocabulary. Each fact carries its subject, dimension, normalized value, source and observation time. Add reason and next action where known. Consumers map provider values and decide freshness thresholds. Label the dimension and value in text. A tone or icon alone cannot communicate the fact.
 
 | Dimension | Question | Example |
 |---|---|---|

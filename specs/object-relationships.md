@@ -1,6 +1,6 @@
 # Object relationships
 
-Read each [catalog edge](object-catalog.json) as `from → verb → to`. `count` is the number of target records per source in the illustrated relationship: `1` required, `0..1` optional, `0..*` optional and repeatable. It does not constrain the reverse direction. `specializes` describes a type relationship: a deployment is an operation, sharing its identity. Other edges refer to records or values. This is a design vocabulary, not an exhaustive database schema.
+Read each [catalog edge](../docs/product/objects/object-catalog.json) as `from → verb → to`. `count` is the number of target records per source in the illustrated relationship: `1` required, `0..1` optional, `0..*` optional and repeatable. It does not constrain the reverse direction. `specializes` describes a type relationship: a deployment is an operation, sharing its identity. Other edges refer to records or values. This is a design vocabulary, not an exhaustive database schema.
 
 ```mermaid
 flowchart LR

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button, Select } from '@websoft9/ui'
 import { DeploymentStatus } from '@websoft9/components'
 import shared from '../.content/shared.json'
+import { localized } from './localized'
 
 const { positioning, terms } = shared
 
@@ -74,13 +75,13 @@ export function LocaleExamples({ page }: { page: string }) {
         </p>
         <div className="w9-grid context-comparison">
           <section className="w9-panel" data-w9="marketing" lang="en">
-            <h2>{positioning.headline.en}</h2>
+            <h2>{localized(positioning.headline, false)}</h2>
             <Button asChild>
               <a href="/landing/?locale=en#catalog">Explore apps</a>
             </Button>
           </section>
           <section className="w9-panel" data-w9="marketing" lang="zh-CN">
-            <h2>{positioning.headline.zh}</h2>
+            <h2>{localized(positioning.headline, true)}</h2>
             <Button asChild>
               <a href="/landing/?locale=zh#catalog">浏览应用</a>
             </Button>

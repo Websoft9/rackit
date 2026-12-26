@@ -1,0 +1,70 @@
+---
+id: brand-colors
+title: Colors
+order: 60
+icon: Palette
+---
+
+The color system connects brand artwork with the interface. A blue scale carries the brand identity, while semantic color roles describe how color behaves in the website, console and documentation. Rackit exposes both through shared tokens, so a role keeps its meaning in [light and dark themes](/product/foundations/colors/).
+
+## Websoft9 blue
+
+Websoft9 blue is the primary brand hue. Use the blue scale inside artwork and illustration layers, not for interface text, controls, cards or page backgrounds. Use semantic `wash`, `accent` and `surface` for interface backgrounds. The supplied logo keeps its original gradient; do not recreate or recolor it with flat tokens. See [Logo](/brand/assets/logo/) for trademark and placement rules.
+
+| Token | Hex | Typical use |
+| --- | --- | --- |
+| <BrandColorSwatch token="--w9-blue-50" /> `--w9-blue-50` | `#eff5ff` | Light illustration washes and highlights |
+| <BrandColorSwatch token="--w9-blue-100" /> `--w9-blue-100` | `#dbe8ff` | Subtle fills, soft layers and dark-theme `primary-active` |
+| <BrandColorSwatch token="--w9-blue-200" /> `--w9-blue-200` | `#b9d0ff` | Light borders, secondary artwork and dark-theme `primary-hover` |
+| <BrandColorSwatch token="--w9-blue-300" /> `--w9-blue-300` | `#90b4ff` | Highlights on dark surfaces and dark-theme `primary` |
+| <BrandColorSwatch token="--w9-blue-400" /> `--w9-blue-400` | `#6290ff` | Mid-tones in illustrations |
+| <BrandColorSwatch token="--w9-blue-500" /> `--w9-blue-500` | `#436afa` | Core Websoft9 blue in artwork |
+| <BrandColorSwatch token="--w9-blue-600" /> `--w9-blue-600` | `#294fe4` | Light-theme `primary` and strong brand shapes |
+| <BrandColorSwatch token="--w9-blue-700" /> `--w9-blue-700` | `#203fc4` | Light-theme `primary-hover` and darker artwork layers |
+| <BrandColorSwatch token="--w9-blue-800" /> `--w9-blue-800` | `#1f3799` | Light-theme `primary-active` and deep illustration accents |
+| <BrandColorSwatch token="--w9-blue-900" /> `--w9-blue-900` | `#1d3177` | Darkest illustration layers |
+| <BrandColorSwatch token="--w9-blue-950" /> `--w9-blue-950` | `#141e49` | Deep contrast tone in artwork |
+
+Use the scale to build hierarchy in artwork: lighter steps for background layers, middle steps for the main subject and darker steps for depth. In the light theme, hover and active states step down to 700 and 800; in the dark theme they lighten to 200 and 100. Keep the logo gradient only in the supplied logo artwork. Do not apply it to text, buttons, cards or page backgrounds.
+
+## Semantic color roles
+
+Use semantic tokens in product interfaces instead of choosing scale steps directly. The same roles switch values between themes while their names and meanings stay stable. The table lists each suffix; prefix it with `--w9-color-` (for example, `ink` is `--w9-color-ink`).
+
+| Role | Tokens | Pair with | Use for |
+| --- | --- | --- | --- |
+| Main text and surface | `ink`, `surface` | Each other | Body copy, headings and default page background |
+| Supporting text | `muted` | `surface`, `wash` | Metadata, hints and secondary labels |
+| Primary action | `primary`, `primary-hover`, `primary-active`, `on-primary` | `on-primary` on every primary fill | Main actions, links, selected tabs, focus rings and active indicators |
+| Destructive action | `danger`, `danger-hover`, `danger-active`, `on-danger` | `on-danger` on every danger fill | Irreversible or destructive actions and error messages |
+| Status | `success`, `warning`, `danger` | `surface`, `wash` | Status borders, icons and text messages that need attention |
+| Quiet surfaces | `wash`, `accent` | `ink`, `muted` | Grouped backgrounds, table headers and selected or highlighted regions |
+| Boundaries | `line`, `control` | `surface` | Dividers and table rules; input and control borders |
+| Overlay and logs | `scrim`, `log`, `on-log` | `on-log` on `log` | Modal backdrops, code blocks, logs and terminals |
+
+For example, a primary button uses `primary` with `on-primary` rather than a hard-coded hex value:
+
+```css
+background: var(--w9-color-primary);
+color: var(--w9-color-on-primary);
+```
+
+Keep `on-primary` paired with the primary fill and `on-danger` paired with the danger fill, including hover and active states. Use the focus ring in `primary` and keep it visible. Reserve `warning` and `danger` for messages that need attention; do not use them as decorative accents.
+
+<BrandPalette />
+
+## Themes and contrast
+
+Set `data-theme="light"` or `data-theme="dark"` on the document root, including for portaled dialogs. Check both themes independently instead of assuming one set of values works for the other. For theme values and data in design tools, see [Design tokens](/product/foundations/tokens/); for implementation roles, see [Colors](/product/foundations/colors/).
+
+<ThemeComparison />
+
+- Keep normal text at a contrast ratio of at least 4.5:1 and large text, meaningful icons and essential control boundaries at least 3:1.
+- Check hover, selected, disabled and error states in both themes. Disabled controls keep their explanation outside the faded control.
+- Do not rely on color alone. Pair status with text and an icon, and use labels or indicators for selection.
+- Place text on a solid `surface` or `wash` when it sits over imagery or a busy background. Check contrast under the final headline, label or action at every crop.
+- Keep the supplied logo artwork intact on dark surfaces and use high-contrast text beside it where needed.
+
+Use the [marketing colors](/marketing/foundations/colors/) when composing a campaign. Compare the theme pair above and confirm that action color, body text and status remain identifiable.
+
+**Check:** Switch between light and dark themes at 320, 375 and 1440 px and at 200% zoom. Confirm that `ink` on `surface`, `on-primary` on `primary`, focus rings, control boundaries, status messages and palette swatch boundaries stay legible, action color stays legible, and status remains identifiable by text and icon.

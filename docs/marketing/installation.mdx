@@ -6,13 +6,14 @@ icon: Rocket
 
 ## Install the blocks
 
-Use React 19 with `@websoft9/blocks`, `@websoft9/ui` and `@websoft9/styles`. Before the first npm release, run `pnpm consumer` in this repository to test the packages locally in `dist/consumer`.
+Use React 19 with `@websoft9/blocks`, `@websoft9/ui`, `@websoft9/styles` and the required peer dependency `@fontsource-variable/inter`. Before the first npm release, run `pnpm consumer` in this repository to test the packages locally in `dist/consumer`.
 
 ## Compose a landing page
 
-Load the theme once. Set the marketing context on the section containing the blocks.
+Load Inter before the theme, then set the marketing context on the section containing the blocks.
 
 ```tsx
+import '@fontsource-variable/inter'
 import '@websoft9/styles/theme.css'
 import { Hero } from '@websoft9/blocks'
 import { Button } from '@websoft9/ui'

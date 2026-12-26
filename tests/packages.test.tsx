@@ -4,11 +4,11 @@ import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Alert, Button, Checkbox, Field, Textarea } from '../packages/ui/index'
 import { ResourceUsage, DeploymentStatus, LogViewer } from '../packages/components/index'
-import palette from '../packages/tokens/palette.json'
+import palette from '../docs/brand/assets/palette.json'
 import documents from '../apps/docs/.content/pages.json'
-import catalog from '../specs/component-catalog.json'
+import catalog from '../docs/product/components/component-catalog.json'
 import design from '../packages/tokens/design.json'
-import base from '../packages/tokens/base.json'
+import base from '../docs/product/foundations/base.json'
 
 test('context tokens resolve from shared defaults and agree with CSS and Tailwind', () => {
   const css = readFileSync('packages/tokens/tokens.css', 'utf8')
@@ -81,6 +81,11 @@ test('component guidance is indexed from its documentation', () => {
   const field = documents.find((entry) => entry.ruleIds.some((id) => id === 'field.validation'))
   assert.equal(field?.url, '/product/components/field/')
   assert.match(field.search, /focus the first invalid control/)
+})
+test('design.philosophy: the document index includes the Hero caption', () => {
+  const intro = documents.find((entry) => entry.ruleIds.some((id) => id === 'design.philosophy'))
+  assert.equal(intro?.url, '/brand/guidelines/introduction/')
+  assert.match(intro.search, /Industrial precision, digital simplicity/)
 })
 test('field associations, native options and alert urgency', () => {
   const html = renderToStaticMarkup(
@@ -179,11 +184,15 @@ test('governance.release: manifest versions and paths match the distributed asse
     'object-catalog',
     'pattern-catalog',
   ])
-  for (const [name, value] of Object.entries(manifest.catalogs)) {
+  for (const [name, directory] of Object.entries({
+    'component-catalog': 'components',
+    'object-catalog': 'objects',
+    'pattern-catalog': 'patterns',
+  })) {
     const file = `${name}.json`
-    const source = read(`specs/${file}`)
-    assert.deepEqual(value, { file, version: JSON.parse(source).version })
-    assert.equal(read(`apps/docs/public/${file}`), source)
+    const source = JSON.parse(read(`docs/product/${directory}/${file}`))
+    assert.deepEqual(manifest.catalogs[name], { file, version: source.version })
+    assert.deepEqual(JSON.parse(read(`apps/docs/public/${file}`)), source)
   }
   for (const [name, source] of Object.entries({
     'design.json': 'packages/tokens/design.json',

@@ -6,22 +6,21 @@ import { mdxPreset } from 'fumadocs-core/content/mdx/preset-bundler'
 import legacy from './legacy.json' with { type: 'json' }
 import { parse } from 'yaml'
 import { z } from 'zod'
-import catalog from '../../specs/component-catalog.json' with { type: 'json' }
+import catalog from '../../docs/product/components/component-catalog.json' with { type: 'json' }
 
 export const root = fileURLToPath(new URL('../../docs/', import.meta.url))
 const out = new URL('./.content/', import.meta.url)
-const localized = z.strictObject({ en: z.string().min(1), zh: z.string().min(1) })
+const localizedFields = { en: z.string().min(1).optional(), zh: z.string().min(1).optional() }
+const hasTranslation = (value) => Boolean(value.en || value.zh)
+const localized = z
+  .strictObject(localizedFields)
+  .refine(hasTranslation, { message: 'Provide at least one translation.' })
 const sharedSchema = z.strictObject({
   positioning: z.strictObject({
     statement: localized,
     headline: localized,
     domains: z.strictObject({ applications: localized, infrastructure: localized }),
     scopeNote: localized,
-  }),
-  culture: z.strictObject({
-    source: z.url(),
-    originalLocale: z.literal('zh'),
-    statements: z.array(localized.extend({ label: localized })).min(1),
   }),
   terms: z.record(z.string().min(1), z.string().min(1)),
 })
@@ -35,6 +34,7 @@ const metadata = z.strictObject({
   title: z.string().trim().min(1),
   order: z.number().default(1000),
   icon: z.string().default('BookOpen'),
+  render: z.boolean().default(true),
   ruleIds: z.array(z.string().regex(/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/)).default([]),
   shared: sharedSchema.partial().optional(),
 })
@@ -72,6 +72,7 @@ export async function buildContent() {
   const urls = new Set()
   const ruleIds = new Set()
   const sharedData = {}
+  const folders = {}
   const paths = (await readdir(root, { recursive: true })).filter((p) => /\.mdx?$/.test(p)).sort()
   for (const path of paths) {
     if (!/^(brand|marketing|product|resources)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.mdx?$/.test(path))
@@ -82,9 +83,16 @@ export async function buildContent() {
     urls.add(url)
     const text = await readFile(root + path, 'utf8')
     const front = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text)
-    const { id, shared, ...data } = metadata.parse(parse(front?.[1] ?? ''), {
+    const { id, shared, render, ...data } = metadata.parse(parse(front?.[1] ?? ''), {
       error: (issue) => `${path}: ${issue.code}`,
     })
+    if (!render) {
+      if (!/\/index\.mdx?$/.test(path))
+        throw Error(`Only folder index documents can set render: false: ${path}`)
+      if (Object.hasOwn(folders, url)) throw Error(`Duplicate folder metadata: ${url}`)
+      folders[url] = { title: data.title, order: data.order }
+      continue
+    }
     const key = id ?? url
     if (keys.has(key)) throw Error(`Duplicate document key: ${key}`)
     keys.add(key)
@@ -119,13 +127,24 @@ export async function buildContent() {
         .trim(),
     })
   }
-  for (const key of Object.values(legacy).flat())
-    if (!keys.has(key)) throw Error(`Missing legacy document ID: ${key}`)
+  const legacyTargets = new Map([
+    ['introduction', 'brand-introduction'],
+    ['brand-culture', 'brand-values'],
+    ['brand-visual', 'brand-colors'],
+  ])
+  for (const key of Object.values(legacy).flat()) {
+    const target = legacyTargets.get(key) ?? key
+    if (!keys.has(target)) throw Error(`Missing legacy document ID: ${key}`)
+  }
   await emit(
     'index.js',
     `${imports.join('\n')}\nexport const documents = {${entries.map(({ key }, i) => `'${key}':Doc${i}`).join(',')}}\n`,
   )
   await emit('pages.json', JSON.stringify(entries.sort((a, b) => a.order - b.order)))
+  await emit(
+    'folders.json',
+    JSON.stringify(Object.fromEntries(Object.entries(folders).sort(([a], [b]) => a.localeCompare(b)))),
+  )
   await emit('shared.json', JSON.stringify(sharedSchema.parse(sharedData)))
   await emit(
     'index.d.ts',

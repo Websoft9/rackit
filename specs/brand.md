@@ -4,15 +4,15 @@ The published [Brand documentation](../docs/brand/index.mdx) is the source for b
 
 ## Product positioning
 
-See the [brand introduction](../docs/brand/identity/introduction.mdx) for the approved definition, campaign headline and management domains. See [brand culture](../docs/brand/identity/culture.mdx) for attributed corporate statements and working translations.
+See the [brand introduction](../docs/brand/guidelines/introduction.mdx) for the approved definition, campaign headline and management domains. See [brand values](../docs/brand/guidelines/values.mdx) for design values.
 
 ## Identity and voice
 
-See [Brand voice](../docs/brand/messaging/voice.mdx) and [Style & formatting](../docs/brand/messaging/style.mdx) for requirements, examples and review checks.
+See [Brand voice](../docs/brand/editorial/voice.mdx) and [Writing style](../docs/brand/editorial/style.mdx) for requirements, examples and review checks.
 
 ## Visual assets
 
-Use the [logo download and guidance](../docs/brand/logo/index.mdx), [visual identity guides](../docs/brand/visual-identity/index.mdx) and [tokens reference](../docs/product/foundations/tokens.mdx). The horizontal logo comes from `source/src/assets/images/logo/w9.svg` in the website project. The documentation homepage illustration is implemented in `apps/docs/app/Art.tsx`.
+Use the [logo download and guidance](../docs/brand/assets/logo.mdx), [illustration guidance](../docs/brand/assets/illustrations.mdx), [guidelines index](../docs/brand/guidelines/index.mdx) and [tokens reference](../docs/product/foundations/tokens.mdx). The horizontal logo comes from `source/src/assets/images/logo/w9.svg` in the website project. The documentation homepage illustration is implemented in `apps/docs/app/Art.tsx`.
 
 ## AppOS evidence and implications for future objects
 

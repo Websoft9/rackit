@@ -1,6 +1,7 @@
 import { StatusIndicator } from '@websoft9/components'
-import { dimensions, states } from '../../../specs/object-catalog.json'
+import model from '../../../docs/product/objects/object-catalog.json'
 
+const { dimensions, states } = model
 const tones = ['primary', 'muted', 'success', 'danger', 'warning'] as const
 
 // A presentation example shared by the object guide and reference console.

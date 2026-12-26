@@ -1,5 +1,5 @@
 import legacy from '../../../../legacy.json'
-import { docUrl } from '../../../navigation'
+import { legacyUrl } from '../../../navigation'
 import LegacyPage from './LegacyPage'
 
 export const dynamicParams = false
@@ -9,7 +9,10 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ section: string; slug: string }> }
 export async function generateMetadata({ params }: Props) {
-  return { robots: { index: false }, alternates: { canonical: docUrl((await params).slug) } }
+  return {
+    robots: { index: false },
+    alternates: { canonical: legacyUrl((await params).slug)! },
+  }
 }
 
 export default async function Page({ params }: Props) {

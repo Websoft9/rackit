@@ -1,12 +1,32 @@
 import entries from '../.content/pages.json'
+import folders from '../.content/folders.json'
 
 const byKey = new Map(entries.map((p) => [p.key, p]))
 const byUrl = new Map(entries.map((p) => [p.url, p]))
+const folderIndexes = new Map(
+  Object.entries(folders as Record<string, { title?: string; order?: number }>),
+)
 
 export function docUrl(key: string) {
   const page = byKey.get(key)
   if (!page) throw Error(`Unknown document: ${key}`)
   return page.url
+}
+
+// Area entry URLs can open another document or expand all sidebar groups in that area.
+export const rootRoutes = new Map<string, { key?: string; expandAll?: boolean }>([
+  ['/brand/', { expandAll: true }],
+])
+
+export function documentFor(url: string) {
+  const route = rootRoutes.get(url)
+  return route?.key ? byKey.get(route.key) : byUrl.get(url)
+}
+
+export function expandsAllGroups(url: string) {
+  for (const [route, { expandAll }] of rootRoutes)
+    if (expandAll && url.startsWith(route)) return true
+  return false
 }
 
 export function ancestors(url: string) {
@@ -25,20 +45,23 @@ function area(id: string) {
     if (!page.url.startsWith(root.url) || page === root) continue
     const path = page.url.slice(root.url.length, -1)
     const folder = path.split('/')[0]
-    const index = byUrl.get(`${root.url}${folder}/`)
+    const indexPath = `${root.url}${folder}/`
+    const index = byUrl.get(indexPath)
+    const meta = folderIndexes.get(indexPath) ?? index
     const nested =
       path.includes('/') || page.path.endsWith('/index.mdx') || page.path.endsWith('/index.md')
+    const pageGroup = (page as { group?: string }).group
     let en = 'Overview'
     let order = 0
-    if (page.group) {
-      en = page.group
+    if (pageGroup) {
+      en = pageGroup
       order = page.order
     } else if (nested) {
-      en = index?.title ?? folder.replaceAll('-', ' ')
-      order = index?.order ?? 1000
+      en = meta?.title ?? folder.replaceAll('-', ' ')
+      order = meta?.order ?? 1000
     }
     const group = groups.get(en) ?? { en, order, links: [] as string[] }
-    if (page === index && nested && (!page.group || page.title === en)) group.links.unshift(page.key)
+    if (page === index && nested && (!pageGroup || page.title === en)) group.links.unshift(page.key)
     else group.links.push(page.key)
     groups.set(en, group)
   }
@@ -77,10 +100,16 @@ const oldGroups = new Map(
   }),
 )
 
+const legacyAliases = new Map([
+  ['introduction', 'brand-introduction'],
+  ['brand-culture', 'brand-values'],
+  ['brand-visual', 'brand-colors'],
+])
+
 export function legacyUrl(raw: string, preferred?: string | null) {
   const parts = raw.split('/')
   const key = parts.length === 2 && oldGroups.has(parts[0]) ? parts[1] : raw
-  const url = byKey.get(key)?.url ?? oldGroups.get(key)
+  const url = byKey.get(legacyAliases.get(key) ?? key)?.url ?? oldGroups.get(key)
   if (url && (parts.length === 2 ? parts[0] : preferred) === 'brand-ui') {
     const marketing = url.replace(/^\/product\//, '/marketing/')
     if (byUrl.has(marketing)) return marketing

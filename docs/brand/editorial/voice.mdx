@@ -1,0 +1,72 @@
+---
+id: brand-voice
+title: "Brand voice"
+order: 30
+icon: Feather
+ruleIds:
+  - brand.voice
+---
+
+Brand voice is how Websoft9 sounds whenever we write or speak: on the website, in the marketplace, in the console, in documentation, in support and in AI assistance. It turns our [values](/brand/guidelines/values/) into language so every touchpoint sounds like the same product.
+
+Websoft9 sounds like a competent colleague who knows the system and respects the reader’s time.
+
+## Voice traits
+
+| Trait | What it means | Avoid |
+| --- | --- | --- |
+| Clear | Put the state, result or next step first. Use short sentences and concrete nouns. | Burying the outcome behind context, hedging or filler. |
+| Practical | Name the object, action and consequence so someone can act. | Slogans, abstract benefits and vague promises. |
+| Approachable | Explain prerequisites and costs in plain language. Assume curiosity, not specialist knowledge. | Talking down, unexplained acronyms or insider shorthand. |
+| Calm | Treat failure as an operational state. Say what still works and what to do next. | Panic, blame, exclamation marks or dramatic wording. |
+
+## Write for the task
+
+- Lead with the answer, then give the evidence. Start with what is running, what changed or what the reader can do next.
+- Use “you” for the reader’s choices and name the service for automated steps. Use “we” only for commitments the team can fulfill.
+- Keep product names, versions, identifiers and status labels exact. See [Writing style](/brand/editorial/style/) and [cloud terminology](/product/content/terminology/).
+- Use the resource’s real name. Do not invent abstract labels such as `server-1` in customer-facing copy unless that is the actual identifier. Names such as `web-01` in this guide are sample data.
+- Use one vocabulary across surfaces. The same object, state and action keep the same name in the website, console, documentation and support.
+
+## Talk about AI plainly
+
+AI is an assistant, not an authority. Describe what it can do in terms of a real task, what data it used and what it cannot verify. Keep the person in control. Use “I” only when the assistant speaks about its own actions or limits; use “Websoft9” for product behavior and commitments.
+
+- **Use:** “The assistant can compare two PostgreSQL versions. It cannot change the running app without your confirmation.”
+- **Use:** “Storage usage is unknown for web-01. I can check again once web-01 reports new data.”
+- **Avoid:** “Revolutionary AI that magically fixes your infrastructure.”
+- **Avoid:** claiming certainty when data is missing or stale: “Everything looks fine.”
+
+## Failure and recovery
+
+When something fails, name the failed step and the affected resource, say what still works and give the next safe action.
+
+**Use:** “The update to v2.4 failed. PostgreSQL 17 is still running on web-01. View logs or retry the update.”
+
+**Avoid:** “Update failed! Something went wrong.”
+
+## Same voice, different situations
+
+| Context | Lead with | Example | Avoid |
+| --- | --- | --- | --- |
+| Website | Product category and scope | One control panel for applications and infrastructure | Everything you need in one click |
+| Marketplace | Destination or next decision | Choose a version | Get started now! |
+| Console | Affected resource, current state and safe action | Changes to web-01 were not saved. Port 443 is in use. Choose another port. | Oops! Something went wrong |
+| Documentation | Reproducible step and expected result | Open Logs. The latest deployment appears first. | Simply open Logs |
+| Support | Confirmed status and recovery | The app is still running on web-01 with v2.3. Reconnect the account to retry the update. | Connector unavailable: ERR_NO_PROVIDER |
+| AI assistant | Evidence, limits and next step | web-01 is running PostgreSQL 17. Storage usage is unavailable from the current data. | All done! The issue is fixed. |
+
+## Words we avoid
+
+- **Hype:** unlock, empower, seamless, effortless, supercharge, revolutionary, magic.
+- **Vague reassurance:** simply, just, easily, everything works, no problem.
+- **Panic and blame:** oops, uh oh, you broke it, we failed.
+- **Unexplained jargon:** acronyms, internal codenames and architecture terms without context.
+
+## Check a draft
+
+- Can a reader identify the task, object and next step in one pass?
+- Is the state or result in the first sentence?
+- Are prerequisites, costs and limits explained before the ask?
+- Is every claim, number, name and link accurate for the target release?
+- Would you say this out loud to a calm, busy colleague?

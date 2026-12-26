@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import ts from 'typescript'
-import palette from '../packages/tokens/palette.json' with { type: 'json' }
+import palette from '../docs/brand/assets/palette.json' with { type: 'json' }
 const rgb = (hex) =>
   `rgb(${hex
     .slice(1)

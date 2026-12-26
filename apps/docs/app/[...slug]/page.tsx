@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import pages from '../../.content/pages.json'
 import Docs from '../Docs'
+import { documentFor, expandsAllGroups } from '../navigation'
 
 export const dynamicParams = false
 
@@ -12,15 +13,20 @@ type Props = { params: Promise<{ slug: string[] }> }
 
 async function article(params: Props['params']) {
   const url = `/${(await params).slug.join('/')}/`
-  return pages.find((entry) => entry.url === url) ?? notFound()
+  if (!pages.some((entry) => entry.url === url)) notFound()
+  return { url, page: documentFor(url)! }
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { title, url, description } = await article(params)
-  return { title: `${title} · Rackit`, description, alternates: { canonical: url } }
+  const { url, page } = await article(params)
+  return {
+    title: `${page.title} · Rackit`,
+    description: page.description,
+    alternates: { canonical: url },
+  }
 }
 
 export default async function Page({ params }: Props) {
-  const { key } = await article(params)
-  return <Docs key={key} id={key} />
+  const { url, page } = await article(params)
+  return <Docs key={url} id={page.key} expandAll={expandsAllGroups(url)} />
 }

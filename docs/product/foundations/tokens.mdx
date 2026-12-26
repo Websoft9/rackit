@@ -9,6 +9,8 @@ Design tokens give names to decisions shared across websites, consoles and docum
 
 In design tools that import DTCG tokens, use `@websoft9/tokens/design.json`. Map `light` and `dark` to modes of the same semantic variables, and import color scales, dimensions and fonts by group.
 
+In the repository, `docs/product/foundations/base.json` defines shared defaults and context overrides. Add a shared default before overriding a token. `docs/brand/assets/palette.json` defines the blue scale and semantic colors. Run `pnpm prepare:site` to generate the token JSON, CSS variables and Tailwind mappings.
+
 ## Choose by purpose
 
 Use `--w9-color-ink` for main text and `--w9-color-surface` for its background. Set `data-theme="light"` or `data-theme="dark"` on the document root. Check the pair in both [color themes](/product/foundations/colors/).
@@ -16,3 +18,5 @@ Use `--w9-color-ink` for main text and `--w9-color-surface` for its background. 
 ## Adjust density
 
 Set `data-w9="marketing"` or `data-w9="product"` on the relevant section. The same `--w9-space-md` and `--w9-text-body` adapt to the task. [Compare the two layouts](/product/foundations/layout/).
+
+In design tools, import `context.product`, `context.marketing` and `context.documentation` as density modes. In Tailwind v4, utilities such as `text-w9-title`, `leading-w9-body`, `min-h-w9-control` and `gap-w9-md` adapt to the nearest context.

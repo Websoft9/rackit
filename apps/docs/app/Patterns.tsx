@@ -37,13 +37,15 @@ import {
   StatusIndicator,
   TimeRangeSelector,
 } from '@websoft9/components'
-import { patterns, examples as usage } from '../../../specs/pattern-catalog.json'
-import { available } from '../../../specs/component-catalog.json'
-import translations from './objects.zh.json'
+import patternCatalog from '../../../docs/product/patterns/pattern-catalog.json'
+import componentCatalog from '../../../docs/product/components/component-catalog.json'
+import translations from '../../../docs/product/objects/objects.zh.json'
 import './patterns.css'
 
 type Copy = (en: string, zh: string) => string
 type Props = { t: Copy; zh: boolean; locale: string; focus?: string }
+const { patterns, examples: usage } = patternCatalog
+const { available } = componentCatalog
 const records = ['web-01', 'db-02', 'worker-03', 'edge-04', 'dev-05', 'cache-06'].map((name, i) => ({
   id: `srv-${i + 1}`,
   name,

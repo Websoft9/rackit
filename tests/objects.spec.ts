@@ -1,6 +1,6 @@
 import { docUrl } from '../apps/docs/app/navigation'
 import { test, expect } from '@playwright/test'
-import model from '../specs/object-catalog.json' with { type: 'json' }
+import model from '../docs/product/objects/object-catalog.json' with { type: 'json' }
 import documents from '../apps/docs/.content/pages.json' with { type: 'json' }
 
 test('object.identity: filter, recover, follow a reverse edge and verify download', async ({ page }) => {
