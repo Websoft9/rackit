@@ -672,6 +672,7 @@ main {
 .doc-table-scroll table {
   margin: 0;
 }
+.doc :is(p, li) a:not(.w9-btn),
 .doc-table-scroll a:not(.w9-btn) {
   text-decoration: underline;
   text-underline-offset: 0.2em;

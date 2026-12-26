@@ -12,7 +12,7 @@ See [Brand voice](../docs/brand/editorial/voice.mdx) and [Writing style](../docs
 
 ## Visual assets
 
-Use the [logo download and guidance](../docs/brand/assets/logo.mdx), [visual elements guidance](../docs/brand/assets/elements.mdx), [diagram guidance](../docs/brand/assets/diagrams.mdx), [icon guidance](../docs/brand/assets/icons.mdx), [illustration guidance](../docs/brand/assets/illustrations.mdx), [guidelines index](../docs/brand/guidelines/index.mdx) and [tokens reference](../docs/product/foundations/tokens.mdx). The horizontal logo comes from `source/src/assets/images/logo/w9.svg` in the website project. The documentation homepage illustration is implemented in `apps/docs/app/Art.tsx`.
+Use the [logo download and guidance](../docs/brand/assets/logo.mdx), [visual elements guidance](../docs/brand/assets/elements.mdx), [diagram guidance](../docs/brand/assets/diagrams.mdx), [icon guidance](../docs/brand/assets/icons.mdx), [template guidance](../docs/brand/assets/templates.mdx), [illustration guidance](../docs/brand/assets/illustrations.mdx), [guidelines index](../docs/brand/guidelines/index.mdx) and [tokens reference](../docs/product/foundations/tokens.mdx). The horizontal logo comes from `source/src/assets/images/logo/w9.svg` in the website project. The documentation homepage illustration is implemented in `apps/docs/app/Art.tsx`.
 
 ## AppOS evidence and implications for future objects
 

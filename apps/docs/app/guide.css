@@ -488,6 +488,54 @@
   background: var(--w9-color-wash);
   color: var(--w9-color-primary-hover);
 }
+.email-signature-demo {
+  display: grid;
+  gap: var(--w9-space-sm);
+  max-width: 520px;
+  margin: var(--w9-space-md) 0;
+  padding: var(--w9-space-md);
+  border: 1px solid var(--w9-color-line);
+  border-radius: var(--w9-radius-md);
+  background: var(--w9-color-surface);
+  color: var(--w9-color-ink);
+}
+.email-signature-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--w9-space-sm);
+  font-weight: 600;
+  line-height: var(--w9-leading-control);
+}
+.email-signature-person {
+  display: grid;
+  gap: 2px;
+}
+.email-signature-person strong {
+  font-size: var(--w9-text-body);
+  font-weight: 600;
+}
+.email-signature-person span {
+  color: var(--w9-color-muted);
+  font-size: var(--w9-text-sm);
+}
+.email-signature-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--w9-space-sm);
+  font-size: var(--w9-text-sm);
+}
+.email-signature-links a {
+  color: var(--w9-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.email-signature-links a:hover {
+  color: var(--w9-color-primary-hover);
+}
+.email-signature-demo figcaption {
+  color: var(--w9-color-muted);
+  font-size: var(--w9-text-sm);
+}
 .logo-primary {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -27,7 +27,7 @@ test('design.philosophy and design.principles: keep the hero and principle examp
   await page.goto('/brand/guidelines/introduction/')
   await expect(page.locator('.industrial-hero')).toContainText('Industrial minimalism')
   await page.goto('/brand/guidelines/principles/')
-  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(10)
+  await expect(page.locator('.doc').getByRole('heading', { level: 2 })).toHaveCount(10)
   await expect(page.locator('.principle-examples')).toHaveCount(10)
   await expect(page.locator('.principle-case[data-kind="good"]')).toHaveCount(10)
   await expect(page.locator('.principle-case[data-kind="bad"]')).toHaveCount(10)
@@ -92,7 +92,7 @@ test('/brand opens the brand overview with all sidebar groups expanded', async (
     'href',
     'https://github.com/Websoft9/rackit/edit/main/docs/brand/index.mdx',
   )
-  for (const name of ['Guidelines', 'Editorial', 'Assets']) {
+  for (const name of ['Guidelines', 'Editorial', 'Visual Assets']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
       'aria-expanded',
       'true',
@@ -106,8 +106,8 @@ test('/brand opens the brand overview with all sidebar groups expanded', async (
 })
 test('Brand navigation, assets and interaction examples', async ({ page }) => {
   await page.goto('/brand/guidelines/introduction/')
-  const group = page.getByRole('button', { name: 'Assets', exact: true })
-  for (const name of ['Guidelines', 'Editorial', 'Assets']) {
+  const group = page.getByRole('button', { name: 'Visual Assets', exact: true })
+  for (const name of ['Guidelines', 'Editorial', 'Visual Assets']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
       'aria-expanded',
       'true',
@@ -115,7 +115,7 @@ test('Brand navigation, assets and interaction examples', async ({ page }) => {
   }
   await page.locator('aside a[href="/brand/guidelines/values/"]').click()
   await expect(page.locator('.doc > h1')).toHaveText('Design values')
-  for (const name of ['Guidelines', 'Editorial', 'Assets']) {
+  for (const name of ['Guidelines', 'Editorial', 'Visual Assets']) {
     await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
       'aria-expanded',
       'true',
@@ -135,18 +135,10 @@ test('Brand navigation, assets and interaction examples', async ({ page }) => {
     await expect(page.locator(`main a[download][href="/${asset}.svg"]`).first()).toBeVisible()
   }
   await expect(page.locator('main .logo-dark-lockup svg')).toHaveCount(1)
-  await expect(page.locator('main .logo-primary .logo-tile').first().locator('svg')).toHaveAttribute(
-    'viewBox',
-    '0 0 508 128',
-  )
-  await expect(page.locator('main .logo-primary .logo-tile').first().locator('svg')).toHaveAttribute(
-    'role',
-    'img',
-  )
+  const horizontalLogo = page.locator('main .logo-primary').getByRole('img', { name: 'Websoft9' })
+  await expect(horizontalLogo).toHaveAttribute('viewBox', '0 0 508 128')
   await expect(page.locator('main .logo-dark-lockup svg')).toHaveAttribute('viewBox', '0 0 118 128')
-  await expect(
-    page.locator('main .logo-primary .logo-tile').first().locator('svg path'),
-  ).toHaveCount(9)
+  await expect(horizontalLogo.locator('path')).toHaveCount(9)
   await expect(page.locator('main .logo-scale svg')).toHaveCount(3)
   await expect(page.locator('main .logo-variants .logo-tile')).toHaveCount(7)
   await expect(page.locator('main .logo-download')).toHaveCount(9)
